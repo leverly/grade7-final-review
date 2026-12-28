@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>期末备考地图 · 七年级上册</title>
+  <link rel="icon" href="主页素材/书签.svg">
+  <link rel="stylesheet" href="主页素材/校园.css">
+  <style>
+    .campus {
+      position:relative;isolation:isolate;overflow:hidden;
+      height:calc(100vh - var(--bar));min-height:max(518px,36vw);
+      background:#c7e6cf;
+    }
+    /* The seven links share the artwork's coordinate system, including when the edges crop. */
+    .landscape {
+      position:absolute;top:0;left:50%;transform:translateX(-50%);
+      width:clamp(100%,calc(200vh - 2 * var(--bar)),111%);
+      height:clamp(100%,50vw,110%);
+      background:url("主页素材/校园地图.png") center/100% 100% no-repeat;
+    }
+    .place {
+      position:absolute;left:var(--x);top:var(--y);height:31%;
+      width:min(var(--area,20%),calc(2 * (var(--x) - 5%)),calc(2 * (95% - var(--x))));
+      transform:translate(-50%,-100%);
+    }
+    .place.front {--area:25%;height:36%}
+    .place:focus-visible {outline:0}
+    .place:hover,.place:focus-visible {z-index:1}
+    .tag {
+      position:absolute;top:100%;left:50%;transform:translate(-50%,-50%);
+      display:flex;align-items:center;gap:.52em;white-space:nowrap;
+      font-size:clamp(19px,1.62vw,31px);font-weight:800;line-height:1.1;
+      color:var(--color);padding:.34em .69em .34em .36em;letter-spacing:.055em;
+      border:2px solid #fffdf4;background:#fffdf4;border-radius:4em;
+      box-shadow:inset 0 0 0 1px #b9ab835c,0 3px 0 #947e54a3,0 5px 12px #1739324a,0 8px 25px #17291b30;
+      transition:transform .16s,background .16s,box-shadow .16s;
+    }
+    .tag .medal {display:grid;place-items:center;width:1.78em;height:1.78em;border-radius:50%;background:var(--color);color:white}
+    .medal svg {width:1.08em;height:1.08em}
+    .tag>.next {height:.85em;width:.85em;margin-left:.05em;stroke-width:2.65}
+    .place:is(:hover,:focus-visible) .tag {
+      transform:translate(-50%,calc(-50% - 5px)) scale(1.065);
+      background:#ffdb80;box-shadow:inset 0 0 0 1px #edb759,0 4px 0 #ac7029,0 9px 22px #162e2959;
+    }
+    .place:focus-visible .tag {outline:4px solid #164c82;outline-offset:3px}
+    .place:active .tag {transform:translate(-50%,-50%)}
+    dialog {width:min(930px,90vw);color:var(--ink);border:0;border-radius:24px;padding:26px 30px 24px;background:#fffef8;box-shadow:0 30px 90px #0e362b50}
+    dialog::backdrop {background:#0c302d89;backdrop-filter:blur(5px)}
+    .heading h2 {font-size:24px;letter-spacing:.04em}
+    .heading h2 small {font-size:16px;margin-left:16px;color:#68766d;font-weight:550}
+    .heading .square {background:#eef2ea}
+    .days {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+    .day {background:#f3f6f0;border-radius:16px;overflow:hidden;padding:0 10px 10px}
+    .day h3 {display:flex;justify-content:space-between;align-items:baseline;padding:12px 8px;font-size:20px}
+    .day h3 span {font-size:14px;color:#566f68;font-weight:600}
+    .exam {display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:12px 10px;border:1px solid #dfe6dc;border-radius:12px;background:white}
+    .exam+.exam {margin-top:8px}
+    .exam:hover {background:#fff5d6;border-color:#e3bd61}
+    .exam>.mark {grid-row:1/3;color:var(--color);width:26px;height:26px}
+    .exam>.next {grid-column:3;grid-row:1/3;width:16px}
+    .exam b {font-size:17px;color:var(--color)}
+    .exam small {font-size:13px;color:#536760;white-space:nowrap;grid-column:2}
+    .reminder {font-size:15px;background:#fff2d4;color:#704514;border-radius:12px;padding:13px 16px}
+    .reminder b {margin-right:12px}
+    .tools .exit,:fullscreen .enter {display:none}
+    :fullscreen .tools .exit {display:block}
+    #notice {position:absolute;top:calc(100% + 12px);right:var(--gutter);padding:12px 18px;border-radius:14px;background:white;box-shadow:0 3px 16px #15373447}
+  </style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6.5-2.8-10-2v15c3.5-.8 7-.1 10 2 3-2.1 6.5-2.8 10-2V4c-3.5-.8-7 0-10 2Zm0 0v15"/></symbol>
+    <symbol id="scales" viewBox="0 0 24 24"><path d="M12 3v18m-5 0h10M4 7l8-2 8 2M5 7l-3.5 8a4.5 4.5 0 0 0 7 0L5 7Zm14 0-3.5 8a4.5 4.5 0 0 0 7 0L19 7Z"/></symbol>
+    <symbol id="triangle" viewBox="0 0 24 24"><path d="M3 20V4a1 1 0 0 1 1.7-.7l16 16a1 1 0 0 1-.7 1.7H4a1 1 0 0 1-1-1ZM3 11h2m-2 5h2m4 5v-2m5 2v-2"/></symbol>
+    <symbol id="scroll" viewBox="0 0 24 24"><path d="M5 19V5a2.5 2.5 0 0 0-2.5-2.5H16A3 3 0 0 1 19 6v10m-14-8H2V5a2.5 2.5 0 0 1 .5-2.5M5 19a2 2 0 0 0 4 0v-3h13v2a3 3 0 0 1-3 3H7M9 7h6m-6 4h4"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="voice" viewBox="0 0 24 24"><path d="M5 17a9 9 0 1 1 6 3.8L4 22Z"/><path d="m8 16 4-9 4 9m-7-3h6"/></symbol>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M20.5 3c-.5 2-5 2-8.5 2a8.3 8.3 0 0 0-8.3 8.3A7.5 7.5 0 0 0 11 21C18 21 22 15 20.5 3ZM2 22l12-12"/></symbol>
+  </svg>
+  <header class="bar">
+    <div class="brand">
+      <img src="主页素材/书签.svg" alt=""><h1>期末备考地图</h1><span class="subtitle">七年级上册</span>
+    </div>
+    <div class="tools">
+      <button type="button" class="control accent" id="timetable" aria-haspopup="dialog" aria-controls="schedule">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg>
+        考试日程<svg class="tail" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <a class="control" href="exam.html" target="_blank" rel="noopener" title="在新标签页打开考试说明摘要">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3a1 1 0 0 1 1-1h8l6 6v13a1 1 0 0 1-1 1H5Zm9-1v6h6M9 12h7m-7 4h5"/></svg>
+        考试说明<svg class="tail" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+      </a>
+      <button type="button" id="screen" class="control square" aria-label="进入全屏" title="进入全屏">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="enter" d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><path class="exit" d="M8 4v5H3m18 0h-5V4m0 16v-5h5m-18 0h5v5"/></svg>
+      </button>
+    </div>
+    <p id="notice" role="status" hidden></p>
+  </header>
+  <main class="campus" aria-label="学科入口">
+    <nav class="landscape" aria-label="七科备考地图">
+      <a class="place" style="--x:13%;--y:37%;--color:#9e4031" href="语文/七上语文期末备考站.html" data-day="11" data-time="08:00–10:00" data-duration="120" aria-label="语文，打开冲刺地图">
+        <span class="tag"><span class="medal"><svg aria-hidden="true"><use href="#book"/></svg></span>语文<svg class="next" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <a class="place" style="--x:36.5%;--y:38%;--color:#795020" href="政治/七上道法期末备考站.html" data-day="11" data-time="13:30–14:40" data-duration="70" aria-label="道德与法治，打开西城成长记">
+        <span class="tag"><span class="medal"><svg aria-hidden="true"><use href="#scales"/></svg></span>道德与法治<svg class="next" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <a class="place" style="--x:63.4%;--y:35.4%;--color:#1e55a4" href="数学/七上数学期末备考站.html" data-day="12" data-time="08:00–09:40" data-duration="100" aria-label="数学，打开冲刺地图">
+        <span class="tag"><span class="medal"><svg aria-hidden="true"><use href="#triangle"/></svg></span>数学<svg class="next" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <a class="place" style="--x:87%;--y:34%;--color:#8b3a20" href="历史/华夏长卷·七上历史期末备考站.html" data-day="12" data-time="10:20–11:20" data-duration="60" aria-label="历史，打开华夏长卷">
+        <span class="tag"><span class="medal"><svg aria-hidden="true"><use href="#scroll"/></svg></span>历史<svg class="next" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <a class="place front" style="--x:19.3%;--y:80%;--color:#07688b" href="地理/地理远征·七上期末考察站.html" data-day="12" data-time="13:30–14:30" data-duration="60" aria-label="地理，打开地理远征">
+        <span class="tag"><span class="medal"><svg aria-hidden="true"><use href="#globe"/></svg></span>地理<svg class="next" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <a class="place front" style="--x:49.2%;--y:79%;--color:#9d3557" href="英语/七上英语期末备考站.html" data-day="13" data-time="08:00–09:40" data-duration="100" aria-label="英语，打开英语小镇">
+        <span class="tag"><span class="medal"><svg aria-hidden="true"><use href="#voice"/></svg></span>英语<svg class="next" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <a class="place front" style="--x:84.5%;--y:80%;--color:#166644" href="生物/生物探索园·七上生物期末备考站.html" data-day="13" data-time="10:20–11:20" data-duration="60" aria-label="生物，打开生物探索园">
+        <span class="tag"><span class="medal"><svg aria-hidden="true"><use href="#leaf"/></svg></span>生物<svg class="next" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+    </nav>
+  </main>
+  <dialog id="schedule" aria-labelledby="schedule-title">
+    <div class="heading">
+      <h2 id="schedule-title">考试日程<small>2027 年 1 月</small></h2>
+      <button class="control square" type="button" aria-label="关闭日程" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="days">
+      <section class="day" data-day="11"><h3>1 月 11 日<span>星期一</span></h3></section>
+      <section class="day" data-day="12"><h3>1 月 12 日<span>星期二</span></h3></section>
+      <section class="day" data-day="13"><h3>1 月 13 日<span>星期三</span></h3></section>
+    </div>
+    <p class="reminder"><b>英语口语</b>E 听说指定朗读分两次完成，取最高分。<br>U1–U3　2026 年 12 月 26–27 日　　　U4–U6　2027 年 1 月 1–3 日</p>
+  </dialog>
+  <script>
+    const schedule = document.querySelector('#schedule');
+    for (const place of document.querySelectorAll('.place')) {
+      const {day, time, duration} = place.dataset;
+      const exam = place.cloneNode(false);
+      exam.className = 'exam';
+      exam.removeAttribute('aria-label');
+      const icon = place.querySelector('.medal svg').cloneNode(true);
+      icon.classList.add('mark');
+      const subject = document.createElement('b');
+      subject.textContent = place.textContent.trim();
+      const when = document.createElement('small');
+      when.textContent = time + ' · ' + duration + ' 分钟';
+      exam.append(icon, subject, when, place.querySelector('.next').cloneNode(true));
+      schedule.querySelector('.day[data-day="' + day + '"]').append(exam);
+    }
+    document.getElementById('timetable').onclick = () => schedule.showModal();
+    schedule.querySelector('button').onclick = () => schedule.close();
+    schedule.addEventListener('click', event => {
+      if (event.target !== schedule) return;
+      const r = schedule.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) schedule.close();
+    });
+    const toggle = document.getElementById('screen');
+    if (!document.fullscreenEnabled) toggle.remove();
+    toggle.onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch {
+        const notice = document.getElementById('notice');
+        notice.textContent = '请使用浏览器菜单进入全屏。';
+        notice.hidden = false;
+        setTimeout(() => { notice.hidden = true; }, 3200);
+      }
+    };
+    document.addEventListener('fullscreenchange', () => {
+      toggle.title = document.fullscreenElement ? '退出全屏' : '进入全屏';
+      toggle.setAttribute('aria-label', toggle.title);
+    });
+  </script>
+</body>
+</html>
