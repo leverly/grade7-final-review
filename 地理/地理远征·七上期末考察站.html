@@ -578,6 +578,107 @@ body:not([data-view=atlas]) .insignia svg{width:23px}
 .criteria .row{justify-content:flex-end}
 .criteria details{margin:8px 0;overflow-wrap:anywhere}
 .criteria summary{cursor:pointer;color:var(--water-deep)}
+
+/* Course navigation, question selection and feedback on desktop. */
+.studySteps{display:flex;gap:12px;margin-left:auto;align-items:center;color:var(--note);font-size:13px}
+.studySteps span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.studySteps i{display:grid;place-items:center;font-style:normal;font-weight:650;border-radius:50%;width:21px;height:21px;background:#e3eef9}
+.studySteps [aria-current]{font-weight:750;color:var(--water)}
+.studySteps [aria-current] i{background:var(--water);color:white}
+.topicRow .goLearn small{display:block;font-weight:550;color:var(--note);font-size:12px}
+.goLearn [data-state^=复测通过]{background:#cff8ef;color:#08745d}
+.topicRow .goDrill{white-space:nowrap;font-size:13px}
+.topicRow .goLearn{padding:7px 0}
+@media(max-width:1360px){.topicGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.topicGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.studySteps{gap:7px}}
+.lessonPractice{margin:14px 0 6px;justify-content:flex-start;gap:10px}
+.lessonPractice .beginPoint,.lessonPractice .beginPoint:hover,.lessonPractice .beginPoint svg{color:white}
+.lessonPractice .beginPoint{padding:8px 15px;min-height:40px;font-size:16px}
+.lessonPractice .studyCounts{font-size:13px}
+#predictF:not(:empty){background:#fff;margin:0 16px 14px;padding:12px 16px;border-radius:14px;font-size:15px;line-height:1.65;border:1px solid var(--rule);color:var(--ink)}
+#predictF .row{gap:10px;margin-top:8px}
+#predictF button{min-height:33px;padding:5px 12px;font-size:14px}
+#predictF [aria-pressed=true]{color:white;background:var(--water)}
+#predictF output:not(:empty){display:block;color:var(--water-deep);margin-top:9px}
+.studyQuestion.question{padding:20px 26px;margin:10px auto 20px;max-width:1050px}
+.studyQuestion .options{gap:9px}
+.studyQuestion h2{font-size:21px;margin:10px 0 14px}
+.studyQuestion .option{padding:9px 15px;min-height:48px}
+.studyQuestion .option[aria-pressed=true]:enabled{box-shadow:inset 0 0 0 1px var(--water);border-color:var(--water);background:#e4f1ff;color:var(--water-deep)}
+.studyQuestion .option[aria-pressed=true]:enabled em{background:var(--water);color:white;border-radius:5px;padding:0 6px}
+.studyQuestion .qfig svg{display:block;max-height:305px;pointer-events:none}
+.studyQuestion .qfig .flag svg{margin:auto;max-height:265px}
+.studyQuestion .qfig .world span{color:white;background:#134e96}
+.attemptBar,.judgeActions{display:flex;align-items:center;gap:14px;margin-top:16px}
+.attemptBar .plain,.judgeActions .plain:first-child{margin-right:auto}
+.attemptBar .primary:disabled{color:#59718d;background:#dce9f5;opacity:1;box-shadow:none;cursor:default}
+#judge{scroll-margin-bottom:18px}
+#judge .good,#judge .bad{font-size:16px;line-height:1.55;padding:12px 16px}
+#judge p{margin:4px 0;color:inherit}
+#judge small{color:var(--body)}
+.studyQuestion .judgeActions button{min-height:40px;padding:8px 13px}
+
+
+.reasonsF button[aria-pressed=true]{background:#e4f1ff;color:var(--water-deep);border-color:var(--water);box-shadow:inset 0 0 0 1px var(--water)}
+#confirmReason{margin-top:16px}
+.studyQuestion .option:focus-visible,.studyQuestion button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.studyQuestion .qfig svg .targetF,.applyPoint svg .targetF{pointer-events:none}
+.writeParts .partReview .row{flex-wrap:wrap;gap:6px}
+.writeParts .transferPart{margin-top:6px}
+.writeParts .problemGap{font-size:14px;background:#fff4ee;border-radius:8px;color:#9e4226;padding:8px 10px}
+
+.criteria label{display:block;cursor:pointer;color:var(--body);font-size:15px}
+.criteria input.missPart{width:16px;height:16px;accent-color:#aa2546;vertical-align:middle}
+.criteria li{list-style:none}
+.criteria ul{padding-left:0}
+.criteria li:has(input:checked) label{color:#ac2643;font-weight:600}
+.pickItem span{flex:none}
+.pickItem svg{flex:none}
+#ridgeNext:not(:empty){margin:14px 0}
+#choices [aria-pressed=true],#field .world span[aria-pressed=true]{color:white;background:var(--water);border-color:var(--water)}
+#choices .commitGame{width:100%;margin-top:8px}
+#choices .commitGame:disabled{opacity:.55}
+/* shared-review:start */
+/* Only the subject map and the normal point workflow use this shell.
+   Native papers, simulations, print views and dialogs keep their own controls. */
+body[data-review] { --bar:68px; --head:68px; --mast:68px }
+body[data-review]>header,body[data-review]>#app>header.bar,
+body[data-review=map] :is(#note,#launch,#ticket,.dock,#intro,.ocean .ticket,.openIndex,.garden .station,.garden .lookup,.allLink,.hero .all,#homePlan,.art a.pin),
+body[data-review=study] :is(.topicSteps ol,.point-rail,.teach .flow,.teach .crumbs,.course .studySteps,.content>.steps,.sixStrip .trailCount small,.point-page>.line:first-child>a:last-child,.content>.crumb>a:first-child,.content>.crumb>a:first-child+span) {
+  display:none!important
+}
+body[data-review=study] {background:#f3f6f2}
+body[data-review=study] .topicSteps {align-self:start}
+body[data-review=study] #app .topicSteps .pointFlags {margin-top:12px}
+body[data-review=study] :is(.point-rail+.point-heading,.teach .title) {margin-top:0}
+body[data-review=study] .teach .title {margin-bottom:16px}
+body[data-review=study] .sixStrip .trailCount {margin-left:auto}
+body[data-review=study] :is(#forecast .actions a.primary,.directPractice,.lessonPractice .beginPoint,.sixStrip .direct,.point-main [onclick="beginPoint()"],[data-act=ptResume],.startPractice [data-act=start]) {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:42px;padding:9px 18px;border-radius:10px;background:#116450;color:white;
+  border:1px solid #116450;box-shadow:none;font:700 16px/1.4 "PingFang SC","Microsoft YaHei",system-ui,sans-serif
+}
+body[data-review=study] :is(#forecast .actions a.primary,.directPractice,.lessonPractice .beginPoint,.sixStrip .direct,.point-main [onclick="beginPoint()"],[data-act=ptResume],.startPractice [data-act=start]):hover {background:#084838}
+body[data-review=map] .unit-pin {display:flex;gap:9px;align-items:center;border:3px solid white;color:#183951;padding-right:16px}
+body[data-review=map] .unit-pin span {min-width:2.1em;width:auto;padding:0 .5em;border-radius:22px}
+body[data-review=map] .unit-pin[aria-pressed=true] {background:#ae3542;color:white}
+body[data-review=map] .unit-pin[aria-pressed=true] span {background:white;color:#9d3557}
+body[data-review=map] .unit-pin:hover {background:#ffe4a9;color:#523813}
+body[data-review=map] .town {min-height:575px}
+@media print {#review-shell {display:none!important}}
+body[data-review=study] {min-height:100vh}
+body[data-review=study] #study {background:transparent}
+body[data-review=study] :is(.point-submit,.submitChoice,[data-act=ptSubmit],[data-act=submit],[onclick="submitQ()"],#submit) {
+  background:#116450;color:#fff;box-shadow:none;border:1px solid #116450;
+  border-radius:10px;min-height:42px;padding:9px 18px;font:700 16px/1.4 "PingFang SC","Microsoft YaHei",system-ui,sans-serif
+}
+body[data-review=study] :is(.point-submit,.submitChoice,[data-act=ptSubmit],[data-act=submit],[onclick="submitQ()"],#submit):disabled {opacity:1;color:#50665d;background:#e1eae5;border-color:#e1eae5;cursor:not-allowed}
+body[data-review=study] :is(.point-submit,.submitChoice,[data-act=ptSubmit],[data-act=submit],[onclick="submitQ()"],#submit):enabled:hover {background:#084838}
+body[data-review=study] :is(.fixNow,.btn.transfer,.advanceChoice,.correctNow,.primary.launchTrial,[data-act=ptCorrect],[data-act=ptNext],[data-act=correct],[data-act=transfer],[onclick="nextTest()"],[onclick="correctPoint()"],[data-act=again].primary,#practice a.primary[href*="/retest/"]) {
+  background:#116450;color:#fff;box-shadow:none;border:1px solid #116450;
+  border-radius:10px;min-height:42px;padding:9px 18px;font:700 16px/1.4 "PingFang SC","Microsoft YaHei",system-ui,sans-serif
+}
+/* shared-review:end */
 </style></head><body><header></header><main></main>
 <dialog></dialog><div id="toast" role="status"></div><script>
 'use strict';
@@ -706,15 +807,15 @@ qs(`1|自转方向|从北极上空看，地球的自转方向是什么？|逆时
 3|直射点|北极圈内出现极昼范围最广的一天，太阳直射哪里？|北回归线|南回归线|赤道|北极圈|北半球夏至，太阳直射到达最北位置，北极圈内出现极昼。
 3|昼长变化|从秋分到冬至，北京的昼夜如何变化？|昼短夜长，昼渐短|昼长夜短，昼渐长|昼长夜短，昼渐短|昼短夜长，昼渐长|直射点位于南半球并向南移动，北京昼比夜短，且白昼逐渐缩短。`)
 unit('地图与地形','方向、比例尺与等高线',18,'山地勘测队',4,4)
-slide(8,'map',"车站在学校的哪个方向？",
+slide(8,'map',"谁是起点，北方在哪里？",
  "地图三要素是*方向、比例尺、图例*。判断“甲在乙的哪边”，先站在*乙*的位置，再看向甲。",[
   ["定方向", "有经纬网，经线指南北，纬线指东西。有指向标，先找北。两者都没有时，通常按*上北下南、左西右东*。"],
-  ["认符号", "找出学校和车站。图例告诉你符号和颜色代表什么，注记是图上的文字或数字。从学校向右上看，车站在东北方。"],
-  ["说分布", "观察三个村落，先说集中还是分散，再找它们都靠近什么。图上村落集中在河流附近，*沿河呈带状分布*。"]
+  ["认符号", "找出公园和书店。图例告诉你符号和颜色代表什么，注记是图上的文字或数字。判断方位时，把指向标平移到起点。"],
+  ["说分布", "观察三个村落，先说集中还是分散，再找它们都靠近什么。留意河道和公路，比较哪条线和村落的*分布走向*更接近。"]
  ],
  "把题目中的两个地点对调，方向也要反过来。东和西相反，东北和西南相反。",
- "车站在学校东北方。小林从车站直奔学校，往哪边走？",
- "向西南走。这次站在车站，原来指向东北的箭头要掉头。遇到斜放的地图，先把指向标的北端转到上方。")
+ "指向标朝上，从村落乙去村落甲，往哪边走？",
+ "向西南走。以乙为起点，甲在它的左下方。遇到斜放的地图，先把指向标的北端转到上方。")
 slide(8,'map',"比例尺的分母越大，细节越多吗？",
  "比例尺＝*图上距离 ÷ 实地距离*。图幅相同，分母越小，比例尺*越大*，范围*越小*，内容*越详细*。",[
   ["读单位", "1 千米＝100 000 厘米。数字式 1∶100 000，写成文字就是图上 1 厘米代表实地 1 千米。线段式可以用尺子直接比。"],
@@ -735,8 +836,8 @@ slide(8,'terrain',"把山水平切开，怎样看出哪边陡？",
  "只能确定大于 400 米且小于 500 米。两条线之间的坡度可能变化，即使亭子画在正中间，也未必恰好是 450 米。")
 slide(8,'ridge',"山谷和山脊，哪个能找到小溪？",
  "看等高线的弯曲方向。凸向高处是*山谷*，凸向低处是*山脊*。先读数值，再看尖端。",[
-  ["找山谷", "在图中甲处沿等高线描出弯曲处。尖端朝向数值较大的一侧，说明这里向山里凹进去。两侧的水汇到谷底，可能形成小溪。"],
-  ["找山脊", "看图中乙处，尖端朝向数值较小的一侧，说明山体向外伸出。想象骑在屋脊上，水向两边分开，山脊常是*分水岭*。"],
+  ["找山谷", "在图中丁处沿等高线描出弯曲处。尖端朝向数值较大的一侧，说明这里向山里凹进去。两侧的水汇到谷底，可能形成小溪。"],
+  ["找山脊", "看图中丙处，尖端朝向数值较小的一侧，说明山体向外伸出。想象骑在屋脊上，水向两边分开，山脊常是*分水岭*。"],
   ["选路线", "想缓一点上山，选等高线较疏处，避开陡崖。盘山公路沿等高线附近绕行，用更长的路程换更缓的坡度。"]
  ],
  "看数值判断哪里高。图纸上方可能是低处，水也可能向北流。",
@@ -822,16 +923,16 @@ slide(16,'weather',"“明天多雨”和“夏季多雨”有什么不同？",
  "*天气*说短时间的大气状况，变化快。*气候*说一个地区多年的平均状况和变化特征，相对稳定。",[
   ["看时间", "“明天有雨”是一次预报，属于天气。“这里夏季通常多雨”是许多年反复出现的规律，属于气候。"],
   ["认符号", "多云还看得到部分太阳，阴的云量更多。雨线越多通常雨越大，雪看雪花，雷阵雨找闪电。点开符号表，找找*雾、霾、沙尘暴*。"],
-  ["当主播", "试着按地点、时间、天气变化、气温、风和建议的顺序说。滨河市明天多云转中雨，气温 12～19℃，东北风 4 级，出门请带伞。"]
+  ["当主播", "试着按地点、时间、天气变化、气温、风和建议的顺序说。滨河市明天晴转小雨，气温 9～16℃，南风 3 级，出门请带伞。"]
  ],
  "雾常用三条水平线，霾像横放的 8，沙尘暴常带 S 形。遇到不同画法，以题图图例为准。",
  "小安说“今年暑假有一天特别凉，所以这里夏季气候凉爽”。证据够吗？",
  "不够。一天特别凉只能说明那天的天气。判断夏季气候，需要比较当地多年夏季的气温资料。")
-slide(16,'wind',"国旗向东南飘，吹的是什么风？",
+slide(16,'wind',"国旗向西北飘，吹的是什么风？",
  "风向报*来向*。从站点圆心朝有风羽的一端看。风力记短羽 *1* 级、长羽 *2* 级、风旗 *8* 级，合起来算。",[
-  ["看旗子", "旗子被吹向东南，风从相反的西北方来，就叫*西北风*。先用手指从西北划到东南，起点就是风向。"],
-  ["读风杆", "图上的风杆从圆心向西北伸出，风羽在西北端。把风向改成西北风，对照刚才的动作。"],
-  ["数风羽", "把风力调到 5 级，看见两长一短。按课本约定，2＋2＋1＝5。调到 8 级，看看风旗长什么样。"]
+  ["看旗子", "旗子被吹向西北，风从相反的东南方来，就叫*东南风*。先用手指从东南划到西北，起点就是风向。"],
+  ["读风杆", "把风向改成东南风。风杆从圆心向东南伸出，风羽在东南端，对照刚才的动作。"],
+  ["数风羽", "把风力调到 7 级，看见三长一短。按课本约定，2＋2＋2＋1＝7。调到 8 级，看看风旗长什么样。"]
  ],
  "飘动的国旗指向风吹去的方向，天气符号的风杆从圆心指向风来的方向。题图有图例时先看图例。",
  "风杆从圆心向北伸出，有一面风旗和一根短风羽。风向、风力各是什么？",
@@ -881,8 +982,8 @@ slide(17,'prec',"靠海就一定多雨吗？",
 slide(18,'chart',"读气候图，怎样把冷暖和干湿说到一起？",
  "最热月提示*南北半球*，最冷月看*冬季冷暖*，降水柱看*雨量和季节分配*。",[
   ["认坐标", "横轴读月份。这张图的橙线读左轴气温，蓝柱读右轴降水。画图时逐月描点连线，降水柱从零线起画，柱宽相同。"],
-  ["看曲线", "选地中海气候。7 月约 29℃，1 月约 10℃，年较差 19℃。7 月前后最热，提示位于北半球。1 月前后最热通常提示南半球。"],
-  ["配雨柱", "7 月只有约 3 毫米，1 月约 65 毫米。连起来说，*夏季炎热干燥，冬季温和多雨*。各月柱高相加，得到年降水量。"]
+  ["看曲线", "先找曲线最高和最低点，分别读左轴，两个读数相减得到气温年较差。7 月前后最热，提示位于北半球。1 月前后最热通常提示南半球。"],
+  ["配雨柱", "选温带海洋性气候。1 月约 60 毫米，7 月约 49 毫米，各月都有雨。结合气温曲线可判断*终年温和湿润*。各月降水量相加得到年降水量。"]
  ],
  "最冷月均温在 15℃ 以上通常提示热带。若在 0～15℃，还要看是全年湿润、夏雨、冬雨还是少雨，并结合地理位置判断。",
  "某地 1 月 25℃、降水 5 毫米，7 月 10℃、降水 80 毫米。它在哪个半球？更像哪种气候？",
@@ -1406,12 +1507,13 @@ function figure(id){
   f+=lbl(503,54,'↑ 北',16)
  }else if(id==='map'){
   f=`<rect x="12" y="12" width="536" height="294" rx="12" fill="#153448"/><path d="M30 280Q190 240 244 146T518 71" fill="none" stroke="#48b8ee" stroke-width="13"/><path d="M41 93L487 250M131 192L398 71" stroke="#bcab7f" stroke-width="4" fill="none"/>${lbl(75,52,'↑ 北',20)}${lbl(451,286,'● 村落　━ 河流',15)}${circ(131,192,7,mint)}${lbl(117,178,'学校',19)}${circ(398,71,7,gold)}${lbl(398,48,'车站',19)}${[[105,247],[222,197],[300,104]].map(a=>circ(...a,7,'#faf4dc')).join('')}${line(180,288,280,288,'white',4)}${lbl(230,280,'1 千米',15)}`
- }else if(id==='ridge'){
+ }else if(id==='ridge'||id==='demoRidge'){
+  const demo=id==='demoRidge',bend=demo?-38:49
   for(let i=0;i<5;i++){
    let y=70+i*46
-   f+=`<path d="M40 ${y}H115L175 ${y-49}L235 ${y}H338L398 ${y+49}L458 ${y}H506" fill="none" stroke="#91dcbe" stroke-width="2.4"/>`+lbl(530,y+5,600-i*100,15)
+   f+=`<path d="M40 ${y}H115L175 ${y-bend}L235 ${y}H338L398 ${y+bend}L458 ${y}H506" fill="none" stroke="#91dcbe" stroke-width="2.4"/>`+lbl(530,y+5,600-i*100,15)
   }
-  f+=lbl(175,149,'甲',21,gold)+lbl(398,149,'乙',21,gold)+lbl(77,31,'↑ 北',16)+lbl(496,31,'海拔 / 米',15)
+  f+=lbl(175,149,demo?'丙':'甲',21,gold)+lbl(398,149,demo?'丁':'乙',21,gold)+lbl(77,31,'↑ 北',16)+lbl(496,31,'海拔 / 米',15)
  }else if(id==='observe'){
   let v=[8,14,26,16]
   v.forEach((a,j)=>{let x=86+128*j
@@ -1498,7 +1600,7 @@ function visual(r,v){
   show(1);return
  }
  if(v==='types'||v==='chart'){
-  let k=v==='types'?0:5
+  let k=v==='types'?0:6
   r.innerHTML=`<select aria-label="气候类型">${climateTypes.map(([n],i)=>`<option value="${i}" ${i===k?'selected':''}>${n}气候</option>`).join('')}</select><div class="climateView"></div><output></output>`
   r.oninput=()=>{let m=climateTypes[+$('select',r).value];$('.climateView',r).innerHTML=v==='types'?typeMap(+$('select',r).value)+cap('同类气候的代表地点 · 对照地形与海陆位置'):chart(m[4],m[5])+cap('橙线为月均温，蓝柱为月降水量 · 教学示例数据')
    $('output',r).textContent=m[1]+(v==='chart'?' 年较差 '+(Math.max(...m[4])-Math.min(...m[4]))+'℃，年降水量 '+sum(m[5])+' 毫米。':'')}
@@ -1511,7 +1613,7 @@ function visual(r,v){
  const figs={
  solar:()=>'<h3>距太阳由近到远</h3>'+planetArt()+cap('水金地火 · 木土天海　大小与间距为示意'),
  timeline:()=>inset(5,53,222,313,356)+cap('点击放大中国航天时间轴'),
- map:()=>figure(v)+cap('用指向标定方位，用比例线段估算距离'),
+ map:()=>practiceMap()+cap('用指向标定方位，用比例线段估算距离'),
  ridge:()=>figure(v)+cap('从下向上，等高线数值逐渐增大'),
  digital:()=>inset(9,472,258,237,229)+cap('数字地图规划公交路线 · 点图查看两期遥感影像')+btn('查看城市管理和灾害监测图','source(10)','ghost','map'),
  world:()=>world()+cap('七大洲与四大洋 · 图的左右两端相接'),
@@ -1550,8 +1652,15 @@ function earthData(){
  ['年龄','约 46 亿年'],['地址','银河系 · 太阳系第 3 颗行星'],['平均半径','约 6371 千米'],['极直径','约 12 714 千米'],['赤道周长','约 4 万千米'],['表面积','约 5.1 亿平方千米'],['质量','约 5.97 × 10²⁴ 千克'],['地表平均气温','约 15℃，随统计时段而异']
  ].map(([x,y])=>`<tr><td>${x}</td><td>${y}</td></tr>`).join('')}</table><p>两极稍扁，赤道略鼓。把极半径约 6357 千米乘 2，就能估算极直径。</p><small>对应指导第 3 页 · 物理参数参考 NASA Earth Fact Sheet</small>`)
 }
+// The worked example has its own layout, separate from the assessed school route.
+const studyAnchors=[['公园',392,229],['书店',170,85],['村落甲',108,245],['村落乙',216,185],['村落丙',315,85]]
+function practiceMap(){
+ const points=studyAnchors.map(([name,x,y],j)=>circ(x,y,7,j<2?mint:'#faf4dc')+lbl(x+20,y-14,j<2?name:name.slice(-1),18)).join('')
+ return svg(`<rect x="12" y="12" width="536" height="294" rx="12" fill="#153448"/><path d="M32 67Q195 180 380 102T515 50" fill="none" stroke="#48b8ee" stroke-width="12"/><path d="M47 279L216 185 315 85 470 30M170 85L392 229" stroke="#bcab7f" stroke-width="4" fill="none"/>`+
+  lbl(62,48,'↑ 北',19)+points+line(175,288,275,288,'white',4)+lbl(225,280,'1 千米',15)+lbl(422,283,'白点为村落，黄线为道路',15))
+}
 function measure(r){
- const anchors=[['学校',131,192],['车站',398,71],['村落甲',105,247],['村落乙',222,197],['村落丙',300,104]]
+ const anchors=studyAnchors
  let start=null
  const pic=$('svg',r)
  pic.style.cursor='crosshair'
@@ -1563,7 +1672,8 @@ function measure(r){
   else{let [name,a,b]=start
    if(Math.hypot(x-a,y-b)<1){out.textContent='再选一个不同的地点';return}
    let d=Math.hypot(x-a,y-b)/100
-   out.textContent=name+' → '+n+'，约为比例线段的 '+d.toFixed(2)+' 倍，实地约 '+d.toFixed(2)+' 千米。'
+   const azimuth=(Math.round(Math.atan2(x-a,b-y)/(Math.PI/4))+8)%8
+   out.textContent=name+' → '+n+'，约为比例线段的 '+d.toFixed(2)+' 倍，实地约 '+d.toFixed(2)+' 千米。'+(pos===0?'以'+name+'为起点，按北箭头判读，约向'+dirs[azimuth]+'。':'')
    pic.insertAdjacentHTML('beforeend',`<path class="measure" d="M${a} ${b}L${x} ${y}" stroke="#ffdc71" stroke-width="3" stroke-dasharray="6 4"/>`)
    start=null
   }
@@ -1928,19 +2038,19 @@ const handsOn=(()=>{
   build({pic,tools,tell,group,slide,track})
  }
  function ridge({pic,tell,group}){
-  pic.innerHTML=figure('ridge')
+  pic.innerHTML=figure('demoRidge')
   const map=$('svg',pic)
   const paths=[
-   ['M126 86L175 146V260','M224 86L175 146'],
-   ['M392 129L338 195V258','M404 129L458 195V258']
+   ['M169 129L115 195V258','M181 129L235 195V258'],
+   ['M349 86L398 146V260','M447 86L398 146']
   ]
-  const buttons=group(['甲处降雨','乙处降雨','一起对比'],pour)
+  const buttons=group(['丙处降雨','丁处降雨','一起对比'],pour)
   function pour(k){
    select(buttons,k)
    $('.streams',pic)?.remove()
-   const streams=paths.map((pair,j)=>k===j||k===2?pair.map(d=>path(d,'none','#073356',10)+path(d,'none',blue,6)+path(d,'none',ice,3,'class="handFlow" stroke-dasharray="5 18"')).join('')+tag(j?398:175,292,j?'山脊 · 分流':'山谷 · 汇流',148):'').join('')
+   const streams=paths.map((pair,j)=>k===j||k===2?pair.map(d=>path(d,'none','#073356',10)+path(d,'none',blue,6)+path(d,'none',ice,3,'class="handFlow" stroke-dasharray="5 18"')).join('')+tag(j?398:175,292,j?'山谷 · 汇流':'山脊 · 分流',148):'').join('')
    map.insertAdjacentHTML('beforeend',`<g class="streams">${streams}</g>`)
-   tell(['甲的尖端朝向高处，两侧的水在谷底汇合后向南流。','乙的尖端朝向低处，水从脊线向两侧分流。','甲能汇成小溪。乙是分水岭，水分别流向两侧。'][k],k===2)
+   tell(['丙的尖端朝向低处，水从脊线向两侧分流。','丁的尖端朝向高处，两侧的水在谷底汇合后向南流。','丁能汇成小溪。丙是分水岭，水分别流向两侧。'][k],k===2)
   }
   pointer(pic,x=>pour(x<.51?0:1),false)
   tell('北边是 600 米，南边是 200 米。先找高处。')
@@ -2500,7 +2610,7 @@ const handsOn=(()=>{
   timeline:['分派航天任务','拖动任务卡到图上，或先点卡片，再点目的地。',missions],
   locator:['经纬网定位','拖动光点或点选交点，让经纬度和目标一致。',position],
   shadow:['测量正午影长','选节气或拖动时间轴。哪一天正午的影子最短？',sundial],
-  ridge:['等高线上的水滴','点甲、乙两地降雨。哪边能汇成溪流？',ridge],
+  ridge:['等高线上的水滴','点丙、丁两地降雨。哪边能汇成溪流？',ridge],
   digital:['规划上学路线','试走两条路线。下暴雨后，哪条还能通行？',route],
   world:['海岸线拼图','拖动名称到图中，或先点名称再点字母。',landforms],
   atlas:['横跨太平洋','点洲洋名称或移动地图。试着把太平洋放到中间。',atlas],
@@ -2560,13 +2670,38 @@ function game(i){
    info(`<p class="good">✓　${yes}</p>`+btn('下一步','','primary','','chevron-right'));$('button',fb).onclick=()=>{locked=false;tries=0;setup()}
   }
  }
+ function confirmPick(values,grade,marks=[]){
+  let pick=null
+  const buttons=$$('button',choices)
+  const submit=document.createElement('button')
+  submit.type='button'
+  submit.disabled=true
+  submit.className='primary commitGame'
+  submit.textContent='提交答案'
+  choices.append(submit)
+  function select(t){
+   if(locked||!values.includes(t))return
+   pick=t
+   buttons.forEach((b,k)=>b.setAttribute('aria-pressed',values[k]===t))
+   marks.forEach((b,k)=>b.setAttribute('aria-pressed',k===t))
+   submit.disabled=false
+   info('')
+  }
+  buttons.forEach((b,k)=>b.onclick=()=>select(values[k]))
+  marks.forEach((b,k)=>{b.style.cursor='pointer';b.onclick=()=>select(k)})
+  submit.onclick=()=>{
+   if(locked||pick==null)return
+   grade(pick)
+   submit.disabled=true
+   if(locked)buttons.forEach(b=>b.disabled=true)
+   else submit.textContent='提交订正'
+  }
+ }
  function choose(names,answer,good,hint,after){
   choices.innerHTML=names.map(n=>btn(n,'','option')).join('')
-  $$('button',choices).forEach((b,k)=>b.onclick=()=>{
-   if(locked)return
-   b.classList.add(k===answer?'right':'wrong')
+  confirmPick(names.map((_,k)=>k),k=>{
    if(k===answer&&after)after()
-   result(k===answer,good,hint)
+   result(k===answer,good,'你选了「'+names[k]+'」。'+hint)
   })
  }
  function setup(){
@@ -2608,8 +2743,7 @@ function game(i){
    function select(t){if(locked||atlasOrder.slice(0,j).includes(t))return
     if(t===k)buttons[t].textContent=n
     result(t===k,n+'定位成功。'+(j===parts-1?'七大洲和四大洋都找到了！':''),'你选的是'+places[t][0]+'。目标靠近 '+coords(...places[k].slice(1))+'。')}
-   buttons.forEach((b,t)=>{b.style.cursor='pointer';b.onclick=()=>select(t)})
-   $$('button',choices).forEach(b=>b.onclick=()=>select(+b.textContent-1))
+   confirmPick($$('button',choices).map(b=>+b.textContent-1),select,buttons)
   }
   if(i===5){
    let [d,s,w,t]=weather[j]
@@ -2628,7 +2762,9 @@ function game(i){
     const pic=$('svg',field);pic.style.cursor='crosshair'
     pic.onclick=e=>{let box=pic.getBoundingClientRect(),x=(e.clientX-box.left)/box.width*560,y=(e.clientY-box.top)/box.height*330
      if(Math.abs(67+m*39-x)>20){info('<p class="bad">请在目标月份正上方点选。</p>');return}
-     check(isT?(272-y)/3-40:(272-y)/.6)}
+     const grid=$('input',choices)
+     grid.value=(Math.max(0,Math.min(8,(272-y)/30))).toFixed(1)
+     info('<p>图底向上 '+grid.value+' 格，可改选后落笔。</p>')}
    }
    paint(false);goal.innerHTML=`补绘 <b>${name} ${target}${unit}</b>。在图中对应月份、对应高度点一下。也可选择该点距图底的格数。`
    const val=isT?(target+40)/10:target/50
@@ -2746,6 +2882,8 @@ if(!book.progress){
  }
 }
 const visits=i=>book.progress[i]?.runs??0
+// Reconstruct older active plots exactly, including missed questions reopened from the queue.
+book.newFrom??=sites.map(({i})=>visits(i)+(book.drafts[i]?1:0))
 function earned(){return sites.filter(s=>visits(s.i)).length}
 function nextSite(i){
  const cycle=sites.slice(i+1).concat(sites.slice(0,i+1))
@@ -2759,7 +2897,7 @@ function stationStatus(i){
  if(book.drafts[i])return '继续考察'
  const last=book.progress[i]
  if(!last)return '待探索'
- return last.passed?'复测通过':last.needsReview?'需回看':'已考察'
+ return last.verified&&last.newReview?'复测通过':last.needsReview?'需回看':'已考察'
 }
 const compass=`<svg width="43" height="43" viewBox="0 0 48 48" fill="none" aria-hidden="true">
  <defs><linearGradient id="seaCompass" x1="4" y1="3" x2="41" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#00BFE1"/><stop offset=".72" stop-color="#1969EE"/><stop offset="1" stop-color="#284CDF"/></linearGradient></defs>
@@ -2776,7 +2914,7 @@ function header(){
 }
 function fieldGuide(){
  pop('远征指南',`<div class="expHelp">
- <p>任选一站出发考察，或打开「全部考点」，点名称看讲解、点题数做练习。地图上的「待订正」可重练做错的选择题、综合题漏答的小问和考察自查中的「需补」。口答「再背一次」单独标在考点旁。</p>
+ <p>任选一站出发考察，或打开「全部考点」，点名称看讲解、点「直接练习」可跳过讲解。选好后提交，错题先订正，再换题复测。地图上的「待订正」可重练做错的选择题、综合题漏答的小问和考察自查中的「需补」。口答「再背一次」单独标在考点旁。</p>
  <p>考察结束后可以立即换图复测。先独立作答，再核对判断、依据和原答。</p>
  <p>${storeOK?'学习进度和未完成的考察保存在本机浏览器。':'当前浏览器无法保存进度，请保持页面打开。'}</p></div>`)
 }
@@ -2803,7 +2941,7 @@ function home(i){
  <div class="eyeline"><span>${icon('flag',17)}${s.place}</span><button class="chapterJump" onclick="catalogF(${s.mi})">本章 ${modules[s.mi].slides.length} 个考点 ${icon('chevron-right',16)}</button></div>
  <h2>${task.title}</h2><p>${task.lead}</p>
  <div class="ticketInfo">${icon('clock-3',16)}约 ${d?.review?4:done&&!d?'4–6':6} 分钟<em></em>${s.skill}</div>
- ${!d&&done?`<div class="repeatTrip">${linkField('分步练习','enterTrip('+i+')','','outlineField')}${linkField('换图复测','enterTrip('+i+',true)','','depart')}</div>`:
+ ${!d&&done?`<div class="repeatTrip">${linkField('分步练习','enterTrip('+i+')','','outlineField')}${linkField(visits(i)<4?'换图复测':'同图巩固','enterTrip('+i+',true)','','depart')}</div>`:
  linkField(d?'继续考察':'出发考察','enterTrip('+i+')','arrow-right','depart')}
  </div></div>
  <a class="openIndex" href="#allPoints">${icon('list',18)}全部考点<span>${notes.length}</span>${icon('chevron-right',17)}</a>
@@ -2835,11 +2973,13 @@ function openMapOrCatalog(){
 }
 function pointRowF(sl,i,j){
  const title=pointNames[i][j],seen=state.visited[i+'-'+j],a=resultsOf(sl.items)
- const status=a.wrong?'待订正':state.recall[i+'-'+j]==='again'?'再背一次':a.n?'已测':seen?'已读':'未读'
- const badge=a.wrong||status==='再背一次'?icon('rotate-ccw',14):a.n?icon('check',15):seen?icon('eye',14):j+1
+ const c=pointCounts(sl),again=state.recall[i+'-'+j]==='again'
+ const status=c.due?'待订正':c.done?'复测通过 '+c.done+'/'+c.total:again?'再背一次':c.fixes?'已订正':a.n?'已练':seen?'已看':''
+ const desc=status||'未看'
+ const badge=c.due||again?icon('rotate-ccw',14):c.done===c.total?icon('check',15):seen?icon('eye',14):j+1
  return `<div class="topicRow">
- <button class="goLearn" aria-label="${title}，${status}，看讲解" title="${sl.title}" onclick="lesson(${i},${j})"><span data-state="${status}">${badge}</span>${title}</button>
- <button class="goDrill" aria-label="${title}，练习 ${sl.items.length} 题" onclick="topicQuiz(${i},${j})">${sl.items.length} 题 ${icon('chevron-right',14)}</button></div>`
+ <button class="goLearn" aria-label="${title}，${desc}，看讲解" title="${sl.title}" onclick="lesson(${i},${j})"><span data-state="${status}">${badge}</span><div>${title}${status?'<small>'+status+'</small>':''}</div></button>
+ <button class="goDrill" aria-label="${title}，直接练习 ${sl.items.length} 题" onclick="topicQuiz(${i},${j})">${sl.items.length} 题 · 直接练习 ${icon('chevron-right',14)}</button></div>`
 }
 function directoryF(){
  const [i,j]=state.where
@@ -2852,7 +2992,7 @@ function directoryF(){
  <p id="emptyPoints" hidden>没有找到相关考点，请换个关键词。</p><div class="topicGrid">${modules.map((m,i)=>`<section class="topicGroup" id="group-${i}" tabindex="-1">
  <h3>${m.name}<span>${sites.find(a=>a.mi===i).place}</span></h3>
  ${m.slides.map((sl,j)=>pointRowF(sl,i,j)).join('')}</section>`).join('')}</div>
- <div class="indexFoot"><span>点考点看讲解，点题数练习。答过一道选择题即算已测。</span>${linkField('返回地图','home()','map','backF')}</div>
+ <div class="indexFoot"><span>点名称先看讲解，也可直接练习。复测记录按单点技能计算，考察进度单独保存。</span>${linkField('返回地图','home()','map','backF')}</div>
  </section>`
 }
 function filterPoints(query){
@@ -2950,7 +3090,7 @@ function daylightTask(v){
  const n=v%2===0, after=v%4<2
  const place=n?'北纬 40°':'南纬 40°',m=n?6:12
  const dates=after?[m+' 月 22 日',(m%12+1)+' 月 7 日',(m%12+1)+' 月 22 日']:[m-1+' 月 22 日',m+' 月 7 日',m+' 月 22 日']
- const hours=after?[14.8,14.6,14.2]:[14.2,14.6,14.8],key=after?0:2
+ const hours=v<book.newFrom[2]?(after?[14.8,14.6,14.2]:[14.2,14.6,14.8]):[[14.8,14.6,14.2],[14.9,14.7,14.1],[14.2,14.6,14.8],[14.1,14.7,14.9]][v%4],key=after?0:2
  return {title:'何时白昼更长？',lead:'为日影台选个观测日。',
  material:`在[+${place}]的观测站，[两名队员]带着[一根竖杆]，要从图中选出[+白昼最长的一天]，并报告三天间的白昼变化。`,
  circle:'圈出观测地点的纬度和选择日期的标准。',fig:'三次昼夜记录',unit:'全天 24 时',tool:'点一条昼夜带，比较白昼与夜晚的时长。',options:dates,key,read:hours.map(h=>`白昼 ${h} 小时　·　黑夜 ${(24-h).toFixed(1)} 小时`),
@@ -2982,7 +3122,12 @@ function windTask(v){
 
 function climateTask(v){
  const idx=v%4
- const temp=[3,6,11,16,21,25,28,26,22,16,10,5],rain=[15,15,25,35,60,110,170,150,75,45,25,12]
+ const [temp,rain]=[
+  [[3,6,11,16,21,25,28,26,22,16,10,5],[15,15,25,35,60,110,170,150,75,45,25,12]],
+  [[26,24,21,17,13,9,7,9,12,16,20,24],[18,24,46,59,74,130,148,128,92,72,51,26]],
+  [[8,10,14,19,22,25,29,27,23,20,14,9],[30,40,60,79,105,146,176,96,71,55,35,25]],
+  [[22,23,21,19,16,13,10,12,16,19,21,23],[86,58,51,70,85,110,140,115,92,63,56,83]]
+ ][v<book.newFrom[4]?0:idx]
  const months=[[4,6,7,9],[3,5,8,10],[4,6,8,11],[2,5,7,9]][idx]
  const min=[20,18,24,20][idx],max=[80,65,120,70][idx],key=months.findIndex(m=>temp[m-1]>=min&&rain[m-1]<max)
  const m=months[key]
@@ -3026,19 +3171,25 @@ function townTask(v){
 }
 function oceanTask(v){
  const key=[0,3,1,2][v%4],names=['大陆架','海沟','大陆坡','洋盆'],tags=['近岸、平缓且水深小于 200 米的浅海','海底狭长而深的凹地','大陆架外缘的陡坡','深海中较平坦的广大区域']
- const feature=[0,2,3,1][key], features=['大陆架','大陆坡','洋盆','海沟'],depth=[100,2300,4200,8000],points=[[151,83],[248,149],[377,206],[482,320]]
+ const feature=[0,2,3,1][key], features=['大陆架','大陆坡','洋盆','海沟'],depth=[[100,2300,4200,8000],[150,1800,3800,7100],[80,2500,4600,7400],[120,2100,4100,6900]][v<book.newFrom[6]?0:v%4]
+ const points=depth.map((d,j)=>[[151,248,377,482][j],80+d*.03])
+ const [a,b,c,e]=points.map(p=>p[1])
+ const profile=`M0 30L65 80 151 ${a} 201 86 248 ${b} 278 ${c-5} 377 ${c} 438 ${c-4} 482 ${e} 523 156 600 191V360H0Z`
  return {title:'浮标应该放在哪？',lead:'放下测深绳，辨认海底地形。',material:`[清晨]，测深船从[西岸]出发。请在剖面中寻找[+${tags[feature]}]，布设浮标，并[+判断海底地形]。`,circle:'圈出目标海域的特征和需要作出的判断。',fig:'由岸向海的剖面',unit:'水深 / 米',tool:'点测站，放下测深绳。纵向比例已放大。',options:fourF.map(a=>a+'站'),key,read:depth.map((d,i)=>fourF[i]+'站　·　水深约 '+d+' 米'),
  question:'浮标投在哪一站？',reason:'如何判断这里的地形？',reasons:[`水深约 ${depth[key]} 米，符合${features[key]}的特点。`,`水深约 ${depth[(key+2)%4]} 米，是${features[(key+2)%4]}。`,'只看离岸距离就足够判断，不必看水深和起伏。'],
  tip:'向下读水深。先找浅水和深水，再看剖面是和缓、陡斜还是深陷。',prompt:'报出测站、水深与海底地形，解释剖面的哪个特征支持你的判断。',checks:[`${fourF[key]}站，水深约 ${depth[key]} 米。`,`该处为${names[feature]}。`,`从剖面指出特征，${tags[feature]}。`],
- draw(k){return boxF(0,0,600,360,'#eff9ff')+boxF(0,80,600,280,'#9ddfff')+pathF('M0 80H600',blueF,2)+txtF(68,27,'海平面',16,blueF)+pathF('M0 30L65 80 151 83 201 86 248 149 278 201 377 206 438 202 482 320 523 156 600 191V360H0Z','#4871a2',2,'#d5def6')+
+ draw(k){return boxF(0,0,600,360,'#eff9ff')+boxF(0,80,600,280,'#9ddfff')+pathF('M0 80H600',blueF,2)+txtF(68,27,'海平面',16,blueF)+pathF(profile,'#4871a2',2,'#d5def6')+
  seriesF(5,j=>pathF(`M15 ${80+j*60}h30`,inkF,2)+txtF(38,102+j*60,j*2000,15))+
  points.map(([x,y],i)=>targetF(x,45,fourF[i],i,k)+pickF(i,pathF(`M${x} 65V${y}`,k===i?rustF:inkF,k===i?4:1.5,'none','stroke-dasharray="5 4"')+dotF(x,y,6,k===i?rustF:inkF,'white')+txtF(x,y+26,depth[i],16))+(i===k?pathF(`M${x-13} 73h26l-6 9h-14Z`,rustF,1,'#f69639'):'')).join('')}
  }
 }
 function horizonTask(v){
  let near=v%2===1,key=near?0:2
+ const height=v<book.newFrom[7]?0:v%4
+ const mid=[242,273,236,289][height],distance=[186,mid,318]
+ const viewpoint=['岸边','海堤','灯塔','山坡'][height]
  return {title:near?'归船先露出哪里？':'能看到整艘船吗？',lead:'观察帆船越过地平线的过程。',material:`在[晴天]，[+固定观察高度]，用望远镜跟踪一艘[白帆]小船。小船正[+${near?'从地平线外驶近':'驶向远方并越过地平线'}]。`,circle:'圈出观察条件中保持不变的高度和船的行驶方向。',
- fig:'岸上望远镜记录',unit:'忽略大气折射',tool:'点航程位置，观察船的哪些部分可见。',options:['较近处','地平线附近','更远处'],key,
+ fig:viewpoint+'望远镜记录',unit:'忽略大气折射',tool:'点航程位置，观察船的哪些部分可见。',options:['较近处','地平线附近','更远处'],key,
  read:['船身和桅杆都可见','只见帆和桅杆上部','整艘船都被遮住'],question:near?'靠岸过程中，在哪个位置第一次能看全船？':'在哪个位置桅杆也消失了？',
  reason:near?'从远到近，先看到什么？':'从近到远，先消失的是什么？',
  reasons:[near?'先看到桅杆上部，后看到船身。':'船身先消失，桅杆后消失。',near?'先看到船身，后看到桅杆上部。':'桅杆先消失，船身后消失。','船身和桅杆总是同时出现或消失。'],tip:'按题目指定的方向读航程。想象一艘船绕到球的另一面，船身和桅杆哪个更低？',
@@ -3048,8 +3199,8 @@ function horizonTask(v){
  const ship=(x,y)=>`<g transform="translate(${x} ${y})">${pathF('M-52 0H54L31 25H-29Z',inkF,2,'#f56a6a')+pathF('M0 0V-99',inkF,4)+pathF('M-5 -88L-43 -10H-5Z M6 -71L41 -10H6Z','#53848c',1.5,'#fffdf2')+pathF('M2 -101l28 8 -28 8Z',rustF,1,'#fd873c')}</g>`
  return boxF(0,0,600,360,'#eef8ff')+seriesF(3,i=>{
  let x=112+i*188
- return pickF(i,boxF(x-89,60,178,189,'#c4ecff',10)+ship(x,[186,242,311][i])+boxF(x-89,211,178,51,'#52b9fc')+pathF('M'+(x-89)+' 211h178','#317793',2)+boxF(x-89,262,178,97,'#eef8ff')+txtF(x,294,['较近处','地平线附近','更远处'][i],18)+pathF('M'+(x-89)+' 60h178v202h-178Z',k===i?rustF:'#adc7c6',k===i?4:1))
- })+txtF(300,36,near?'← 船驶近':'船驶远 →',19)+txtF(300,334,'同一岸上视点　·　船体大小示意',15)}
+ return pickF(i,boxF(x-89,60,178,189,'#c4ecff',10)+ship(x,distance[i])+boxF(x-89,211,178,51,'#52b9fc')+pathF('M'+(x-89)+' 211h178','#317793',2)+boxF(x-89,262,178,97,'#eef8ff')+txtF(x,294,['较近处','地平线附近','更远处'][i],18)+pathF('M'+(x-89)+' 60h178v202h-178Z',k===i?rustF:'#adc7c6',k===i?4:1))
+ })+txtF(300,36,near?'← 船驶近':'船驶远 →',19)+txtF(300,334,viewpoint+'固定视点　·　船体大小示意',15)}
  }
 }
 function mission(i,v){return [slopeTask,gridTask,daylightTask,windTask,climateTask,townTask,oceanTask,horizonTask][i](v)}
@@ -3106,7 +3257,7 @@ function ridgeSheet(i,j){
  ${ridgeQuestions.map((q,j)=>`<div class="ridgeQuestion"><strong>${j+1}. ${q}</strong>${opened?
   '<div class="mytext">'+esc(a.answers[j])+'</div>'+data.criteria[j].map((t,k)=>`<div class="rubricF"><div>${t}</div><div>${[true,false].map((ok)=>`<button aria-pressed="${a.marks[2*j+k]===ok}" onclick="ridgeMark(this,${2*j+k},${ok})">${ok?'已写':'需补'}</button>`).join('')}</div></div>`).join(''):
   `<textarea aria-label="第 ${j+1} 问" rows="3" maxlength="500" oninput="state.ridgeF.answers[${j}]=this.value;save()">${esc(a.answers[j])}</textarea>`}</div>`).join('')}
- ${opened?`<p id="ridgeCount"></p>${linkField('完成自查，返回考点','finishRidge()','check','leaf fullF')}`:linkField('提交三问，看风向实验','openRidge()','arrow-right','leaf fullF')}</div></div>
+ ${opened?`<p id="ridgeCount"></p><div id="ridgeNext"></div>${linkField('完成自查，返回考点','finishRidge()','check','leaf fullF')}`:linkField('提交三问，看风向实验','openRidge()','arrow-right','leaf fullF')}</div></div>
  </div>`)
  if(opened){ridgeLabSwitch(data.w);ridgeCount()}
  save()
@@ -3121,6 +3272,10 @@ function openRidge(){
 }
 function ridgeCount(){
  const a=state.ridgeF
+ const missing=ridgeQuestions.findIndex((_,n)=>evidence[ridgeId(a,n)]?.pending)
+ $('#ridgeNext').innerHTML=a.marks.includes(null)?'':missing>=0?
+  linkField('订正第 '+(missing+1)+' 问',`retryField(evidence['${ridgeId(a,missing)}'])`,'rotate-ccw','outlineField fullF'):
+  linkField((state.ridgeSeen??[]).includes((a.v+1)%4)?'同图巩固':'换题复测','finishRidge(true)','arrow-right','outlineField fullF')
  $('#ridgeCount').textContent='已自查 '+a.marks.filter(x=>x!==null).length+' / 6　·　需补 '+a.marks.filter(x=>x===false).length+' 项'+(a.marks.includes(false)?'。标「需补」的小问可从地图重练。':'')
 }
 function ridgeMark(el,j,ok){
@@ -3129,11 +3284,14 @@ function ridgeMark(el,j,ok){
  for(let b of el.parentNode.children)b.setAttribute('aria-pressed',b===el)
  save();ridgeCount()
 }
-function finishRidge(){
+function finishRidge(again=false){
  const a=state.ridgeF
  if(a.marks.includes(null))return toast('请逐条对照原答，完成自查。')
+ const seen=state.ridgeSeen??=[]
+ if(!seen.includes(a.v))seen.push(a.v)
  state.ridgeF={v:(a.v+1)%4,answers:['','',''],marks:Array(6).fill(null)}
- save();lesson(...ridgeFrom);toast('自查完成，再练时会更换材料。')
+ save();if(again)return ridgeSheet()
+ lesson(...ridgeFrom);toast('自查完成，再练时会更换材料。')
 }
 
 // A section view uses the very same transect and contour interval as the map.
@@ -3176,12 +3334,442 @@ function zoomF(){
  pop(d.profile?'雪岭地形剖面':m.fig,`<div class="zoomF"><svg id="zoomPlot" viewBox="0 0 600 360">${renderPlot(d,m)}</svg></div><p id="zoomRead">${measureF(d,m)}</p><div class="row">${btn('缩放图表',"document.querySelector('.zoomF').classList.toggle('largeF')",'ghost','zoom-in')}${btn('回到任务','modal.close()','primary','arrow-left')}</div>`,true)
 }
 
+// Each line is one skill. The two prompts and the first two answers correspond in order.
+// Each base question has a separate reserve. Only an unseen prompt earns credit.
+const transferById={}
+function reserve(raw){
+ for(const line of raw.trim().split('\n')){
+  const [skill,x,y,a,b,c,d,why,alt]=line.split('|')
+  if(!why||new Set([a,b,c,d]).size!==4)throw Error('复测材料不完整 '+skill)
+  const variants=[x,y].map((stem,i)=>{
+   const [q,art]=stem.split('@')
+   return {id:skill+':'+i,q,art,opts:i?[b,a,c,d]:[a,b,c,d],why:i&&alt?alt:why}
+  })
+  if(transferById[skill])throw Error('重复配题 '+skill)
+  transferById[skill]={skill,variants}
+ }
+}
+reserve(`
+q30|北箭头已转向。从营地到塔楼应朝哪里走？@dir0|换一张定向图。从营地到塔楼应朝哪里走？@dir1|西北|东南|东北|西南|北指右，西指上。路线朝纸面右上，即西北。|北指左，东指上。路线朝纸面右上，即东南。
+ext30|图角写着「蓝线代表河流」，这部分叫什么？|河旁写着「清溪」两个字，属于什么？|图例|注记|比例尺|指向标|图例解释符号，注记标明名称或数字。
+ext31|从图中三座村庄的位置看，分布有什么特点？@town0|图中村庄主要沿什么分布？@town1|沿公路|沿河流|围绕湖泊|沿山脊|比较三个村庄都靠近哪一种线状地物，蓝线为水系，黄线为道路。
+q31|图上1厘米代表250米。两段路长3厘米、5厘米，实地共多长？|图上比例尺1∶80 000，步道长7.5厘米，实地多长？|2千米|6千米|20千米|60千米|全长8厘米，乘250米得2000米，即2千米。|每厘米代表800米，7.5×800＝6000米，即6千米。
+ext33|图上4厘米代表1千米，数字式比例尺是多少？|图上2厘米代表3千米，数字式比例尺是多少？|1∶25 000|1∶150 000|1∶2500|1∶600 000|1千米化成100 000厘米，再把4∶100 000约成分子为1。|3千米化成300 000厘米，两边同时除以2。
+ext34|同样图幅，哪幅地图最适合看街区细节？|同样图幅，哪张图能容纳最广的流域范围？|1∶8000|1∶800 000|1∶80 000|1∶18 000|分母越小，比例尺越大，细节越多。要看大范围则反过来选。
+ext36|地图放大一倍，原来代表1千米的1厘米比例线段同步变为2厘米，代表的实距如何变？|原比例线段标1千米，放大后量得这条线长4厘米。此时图上2厘米代表多少？|仍为1千米|0.5千米|2千米|4千米|图和比例线段同步缩放，同一条标尺代表的实距不变。|缩放后以新标尺为准，2厘米相当于半条标尺。
+q32|河面海拔80米，崖顶海拔540米，相对高度是？|山口海拔610米，谷底海拔190米，二者相对高度是？|460米|420米|620米|800米|用崖顶海拔减河面海拔，540−80＝460米。|相对高度是海拔差，610−190＝420米。
+ext37|两条线都通往山顶。搬运仪器应选哪条较缓的路？@slope1|同一山顶，哪条路线的平均坡度较大？@slope2|乙线|甲线|坡度相同|必须知道行走速度|同一高差，等高线稀疏的乙线水平距离更长。|比较相同高差下的水平距离。图中甲线等高线更密，水平距离短。
+ext38|营地在相邻的450米和500米线之间，可能海拔多少？|一处不在等高线上的观景台位于500米和550米线之间，海拔可能是多少？|475米|520米|500米|550米|海拔应严格位于相邻两线的数值之间，无须正好取中间值。
+ext39|闭合线由外向内为100、200、300米，中心比周围怎样？|闭合线由外向内为900、800、700米，中心比周围怎样？|较高|较低|等高|可直接判为鞍部|从外到内读海拔，数值变大表示中部高，变小表示中部低。
+ext40|沿海图上多条等高线完全重合，最可能是哪种地貌？|两山峰之间的相对低地，等高线呈相对的弧形，叫什么？|陡崖|鞍部|河口三角洲|海峡|等高线重合代表近乎垂直的陡崖。|两峰之间像马鞍一样的低处叫鞍部。
+q33|根据图上数值，哪里更易汇水成沟？@ridge0|换一幅等高线图，哪处是分水岭？@ridge1|乙处|甲处|两处都汇水|两处都分水|等高线向较高数值凸出的乙处为山谷，水向谷底汇集。|甲处等高线向低值凸出，水从山脊分向两侧。
+ext41|图中乙处小河主要流向哪里？@ridge0|图中甲处溪流将向哪里流？@ridge2|北|南|西|东|溪水从高处流往低处，先查图上南北两端的海拔。
+ext43|同升高300米，公路怎样改线更缓？|水平距离都为1千米，哪种改变能使坡度减小？|水平距离从1千米增至3千米|爬升从300米减至100米|把地图放大两倍|把等高距标小|坡度取决于高差和水平距离。高差一样则路长更缓。|同样的水平距离，爬升越少越缓。改图不会改变实际坡度。
+q34|统计山火威胁几所学校，需要叠加火场范围和什么？|急救车想避开堵车路段，在路网图上应叠加什么？|学校位置|实时车速|月均温|岩石类型|要统计受影响学校，需判断各校是否落入火场。|实时车速揭示哪些路段正在拥堵，再用路网重新规划。
+ext44|救援队要先报出自己的经纬度，直接用什么？|有了位置，还要根据限行和封路重新选路，主要靠什么？|卫星定位|数字地图路径分析|纸质年鉴|水深剖面|定位解决人在哪里，数字地图按空间数据和限制条件规划路线。
+ext45|判断城市十年建设用地变化，应比较什么？|比较湖区岸线多年变化，最要避免哪种干扰？|同区域同尺度的两期影像|把丰水期与枯水期直接对比|只看最新公交图|只对比两张气温图|比较地表变化需要统一范围和比例尺，并控制季节差异。
+q10|20°S、40°N、60°S、80°N中最长的纬线是？|哪条纬线和40°S等长？|20°S|40°N|60°S|80°N|纬线越接近赤道越长，南北纬度数相同则等长。
+ext9|制作地球仪，赤道平面与地轴怎样相交？|地球仪的北极和南极通过什么连成一条直线？|垂直相交|由地轴相连|两者平行|沿赤道相连|地轴穿过球心和两极，垂直于赤道平面。
+ext10|船沿40°S纬线向东，什么数值不变？|沿60°E经线从10°N向北走到50°N，什么数值不变？|纬度|经度|离赤道的距离|离北极的距离|沿同一纬线东西移动，经度变化，纬度保持不变。|同一经线上各点经度相同，向北移动时纬度改变。
+q11|按度数变化判断图中P点坐标。@net0|另一幅网格中P点的坐标是什么？@net1|70°W、20°N|130°E、20°S|70°E、20°S|130°W、20°N|向左经度增大为西经，向上纬度增大为北纬。|向右经度增大为东经，向下纬度增大为南纬。
+ext13|在下列记录中，哪一条纬度超过了允许范围？|在下列记录中，哪一条经度超过了允许范围？|91°S、20°E|38°N、181°E|90°N、110°W|10°N、179°W|纬度最大为90°，经度最大为180°。先找南北纬或东西经的字母，再比较度数。
+ext14|从5°E沿赤道向西走15°，终点经度是多少？|从10°W沿赤道向东走30°，终点经度是多少？|10°W|20°E|20°W|40°E|经过0°经线后要换东西经字母，只计算越过0°后剩下的度数。
+route-1-1|图中Q位于P的什么方向？@net0|从图中Q回到P，主要朝什么方向？@net1|西南|东北|西北|东南|上北下南，Q在P左下方。调换出发点与目的地，方向相反。
+q12|某岛在25°W、8°S，属于哪两个半球？|某港在155°E、12°N，属于哪两个半球？|南半球、西半球|北半球、东半球|北半球、西半球|南半球、东半球|25°W在20°W以西5°，S表示南纬。|155°E在160°E以西5°，N表示北纬。
+q13|组成经线圈，45°W应与哪条经线配对？|与70°E正相对的是哪条经线？|135°E|110°W|45°E|70°W|相对的两条经线相差180°，一东一西时度数相加为180°。
+ext16|哪条东西半球界线以东紧邻东半球？|哪条东西半球界线以东紧邻西半球？|20°W|160°E|0°|180°|从20°W向东经0°到160°E，这一段为东半球。
+q14|观测站位于28°S，属于哪两带？|观测站位于62°N，属于哪两带？|低纬、南温带|高纬、北温带|低纬、热带|高纬、北寒带|纬度带分界为30°和60°，热量带分界约为23.5°和66.5°，还要看南北纬。
+ext18|从35°S向北，最先跨过哪条特殊纬线？|从55°N向北，最先跨过哪条特殊纬线？|南回归线|北极圈|赤道|北回归线|由南向北，南纬度数先减小，过赤道后北纬度数增加。
+ext19|当地每年恰有一天正午太阳直射，可能位于哪里？|当地一年有两次太阳直射，可能位于哪里？|北回归线上|10°S|45°N|70°S|直射点在两条回归线之间往返，回归线上只到一次，线间经过两次。
+ext20|6月下旬到80°S，可能看到什么？|12月下旬到80°S，可能看到什么？|极夜|极昼|正午太阳直射|始终昼夜等长|南极圈内在南半球冬季可能极夜，在当地夏季可能极昼。
+`)
+reserve(`
+q20|用地球仪演示自转。观察者面向赤道、北极在上，近侧标记怎样移动？|飞船在南极正上方观察，地球看起来怎样转？|由左向右|顺时针|由右向左|逆时针|面向赤道时左西右东，近侧标记随地球自西向东运动。|从南极上空看地球自转是顺时针，从北极上空看才是逆时针。
+q21|45°E地方时为10时，此刻75°E地方时为几点？|105°E地方时为10时，此刻60°E地方时为几点？|12时|7时|8时|13时|经度差30°，向东早2小时，10加2。|相差45°即3小时，向西减，10减3。
+ext21|小球不透明且不转，固定灯光能产生什么？|保持灯不动，转动不透明小球，赤道上标记点会发生什么？|同时存在亮面和暗面|交替进入亮面和暗面|产生四季变化|形成月相变化|球体不透明使光照只能覆盖一半。|自转让同一地点依次经过亮面与暗面，出现昼夜交替。
+q22|保持地轴倾斜，公转中北极朝向太阳再转为背向，北半球会出现什么？|若只观察一天内同一地点由白昼进入黑夜，主要应看哪一现象？|由夏季过渡到冬季|自转使当地转入背光面|四季在一天内更替|太阳绕地球一周|北极先朝向后背向太阳，北半球受热由多变少，是公转中的季节变化。|一天内出现昼夜更替，主要由自转造成。四季更替才与公转和地轴倾斜有关。
+ext24|光量相同，受光面积从20降到10平方厘米，单位面积所得能量是原来多少？|光束斜射后光斑面积变成原来2倍，光量不变，单位面积所得能量为原来多少？|2倍|一半|4倍|不变|每单位面积所得能量等于总能量除以受光面积。面积减半时能量密度加倍，面积加倍时能量密度减半。
+ext25|南半球温带正值秋季，北半球温带是什么季节？|南半球温带正值春季，北半球温带是什么季节？|春季|秋季|冬季|夏季|地轴倾斜且公转时朝向基本不变，两半球同一时期季节相反。
+q23|南极圈内极昼范围最广时，太阳直射哪里？|北半球白昼最长的节气，太阳直射哪里？|南回归线|北回归线|赤道|北极圈|哪一半球迎来夏至，太阳就直射该半球的回归线。
+q24|北半球夏至到秋分之间，北京白昼有何特点？|北半球冬至到春分之间，北京白昼有何特点？|昼长夜短，昼渐短|昼短夜长，昼渐长|昼长夜短，昼渐长|昼短夜长，昼渐短|直射点在北半球但向南移，白昼超过12小时却在缩短。|直射点仍在南半球但向北移，白昼不足12小时却在变长。
+ext26|从北半球夏至起约三个月，昼夜近等长，是什么节气？|从北半球冬至起约三个月，昼夜近等长，是什么节气？|秋分|春分|冬至|夏至|太阳在二分日直射赤道。夏至之后是秋分，冬至之后是春分。
+ext27|北京正午同一根旗杆的影长由夏至到秋分如何变化？|从冬至到春分，天津正午同一旗杆的影长如何变化？|逐渐变长|逐渐变短|始终不变|每天消失|直射点南移，北京正午太阳高度逐渐降低，影子变长。|直射点北移，天津正午太阳高度逐渐升高，影子变短。
+q50|哪句话概括多年气候特征？|哪句话能直接指导今晚收晾晒的衣服？|这里往年冬季多雪|今晚有阵雨|本地河网密集|城区海拔低|气候要有多年统计或典型季节特征。|需要短时天气预报，多年平均不能决定今晚是否下雨。
+q51|根据图例，机场出现了什么天气？@fog|能见度下降，图中符号表示什么？@haze|雾|霾|雷阵雨|大雪|本课图例中三条水平线表示雾，横放的8表示霾。
+ext69|「阴转晴，4～16℃」应怎样播报？|「晴转阴，4～16℃」应怎样播报？|先阴后晴，最低4℃|先晴后阴，最高16℃|全天阴，平均10℃|全天晴，最低16℃|「转」前是先出现的天气，两个温度是最低和最高值，不能确定均温。
+q52|按风杆、风羽读出这次观测。@wind0|观测站换了风向，图中风向和风力是什么？@wind1|南风4级|东北风3级|北风4级|西南风3级|风杆向南，来向为南。两根长羽共4级。|风羽端在东北，一长一短共3级。
+ext71|旗面向西北，观察员应报什么风？|炊烟向东南飘，说明吹什么风？|东南风|西北风|东北风|西南风|旗面和烟指去向，风向名称用相反的来向。
+ext73|西风5级，风羽端和羽数应怎样画？|东风3级，风羽端和羽数应怎样画？|向西，两长一短|向东，一长一短|向东，两长一短|向西，一长一短|从圆心看向来风方向，每根长羽2级、短羽1级。
+q53|四次读数为−4、0、8、4℃，平均多少？|四次读数为−6、2、10、6℃，平均多少？|2℃|3℃|8℃|12℃|四数相加得8，8÷4＝2℃。|四数相加得12，12÷4＝3℃。
+ext74|观测气温的箱体为什么要有百叶窗？|温度计为什么不能贴紧晒热的墙面？|使空气流通并遮挡阳光|避免墙面传热干扰|收集更多太阳能|防止空气流动|测量空气温度时既要通风，又要避开太阳直射和周围热源。
+ext75|晴朗平静的一天，地面整夜散热后气温通常何时最低？|正午后地面仍向空气供热，气温通常何时最高？|日出前后|14时左右|午夜|正午12时整|日出前后散热已持续一夜。|地面和空气升温存在时间差，最高气温通常晚于正午。
+ext76|一日最高5℃、最低−8℃，日较差为多少？|一日最高−2℃、最低−11℃，日较差为多少？|13℃|9℃|3℃|−9℃|最高减最低，5−（−8）＝13℃。|最高数值是−2，−2−（−11）＝9℃。
+ext77|用图中最暖、最冷月求气温年较差。@clim0|换到南半球城市，气温年较差为多少？@clim1|24℃|16℃|32℃|12℃|最暖月28℃，最冷月4℃，相差24℃。|最暖月24℃，最冷月8℃，相差16℃。
+q54|降雪时雨量器收集到松雪，应以什么作为降水记录？|雪样融化后只有少量积水，如何读取？|用融化后的等效水深|用配套量筒平视液面读数|直接量松雪厚度|从上方向下俯视|量雪时要让雪全部融化，测得相当于雨水的水层深度。|将融水倒入配套量筒，放平并平视读数以减少误差。
+ext78|某次降雨后，假设雨水不流失、不渗漏、不蒸发，平地水层厚7毫米。降水量多少？|降雪后松雪厚70毫米，融水折合水深12毫米，降水量是多少？|7毫米|12毫米|70毫米|700毫米|降水量指降水在水平面上积成的水层深度，通常用毫米表示。|雪要先化成水，再按相应的水层深度计量。
+q60|北半球中纬度1月，同纬度海洋与陆地相比一般怎样？|北半球中纬度7月，同纬度海洋与陆地相比一般怎样？|海洋较暖|海洋较凉|处处等温|气温都低于0℃|水升温慢、降温也慢。北半球中纬度海洋相对冬暖夏凉。
+ext81|等温距2℃，同样距离甲跨5个间隔，乙跨2个，哪段温差大？|等温距相同，甲线稀、乙线密，相同距离内哪边温差大？|甲|乙|一样大|只由最高气温决定|同样的距离内跨过越多等温间隔，温差越大，疏密不代表绝对温度。
+ext82|海拔相近，哪处年均温通常最高？|海拔相近，哪处年均温通常最低？|5°N沿海|75°N沿海|35°N沿海|45°N沿海|从低纬到高纬，单位面积接受的太阳能总体减少。
+ext83|山脚300米处22℃，海拔2300米的山顶约几度？|山顶2500米处8℃，沿坡降到1500米处约几度？|10℃|14℃|20℃|2℃|升高2000米约降温12℃，22−12＝10℃。|下降1000米约回暖6℃，8＋6＝14℃。
+q61|亚欧大陆中纬度，西岸、内陆、东岸三站中，哪处通常降水最少？|中纬度其余条件相近，哪处受来自东部海洋水汽的影响最大？|大陆内陆站|大陆东岸站|大陆西岸站|三站完全相同|中纬度内陆离海远，水汽输送受阻，降水通常较少。|东岸临近水汽来源，向内陆深入，海洋影响通常减弱。
+ext84|刚果盆地降水较多，主要得益于什么？|南极冰层很厚，年降水却少，原因是什么？|湿热空气易上升|气温低，空气水汽少|内陆湖泊多|终年高温少云|赤道附近热量和水汽充足，对流旺盛。|冰可以长期累积，冰层厚度不能代替年降水量。
+ext86|海上湿润气流如图越过山地，哪侧更湿？@hill0|风向改变后，哪一坡先抬升冷却降雨？@hill1|西坡|东坡|两坡一样|只能看坡度|迎向湿润来风的一侧，气流受迫上升，冷却凝结。背风坡气流下沉增温。
+`)
+reserve(`
+q62|看气温最高的季节，判断图示半球和水热组合。@clim0|看高温月份及雨柱，判断另一城市的半球和夏季特征。@clim1|北半球，夏季多雨|南半球，夏季少雨|北半球，夏季少雨|南半球，夏季多雨|最热月在7月前后，气温高时雨柱也高。|最热月在1月前后，读同月雨柱可见夏季较干。
+ext87|按左温右雨双轴读取7月数据。@axis0|另一城市1月的均温和降水量是哪组？@axis1|28℃、160毫米|24℃、20毫米|16℃、280毫米|20℃、240毫米|先沿月份向上找点和柱顶，橙线对左轴，蓝柱对右轴，切勿交换单位。
+ext89|左轴气温0℃在图中部，右轴降水0在底部。−8℃描在哪里？|同一双轴图，气温为负时的40毫米降水从哪儿起画？|左轴零线以下|右轴零线向上|从气温点向下|右轴零线以下|气温按左轴有正负，降水柱始终从右轴零线向上。
+q63|南纬35°大陆西岸，夏干冬雨，最符合哪类气候？|北纬50°大陆西岸，全年湿润，冬温夏凉，是什么气候？|地中海气候|温带海洋性气候|热带季风气候|温带大陆性气候|先按纬度定位，西岸夏干冬雨是关键证据。|中纬度大陆西岸全年湿润，年较差小，海洋性明显。
+ext90|该地终年高温且无明显旱季，判断气候。@clim2|该地全年高温，雨季与干季分明，位于非洲赤道雨林北侧。@clim3|热带雨林气候|热带草原气候|热带沙漠气候|地中海气候|各月雨柱都较高，符合热带雨林气候。|高温且干湿季明显，再结合非洲雨林外围的位置判断。
+ext91|南亚半岛沿海，夏季降雨高度集中，终年高温，是什么气候？|东非草原上，终年高温，有明显干湿季，属于什么气候？|热带季风气候|热带草原气候|温带季风气候|寒带气候|两地都可有干湿季，还需结合位置。南亚热带季风强，非洲热带草原分布广。
+ext93|亚洲内陆盆地冬冷夏热，降水少，属于什么气候？|亚洲东岸某地冬季寒冷干燥，夏季高温多雨，属于什么气候？|温带大陆性气候|温带季风气候|热带雨林气候|地中海气候|远离海洋的内陆降水少，东岸夏季风能带来大量水汽。
+ext94|赤道附近高山山顶有积雪，关键因素是？|同为海平面附近，北冰洋沿岸比赤道冷，关键因素是？|海拔|纬度|人口密度|房屋高度|先找题中已经排除的条件。高山气温随高度下降，高纬度得到的太阳能较少。
+ext95|根据多年气候资料，水稻旺盛生长期宜安排在哪一阶段？@clim0|图中另一地区夏季种水稻，最要解决什么问题？@clim1|温暖多雨期|高温期灌溉供水|低温时露天播种|冬季清除积雪|水稻生长需要热量和水分同时充足。|最热时段雨量很少，必须考虑水源和灌溉。
+ext97|两城纬度、海拔相近，冬夏温差分别为12℃和32℃，哪座更可能临海？|同纬度同海拔、其余条件相近时，哪座更可能在内陆？|年较差12℃的城|年较差32℃的城|仅看人口最多的城|两城必然相同|海水升降温慢，沿海受调节，气温年较差一般比内陆小。
+q70|出生率9‰、死亡率12‰，自然增长率多少？|出生率1.1%、死亡率0.8%，自然增长率多少？|−3‰|3‰|−3%|19‰|9‰−12‰＝−3‰，人口自然减少。|1.1%−0.8%＝0.3%＝3‰，注意百分号与千分号。
+q71|某地由3.8万人增至6.2万人，增量是多少？|新区人口从7.6万增至11.2万，增量是多少？|2.4万人|3.6万人|10万人|18.8万人|求增量要用期末减期初，保留原来的人口单位。
+ext98|甲800万人、年自然增长率5‰，乙300万人、10‰，谁自然增加更多？|甲200万人、10‰，乙600万人、5‰，谁自然增加更多？|甲|乙|一样多|两地均减少|甲增加4万，乙增加3万。增长率高不一定增量大。|甲增加2万，乙增加3万，别漏乘人口基数。
+ext99|自然减少100人，净迁入350人，总人口怎样变？|自然增加200人，净迁出450人，总人口怎样变？|增加250人|减少250人|增加450人|减少650人|自然增减与净迁移相加，迁入记正、迁出记负。
+q72|8万人居住在200平方千米的岛上，密度是多少？|新区人口15万人、面积500平方千米，密度是多少？|400人／平方千米|300人／平方千米|40人／平方千米|30人／平方千米|先换成80000人，再除以200。|先换成150000人，再除以500。
+ext100|哪一人口稠密区位于北大西洋东岸，工业化早？|南亚哪处水热适宜、平原广布，长期发展农业并聚集人口？|欧洲西部低地|恒河平原|格陵兰岛内部|撒哈拉腹地|欧洲西部低地气候温和、开发早，工业和服务业发达。|恒河平原水热充足，农业发展历史悠久。
+ext101|亚马孙雨林低地限制人口集中的气候因素是？|青藏高原高寒地区限制人口集中的主要因素是？|过于湿热|高寒缺氧|全年炎热干旱|海面结冰|人口分布要综合温度、水分和海拔等因素，不能只看平坦程度。
+ext102|某社区65岁以上人口比例提高，优先增加什么？|新区持续迎来有学龄前儿童的家庭，哪种需求最直接增加？|老年照护服务|幼儿园学位|远洋码头|采矿设备|把服务对象与受影响的年龄段一一对应。
+q73|对照两期图，哪项可直接读出？@urban0|看另一个街区的两期图，哪项变化有图上依据？@urban1|河东房屋增加|河西房屋减少|居民收入提高|地价翻倍|分清河流两侧，数房屋符号。房屋变化能直接观察，收入和价格不能从图上直接读出。
+ext103|沿海村落有养殖塘、渔船和分散低层住宅，主要是什么聚落？|高楼密集，有商业街、地铁换乘站和写字楼，属于哪类聚落？|乡村聚落|城镇聚落|无人区|自然保护区必然无人居住|从主要生产活动、建筑密度和公共服务综合判断。
+ext104|河谷狭长，两侧陡峭，居民点最可能如何分布？|开阔平原多条道路交汇处，聚落易形成什么形态？|顺谷呈带状|围绕路口成团|在陡坡上均匀分布|仅分布在山顶|地形限制建设用地，交通线影响延伸方向。平坦的路口附近可向多方扩展。
+ext105|古城街巷狭窄，旅游车多，怎样兼顾保护？|传统民居屋面受损，怎样延续原有风貌？|外围设换乘点，核心区步行|按原工艺修缮屋面|拆掉老街建高架|全部换成玻璃幕墙|先识别要保护的街巷格局或建筑特色，再选择对原貌扰动较小的方案。
+q74|山村冬季积雪重，优先改哪项？|河谷夏季常积水，怎样减少底层返潮？|加大屋顶坡度|架高地板|改为平屋顶|降低室内地坪|陡顶便于积雪滑落，减轻屋面负担。|架高地板能远离潮湿地面并促进通风。
+ext106|传统小窗厚墙房还配平屋顶，附近风沙大，适应什么环境？|另一地也有厚墙，但陡顶便于积雪滑落，适应什么环境？|炎热干旱|冬季寒冷多雪|全年湿热多雨|终年温和湿润|厚墙可隔热也可保暖，必须结合窗户、屋顶及降水类型判断。
+`)
+reserve(`
+q40|图中箭头指向的陆地，三面环水，属于什么？@shore0|两片海域之间的狭窄水道属于什么？@shore1|半岛|海峡|岛屿|海湾|先判陆地或水域，再看连通关系。半岛一侧连大陆，海峡连通两片海域。
+ext47|把地球表面分成200个等面积方格，海洋约占多少格？|若用200格做面积模型，陆地约占多少格？|142格|58格|71格|29格|海洋占71%，陆地占29%，分别用总格数乘相应比例。
+ext48|破冰船在北极点正下方的冰层下会遇到什么？|考察队在南极点冰盖下钻探，最终到达什么？|北冰洋海水|南极大陆岩层|赤道海岛|亚欧大陆沙漠|冰面相似，但北极点位于海洋，南极点位于大陆。
+q41|船从大西洋经运河到太平洋，穿过南北美洲分界。是哪条运河？|从红海驶入地中海，越过亚非界线。是哪条运河？|巴拿马运河|苏伊士运河|白令海峡|直布罗陀海峡|根据运河两侧的大洲和连通的海域定位，海峡是天然水道。
+ext50|从大到小排在非洲之后、南美洲之前的是？|面积比欧洲小的唯一大洲是？|北美洲|大洋洲|南极洲|亚洲|按面积递减，亚、非、北美、南美、南极、欧、大洋。
+ext51|图中标记位于哪一洋？@sea0|以另一片海域为目标，星号落在哪一洋？@sea1|印度洋|太平洋|北冰洋|大西洋|目标在亚洲以南、非洲以东，属于印度洋。|目标在亚洲、大洋洲以东与美洲以西之间，属于太平洋。
+ext53|沿亚欧界线由北向南，乌拉尔山脉后紧接什么？|沿亚欧界线从大高加索山脉往西，先到什么海域？|乌拉尔河|黑海|红海|巴拿马运河|顺序为乌拉尔山脉、乌拉尔河、里海、大高加索山脉、黑海、土耳其海峡。
+ext54|欧洲大陆部分加上周围所属岛屿，合称什么？|亚洲与欧洲相连的整片陆地叫什么？|欧洲|亚欧大陆|非洲|太平洋|大洲包含大陆部分和所属岛屿。大陆是大片连续陆地，可能跨洲。
+q42|看地形剖面，四周高、中间低，判断类型。@relief0|剖面中面积广、内部平坦且边缘陡的高地叫什么？@relief1|盆地|高原|平原|丘陵|先看整体高低格局，再结合海拔和起伏，不能只看一个点的高度。
+ext57|读剖面判断从西到东的总体变化。@relief2|另一条剖面从西到东总体怎样变化？@relief3|西高东低|西低东高|南高北低|四周高中间低|先核对剖面两端的方向和高度，再概括整体地势。
+ext58|哪一大洲高原广布，常被称为高原大陆？|哪一洲有广阔的东欧平原和中欧平原？|非洲|欧洲|南美洲|北美洲|结合地形区的名称和所在大洲定位。非洲高原广布，欧洲平原面积大。
+q43|观察剖面，标记点所在的平缓浅海是什么？@floor0|这幅新剖面中，标记处狭窄深陷，属于哪种地形？@floor1|大陆架|海沟|大陆坡|海岭|靠近陆地、水浅坡缓是大陆架。狭长深陷且低于两侧洋底的是海沟。
+ext61|大陆架水浅，能给浮游植物提供什么有利条件？|渔场食物链中，浮游生物增加怎样影响鱼类？|光照更充足|食物来源增加|海水完全淡化|潮汐停止|浅海光照条件较好，有利于浮游植物生长，浮游生物又为鱼类提供食物。
+q44|两板块运动如图，边界处陆地最可能怎样变化？@plate0|图示板块向两侧移动，海域长期怎样变化？@plate1|受挤压隆起|张裂扩大|始终静止|昼夜交替|相向箭头表示碰撞挤压，陆地可能隆起。背向箭头表示张裂，海域可能扩大。
+ext62|内陆高山沉积岩含海洋生物化石，说明岩层形成时是什么环境？|古代陆生植物遗迹在近海海底原地发现，说明这里过去可能是什么环境？|海洋|陆地|冰川必然覆盖|没有生命|原地保存的生物遗迹提供当时环境的证据，海陆位置可以改变。
+ext64|按板块模型布设地震监测站，优先关注哪里？|其他条件相近，哪里地壳通常相对稳定？|板块交界带|板块内部|任一回归线|任一大陆海岸|板块交界相互作用强，内部相对稳定，并非绝无地震。
+ext65|按教材六大板块模型，印度半岛主要在哪个板块？|按教材六大板块模型，北京主要在哪个板块？|印度洋板块|亚欧板块|太平洋板块|美洲板块|大洲边界与板块边界并不重合，印度半岛在教材模型中属于印度洋板块，北京在亚欧板块内部。
+q45|渔民在海湾养殖贝类，直接利用哪种资源？|岸边修建潮汐电站直接利用什么？|生物资源|能源资源|化学资源|空间资源|养殖利用水生生物，发电利用潮水运动中的能量，按主要用途分类。
+ext66|同纬度城市甲冬夏6℃与24℃，乙为−2℃与29℃，哪地更靠海？|同纬度甲冬夏−5℃与27℃，乙为8℃与23℃，哪地更靠海？|甲|乙|只比夏温就能确定|两地温差相同|其他条件相近时，海水调温让沿海温差较小。甲18℃，乙31℃。|分别算最高减最低，甲32℃，乙15℃，乙更可能靠海。
+ext67|下列哪项体现海洋通过大气影响农田？|下列哪项直接利用海水中的化学资源？|海风带来水汽形成降雨|蒸发海水获取食盐|开采海底石油|建设深水码头|先经水汽、降水影响农田是间接作用，直接提取盐类属于化学资源利用。
+ext68|沿海出现风暴潮预警，下列哪一处地面货运设施最需要防淹？|风暴潮水位迅速升高，应向哪里撤离？|低洼码头|远离岸边的安全高地|防波堤前端|海边低处的观景台|异常增水会淹没近岸低处，应按预警前往安全高处。
+q00|船从海平线外驶近，通常先看见什么？|固定观察高度，船渐远时最先被遮住什么？|桅杆顶部|船体下部|所有部分同时|只取决于颜色|曲面先遮挡低处。船驶近时高处先出现，驶远时低处先消失。
+q01|给地球模型标平均直径，哪个数值最接近？|沿赤道绕地球半圈约走多远？|12 742千米|2万千米|6371千米|4万千米|直径约为平均半径的2倍。|赤道一整圈约4万千米，半圈约2万千米。
+q02|一颗天体自身不发光，直接绕恒星公转，类似地球。它属于哪类？|某天体主要反射阳光，绕火星公转，像火卫一。它属于哪类？|行星|天然卫星|恒星|星系|行星绕恒星公转，主要反射恒星光。天然卫星绕行星公转，判别时先找绕转中心。
+q03|候选星球哪一项属于外部环境？|哪一项属于候选星球自身的条件？|恒星光照较稳定|具有适宜的大气层|探测器速度快|望远镜口径大|先确定条件来自星球自身还是周围环境。观测设备只改变探测能力。
+ext3|从火星向外穿过小行星带，下一颗行星是谁？|从地球轨道向内走，最先经过谁的轨道？|木星|金星|土星|水星|从内到外依次为水、金、地、火、木、土、天、海，注意前进方向。
+q04|月背返回样品与此前正面返回的月壤对比，前后分别用哪两次任务的样品？|若研究正面月壤和火星地表影像，依次调取哪些资料？|嫦娥六号、嫦娥五号|嫦娥五号、天问一号|天问一号、嫦娥六号|神舟五号、嫦娥五号|嫦娥六号采样地点是月背，嫦娥五号是月球正面。天问一号探测火星。
+ext5|第一次载人飞行和首次出舱中，较早的是哪一项？|在东方红一号、神舟五号、神舟七号中，最晚发射的是？|神舟五号|神舟七号|东方红一号|三者同时|1970年发射东方红一号，2003年神舟五号载人飞行，2008年神舟七号实现出舱。
+ext6|天问一号任务中，探测器围绕火星运行属于哪一步？|着陆器降落到火星表面属于哪一步？|绕|着|巡|采样返回|绕是环绕，着是着陆，巡是在表面移动探测。
+ext7|研究团队要从地面接收遥远天体的射电信号，应申请哪台设备？|要做长期在轨微重力实验，应申请哪个平台？|中国天眼|中国空间站|北斗导航终端|月球车|天眼从地面接收射电信号，空间站提供在轨实验环境。
+`)
+reserve(`
+ext32|北箭头向右，塔楼返回营地该怎么走？@dir0|从塔楼返回营地，北向如图，朝哪一方？@dir1|东南|西北|西南|东北|路线向纸面左下，北指右时左为南、下为东。|北指左时左为北、下为西，合起来是西北。
+ext35|图上绕湖两段长2.5、4.5厘米，每厘米代表400米，实际多远？|一条绿道分三段，图长3、4、5厘米，比例尺1∶30 000。全程多远？|2.8千米|3.6千米|28千米|36千米|两段共7厘米，7×400＝2800米。|三段共12厘米，乘30 000得36万厘米。
+route-3-1|同图幅的县图和省图，哪张比例尺较大？|同样大小的两张图，哪张图所示的实际范围大？|县图|省图|两图相同|只看指向标|图幅一定，范围越小，比例尺越大，能显示更多局部信息。
+route-3-2|等高距相同，水平走1千米，甲跨2个间隔，乙跨5个。哪条缓？|两线高差相同，甲水平距离800米，乙为1500米，哪条缓？|甲|乙|相同|只看山顶海拔|相同水平距离，垂直升高少的更缓。|相同高差，水平距离长的更缓。
+ext42|图上哪处容易把水分向两侧？@ridge0|判断甲乙中的山脊。@ridge2|甲|乙|都是山脊|都是山谷|图中北低南高，甲处凸向低处。|图中北高南低，等高线凸向南方低处的是乙。
+ext46|寻找步行十分钟内仍有余位的自习室，除了路网还要什么？|找积水后仍能通车的线路，除道路图外应叠加什么？|自习室位置及余位|积水区和封路信息|年降水总量|全市总人口|既要知道地点，也要知道服务是否可用。|要把道路位置和当下不可通行的区域对照。
+route-3-4|大雾中渔船要报告当前位置，最直接使用什么？|公园要比对两年林地边界，最适合什么？|北斗定位|两期同季节遥感影像|月均温表|天气符号卡|当前位置由卫星导航提供。|比较覆盖范围需要同一区域的两期影像。
+ext11|哪一对纬线长度相等？|哪组线都连接南北两极并且长度相等？|25°N与25°S|15°E与80°W|40°N与50°S|赤道与北回归线|两条纬线离赤道同样远，长度相同。|经线连两极，都是等长的半圆。
+route-1-0|甲沿20°E、乙沿90°E同时从赤道北行到30°N，谁走得远？|沿同一经线从赤道出发，甲到20°N、乙到45°N，谁走得远？|一样远|乙|甲|只看起点经度|跨过的纬度数相同，沿经线路程相同。|同一经线上跨过的纬度数越多，路程越长。
+ext12|从P向西一格，再向南一格，终点坐标是？@net0|从P向东一格，再向北一格，终点坐标是？@net1|80°W、10°N|140°E、10°S|60°W、30°N|120°E、30°S|每格10°，向西西经增大，向南北纬减小。|每格10°，向东东经增大，向北南纬减小。
+ext15|从15°W向西到35°W，东西半球怎样变？|船从165°E往西到145°E，东西半球怎样变？|东到西|西到东|始终在东半球|始终在西半球|经度字母不变也能跨半球，本次跨过20°W。|从160°E以东进入该线以西的东半球。
+route-1-2|从175°E向东至175°W，沿赤道较短航程是否跨越东西半球？|从25°W向东到5°W，是否跨越东西半球？|没有，始终在西半球|有，从西半球到东半球|没有，始终在东半球|有，从东半球到西半球|过180°只改变东西经字母，航程没有跨越20°W或160°E。|西经度向东减小，跨过20°W才从西半球进入东半球。
+ext17|65°S地区的纬度带和热量带是什么？|68°N地区的纬度带和热量带是什么？|高纬、南温带|高纬、北寒带|中纬、南温带|低纬、热带|65°大于60°，却没有达到南极圈。|68°超过60°也超过北极圈，属于高纬北寒带。
+route-1-3|7月初在哪处更有机会看极昼？|1月初在哪处更有机会看极昼？|82°N|82°S|50°N|赤道|先看月份对应的夏半球，再选该半球极圈以内的高纬地区。
+ext22|从南极上空拍摄地球自转，方向和周期约为？|换到北极上空看，方向和周期约为？|顺时针，一天|逆时针，一天|逆时针，一年|顺时针，一年|观察角度会影响看到的转向，但自转周期均约一天。
+route-2-0|同纬度同海拔、无遮挡，甲在120°E，乙在90°E。谁先看到日出？|甲在60°W，乙在30°W，同纬度、无遮挡。谁先看到日出？|甲|乙|同时|两地永远没有日出|地球向东自转，偏东地点先进入白昼。东经度数越大越偏东。|西经度数越小越偏东，乙先转入昼半球。
+ext23|从公转轨道北侧看，地球在太阳正右侧。下一刻它会往图上哪边运动？|从公转轨道北侧看，地球在太阳正上方。下一刻往图上哪边运动？|上方|左方|下方|右方|地球公转从轨道北侧看是逆时针。圆周右侧运动方向向上。|逆时针公转，在圆周最上方时运动方向向左。
+route-2-1|澳大利亚南部正值冬季，北京正值什么季节？|北京正值夏季，阿根廷南部是什么季节？|夏季|冬季|秋季|春季|地轴倾斜且公转中指向基本不变，南北半球季节相反。
+ext29|从北半球冬至到春分，直射点从哪里向哪里移动？|从北半球夏至到秋分，直射点从哪里向哪里移动？|南回归线向赤道|北回归线向赤道|赤道向北回归线|赤道向南回归线|冬至直射南回归线，春分直射赤道，方向向北。|夏至直射北回归线，秋分回到赤道，方向向南。
+ext28|北京5月初白昼怎样变化？|北京11月初白昼怎样变化？|昼长夜短且昼渐长|昼短夜长且昼渐短|昼长夜短且昼渐短|昼短夜长且昼渐长|5月初直射点在北半球继续北移。|11月初直射点在南半球继续南移。
+route-2-2|悉尼一年白昼最长约在何时？|悉尼一年白昼最短约在何时？|12月下旬|6月下旬|3月下旬|9月下旬|悉尼位于南半球，12月下旬接近当地夏至，6月下旬接近当地冬至。
+ext70|雾与霾中，哪种用横放的8表示？|按本课图例，哪种通常用三条横线表示？|霾|雾|阴|暴雨|读低能见度天气符号时，先区分平行线与交叉曲线。
+route-5-0|播报图上出现闪电和雨线，应播报什么？|符号中出现六角雪花，最可能预报什么？|雷阵雨|降雪|沙尘暴|晴天|闪电表示雷电活动，雪花提示固态降水，具体等级还须看图例。
+ext72|数清风旗和长羽，选择预报。@wind2|看图，风从哪边来、有几级？@wind3|西风10级|北风9级|东风10级|南风9级|西侧一面风旗加一根长羽，8＋2＝10级。|北侧一面风旗加一根短羽，8＋1＝9级。
+route-5-2|山区最低−12℃，最高1℃，日较差是多少？|盆地最低−5℃，最高13℃，日较差是多少？|13℃|18℃|11℃|8℃|求日较差要用最高减最低，减去负数等于加上其绝对值。
+ext79|量筒放在什么表面读数较可靠？|读雨量器配套量筒时，眼睛应在哪里？|水平桌面|与液面等高|倾斜台面|液面斜上方|量筒要放平，读数视线与液面相平，避免倾斜和视差。
+ext80|四季降水为50、220、110、20毫米，年降水量是多少？|四季降水分别为90、180、150、80毫米，年降水量是多少？|400毫米|500毫米|100毫米|125毫米|求年总量把各季降水相加，除以4得到的是季平均量。
+route-6-0|营地海拔900米，气温15℃，登上海拔1900米山顶约为多少？|山顶气温12℃，下行500米到山腰，约为多少？|9℃|15℃|6℃|18℃|升高1000米降温约6℃。|降低500米升温约3℃。
+ext85|北回归线附近，哪一侧常见大面积沙漠？|回归线附近受湿润季风影响的亚洲哪侧通常降水较多？|大陆西岸和内陆|大陆东岸|所有海岛|两岸一定相等|回归线附近大陆西侧和内陆往往干旱，东岸受海洋水汽影响较大。
+q64|图中西坡的气流和降水有何特点？@hill0|风向如图，西坡同海拔的降水如何？@hill1|空气上升冷却，降水较多|空气下沉增温，降水较少|空气上升增温，降水较少|空气下沉冷却，降水较多|西风自西向东，西坡迎风，湿润气流被迫抬升。|东风来自东侧，西坡背风，越过山顶后气流下沉。
+ext88|该地最热月与高温期的降水情况如何？@clim1|换一处城市，最热月的水热组合为？@clim0|1月，较干|7月，多雨|1月，多雨|7月，较干|1月气温曲线最高，同月雨柱很低，符合南半球夏季少雨的特点。|7月曲线和雨柱都高，符合北半球夏季多雨的特点。
+route-6-2|图中雨量最多的月份对应当地什么季节？@clim0|另一站在南半球，图中雨量最多时当地是什么季节？@clim1|夏季|冬季|春季|秋季|7月雨柱最高，气温也最高，是当地夏季。|7月雨柱最高，气温却最低，是当地冬季。
+ext92|北纬35°地中海沿岸，何时需格外注意高温干旱？|长江中下游平原，什么季节常较冷且少雨？|夏季|冬季|全年各月|只在春季|地中海气候夏季炎热干燥，冬季温和多雨。|亚热带季风气候夏季高温多雨，冬季相对较冷且雨少。
+route-6-3|亚马孙平原赤道附近气候图如图，属哪一类？@clim2|非洲某草原站点如图，干湿季分明，属哪一类？@clim3|热带雨林气候|热带草原气候|热带沙漠气候|地中海气候|各月均温在25℃左右，最干月仍有150毫米雨量，全年高温多雨。|全年高温，但年初雨柱很低，年中明显增高，干湿季分明。
+ext96|选试种果树的地区，应优先查什么？|决定明天下午能否采果，优先查什么？|多年平均气温、降水资料|短期天气预报|今天上午的云量|昨日最低气温|品种选择看多年水热条件，具体哪天适宜采收则看当天的天气。
+route-7-0|甲地出生率12‰、死亡率7‰，自然增长率是多少？|乙地出生率0.6%、死亡率1.1%，自然增长率是多少？|0.5%|−0.5%|5%|−5%|出生率减死亡率得5‰，换算成百分数为0.5%。|0.6%减1.1%得−0.5%，表示人口自然减少。
+route-7-1|下列区域中，哪处更可能形成稠密的人口带？|哪处人口稀少主要由于高寒缺氧？|亚洲东部沿海平原|青藏高原腹地|撒哈拉沙漠深处|亚马孙雨林深处|沿海平原地形平坦、交通便利，生产生活条件较好。|海拔高导致低温、空气稀薄，区别于沙漠缺水和雨林湿热。
+ext107|多雨山区，哪种设计直接加快排雨？|河边潮湿，哪种设计主要让地板远离湿地面？|增大屋顶坡度|架空底层|加厚墙壁|缩小窗户|坡顶让雨水顺坡流下，底层架空有助于通风防潮。
+ext108|两处民居均有厚墙，哪组证据更支持沙漠环境？|同样是厚墙，什么证据更支持寒冷环境？|高温少雨、附近有沙丘|冬季漫长、积雪期长|仅有白色外墙|窗户装有玻璃|厚墙可隔热也可保温，判断环境还要用当地的气温、降水和周围景观。
+ext49|海水伸入陆地形成较宽阔的停泊区，称为什么？|沟通两片海域，夹在两岸之间的狭长天然水道是什么？|海湾|海峡|半岛|群岛|海湾伸入陆地，海峡连通海域。先确定物体是水域，再看与周边的关系。
+route-4-0|按全球面积比例涂100个方格，代表海洋要涂约几格？|按全球面积比例涂200个方格，陆地约占几格？|71格|58格|29格|142格|海洋约占71%，100×71%＝71格。|陆地约占29%，200×29%＝58格。
+ext52|从亚洲东北端渡海前往北美洲西北端，跨过哪条海峡？|船在南、北美洲分界处穿越哪条运河？|白令海峡|巴拿马运河|苏伊士运河|直布罗陀海峡|亚洲和北美洲隔白令海峡相望，巴拿马运河是南北美洲的分界。
+route-4-1|南美洲西岸到大洋洲东部，跨越哪个大洋？|从非洲东岸到澳大利亚西岸，穿越哪个大洋？|太平洋|印度洋|大西洋|北冰洋|从两侧大洲夹出的海域判断。太平洋在美洲以西，印度洋在非洲和澳大利亚之间。
+ext55|测线中部约2000米且平坦，两侧陡降，中部属于什么地形？@relief1|中部明显低于周边，结合四周高地环绕的资料判断地形。@relief0|高原|盆地|山地|平原|高原海拔高、内部较平、边缘较陡。|地形判断兼看相对起伏。四周高、中间低是盆地。
+ext56|海拔多在250～400米，坡缓、起伏小的连片低丘属哪类地形？|海拔多在1500米以上，山峰与深谷交错，地面起伏很大，属于哪类地形？|丘陵|山地|平原|盆地|丘陵较低且起伏和缓，山地较高，起伏大且坡陡。
+route-4-2|从太平洋岸向东进入南美洲，最先遇到哪一大型地形区？|沿北美洲西部由北向南考察，主要经过什么地形区？|安第斯山脉|落基山脉|亚马孙平原|巴西高原|美洲西部山系纵贯南北，北美洲有落基山脉，南美洲有安第斯山脉。
+ext59|船向外海航行，甲到乙先后经过哪两处？@bed0|潜艇从深海返航，由乙到甲先后经过哪两处？@bed2|大陆架、大陆坡|大陆坡、大陆架|海岭、海沟|海沟、海岭|近岸甲处平缓且浅，乙处向深海倾斜。往外海先过大陆架，返航次序相反。
+ext60|剖面丙、丁分别属于什么海底地形？@bed1|从右向左读，丁、丙依次属于什么地形？@bed3|海沟、海岭|海岭、海沟|大陆架、大陆坡|大陆坡、大陆架|丙处向下深陷，丁处从洋底向上隆起。先看剖面凹凸，再按题目指定的顺序读。
+ext63|两侧海岸下伏板块如图运动，海域可能如何变化？@plate1|若两侧板块改为如图运动，中间海域会怎样？@plate0|逐渐扩大|逐渐缩小|大小永远不变|每天扩大又缩小|箭头背离表示张裂拉伸，海域可能扩大。|两边箭头相向表示碰撞挤压，海域可能缩小。
+route-4-4|东非大裂谷两侧间距逐渐加大，原因是什么？|印度洋板块与亚欧板块相互靠近，喜马拉雅山继续升高。这是什么运动？|张裂拉伸|碰撞挤压|昼夜交替|海水蒸发|比较板块之间的距离，分离形成裂谷，靠拢挤压可使山地隆起。
+route-4-5|下列哪项通过调节附近气温间接影响居民生活？|哪项体现对海洋生物资源的直接利用？|海洋使沿海气温变化较小|近海养殖海带|跨海运送集装箱|在滩涂晒盐|海水升降温慢，能缓和沿海气温变化。养殖、运输、晒盐是直接利用海洋。
+ext0|月食时注意观察月面上哪一部分有助于推断地球形状？|在开阔海面看船远离，哪种现象支持地表弯曲？|地球投下的弧形阴影|船身先于桅杆消失|月球表面有环形山|船旗迎风飘动|月食时地球挡住阳光，月面上的地影边缘呈弧形。|弯曲的海面先遮挡船身下部，最后才是桅杆。
+ext1|地球赤道周长约为多少？|地球的平均直径约为多少？|4万千米|1.27万千米|6371千米|5.1亿千米|绕赤道一周约4万千米。|直径约为平均半径6371千米的两倍，约1.27万千米。
+route-0-0|地球平均半径约6371千米，直径应选哪组估算？|假设把地球直径按每1000千米画1厘米，模型半径约为多少？|1.27万千米|6.4厘米|6371米|12.7厘米|平均直径约为平均半径的两倍，即12742千米。|地球平均半径约6371千米，按比例除以1000得约6.4厘米。
+ext2|在银河系、太阳系和地月系中，哪项完全包含后两者？|在这三个系统中，哪一个直接包含地月系，又处在银河系之内？|银河系|太阳系|地月系|三者平级|从大到小依次是银河系、太阳系、地月系。由大到小逐层包含。
+ext4|以下哪项属于地球自身有利于生命的条件？|以下哪项属于地球适宜生命的外部环境？|有适合呼吸的大气|太阳长期稳定发光发热|地表全部被冰覆盖|太阳频繁剧烈变化|自身条件包括大气、温度和液态水，稳定的太阳光照来自外部环境。
+route-0-1|飞船自地球轨道向外，下一条行星轨道是谁的？|由火星轨道继续向太阳系外飞，下一条行星轨道是谁的？|火星|木星|金星|水星|由内向外依次为水星、金星、地球、火星、木星、土星、天王星、海王星。
+ext8|若要分析月壤的矿物组成，哪项任务能带回实物？|要连续记录台风云系的移动，哪项技术更合适？|探测器采样返回|气象卫星遥感|地面测量风向|卫星定位导航|前者需要取回样品做实验，后者要在轨连续观测较大区域。
+route-0-2|要让航天员长期在轨做实验，首选哪个平台？|要把航天员送往空间站，需乘坐什么？|天宫空间站|神舟载人飞船|北斗导航卫星|月球车|空间站是在轨实验平台，载人飞船承担人员往返运输。
+`)
+
+// Retest figures share measurements with the written materials. No solution markers.
+const climatesF=[
+ [[4,6,10,15,20,25,28,27,22,16,10,5],[20,30,45,60,90,130,160,140,85,45,35,25]],
+ [[24,23,21,17,13,10,8,10,12,16,19,22],[20,25,40,65,110,140,150,130,85,60,40,25]],
+ [[26,26,27,27,26,26,25,26,26,27,27,26],[220,185,215,245,210,170,150,160,175,210,225,250]],
+ [[25,26,28,29,28,27,26,26,27,28,27,25],[5,5,15,45,85,135,180,165,95,30,10,5]]
+]
+function transferArt(code){
+ const n=+code.slice(-1),kind=code.slice(0,-1)
+ const path=(d,c='#97e6ce',w=3,fill='none')=>pathF(d,c,w,fill)
+ const dot=(x,y,name)=>circ(x,y,7,gold)+lbl(x+17,y-11,name,18,gold)
+ const arrow=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})">`+path('M-38 0H38M22 -12L38 0 22 12',gold,5)+'</g>'
+ if(kind==='dir')return svg(path('M115 242L327 82')+dot(115,242,'营地')+dot(327,82,'塔楼')+arrow(444,199,n?180:0)+lbl(n?385:503,205,'北',20))
+ if(kind==='town')return svg(path('M20 245L520 60',n?'#64bafa':gold,7)+path('M20 130L520 272',n?gold:'#64bafa',7)+[118,275,404].map(x=>circ(x,245-(x-20)*.37,10,'white')).join('')+lbl(277,35,'白点为村庄，黄线为公路，蓝线为河流',18))
+ if(kind==='slope')return `<svg viewBox="0 0 600 360" inert>${slopeTask(n).draw(null)}</svg>`
+ if(kind==='net'){
+  const east=n===1||n===3||n===4,north=n===0||n===3
+  return svg(seriesF(3,j=>line(110+160*j,55,110+160*j,269)+line(110,55+j*107,430,55+j*107)+lbl(110+160*j,38,(east?120+10*j:80-10*j)+'°',18)+lbl(70,60+j*107,(north?30-10*j:10+10*j)+'°',18))+dot(270,162,'P')+(n===4?dot(430,55,'Q'):dot(110,269,'Q'))+lbl(500,60,'↑ 北',17))
+ }
+ if(kind==='ridge'){
+  const highNorth=n!==0,flip=n===1
+  return svg(seriesF(5,i=>{
+   const y=62+i*47,h=flip?-35:35
+   return path(`M36 ${y}h70l60 ${-h} 60 ${h}h88l60 ${h} 60 ${-h}h60`)+lbl(525,y+5,(highNorth?700-i*100:200+i*100)+'',16)
+  })+lbl(166,162,'甲',20,gold)+lbl(374,162,'乙',20,gold)+lbl(71,25,'↑ 北',17)+lbl(472,25,'海拔 / 米',16))
+ }
+ if(kind==='wind')return '<div class="flag">'+windFig([4,1,6,0][n],[4,3,10,9][n])+'</div>'
+ if(code==='fog'||code==='haze')return svg((code==='fog'?seriesF(3,i=>line(190,122+i*36,370,122+i*36,'white',6)):path('M280 160C210 60 150 260 280 160C410 60 350 260 280 160','white',6)))
+ if(kind==='axis')return chart(...climatesF[n])
+ if(kind==='clim'){
+  const [t,r]=climatesF[n]
+  return chart(t,r).replace('</svg>',lbl(290,19,`1月 ${t[0]}℃ / ${r[0]}毫米　7月 ${t[6]}℃ / ${r[6]}毫米`,15)+'</svg>')
+ }
+ if(kind==='hill')return svg(path('M18 250L115 235 280 54 460 225 540 246V290H18Z',mint,3,'#24625c')+arrow(n?434:125,125,n?180:0)+lbl(280,28,'湿润气流',18)+lbl(74,286,'西',20)+lbl(484,286,'东',20))
+ if(kind==='urban')return svg(seriesF(2,i=>`<g transform="translate(${i*270+12} 44)">`+boxF(0,0,260,230,'#275754',10)+boxF(117,0,28,230,'#5ab8ef')+seriesF(n?9-i*5:4,j=>boxF(18+j%3*32,37+Math.floor(j/3)*48,21,26,'#fff1cd',2))+seriesF(n?4:2+i*6,j=>boxF(156+j%3*32,37+Math.floor(j/3)*48,21,26,'#fff1cd',2))+lbl(130,-12,i?'后期':'早期',17)+'</g>')+lbl(280,306,'上北下南　浅色方块为房屋',16))
+ if(kind==='shore')return svg(boxF(0,0,560,322,'#1562a0')+path(n?'M0 0H560V42L330 134H240L0 61ZM0 322V245L230 186H340L560 235V322Z':'M0 0H122V124H328L387 170 301 204H127V322H0Z',mint,2,'#36a982')+arrow(283,113,90)+lbl(280,301,'绿色为陆地，蓝色为海洋',17))
+ if(kind==='sea')return world([['★',n?-142:80,-14]])
+ if(kind==='plate')return svg(path('M280 46V280','#79dbcb',3)+arrow(174,165,n?180:0)+arrow(386,165,n?0:180)+lbl(280,32,'板块边界',18))
+ if(kind==='relief'){
+  const hs=[[2300,2100,800,650,810,2250,2450],[110,1830,2030,2100,2000,1910,100],[2700,2500,2100,1700,1400,670,200],[250,520,830,1390,1740,2120,2300]][n]
+  return svg(path('M52 275'+hs.map((h,j)=>'L'+(52+74*j)+' '+(275-h/12)).join('')+'V275Z',mint,3,'#176659')+hs.map((h,j)=>lbl(52+74*j,260-h/12,h+'',15)).join('')+lbl(50,304,'西',18)+lbl(494,304,'东',18)+lbl(266,303,'海拔 / 米',17))
+ }
+ if(kind==='bed'){
+  const x=n>1?100:0
+  const bed=n%2?`M0 50L48 78 104 170 ${140+x} 180 ${165+x} 276 ${193+x} 173 ${300+x} 180 ${350+x} 96 ${393+x} 180 560 178`:`M0 20L64 65 ${173+x} 72 ${255+x} 213 560 222`
+  return svg(boxF(0,60,560,262,'#1a719e')+path(bed+'V322H0Z',mint,3,'#27445e')+(n%2?dot(165+x,276,'丙')+dot(350+x,96,'丁'):dot(138+x,70,'甲')+dot(214+x,142,'乙'))+lbl(280,30,'海底剖面 · 左侧为陆地',17))
+ }
+ if(kind==='floor')return svg(boxF(0,60,560,262,'#1a719e')+path(n?'M0 43L80 68 138 113 266 172 328 165 375 285 407 155 560 155V322H0Z':'M0 20L64 65 163 72 231 180 330 185 440 172 560 195V322H0Z',mint,3,'#27445e')+dot(n?375:163,n?285:72,n?'7600米':'120米')+lbl(280,30,'海底剖面 · 水深示意',17))
+ throw Error('未知图示 '+code)
+}
+
+// A base answer, a correction and the first attempt at a transfer task are different events.
+// Old answers still drive the original coverage and correction list, never a transfer pass.
+const pathsF=state.pathsF??={},testLogF=state.testLogF??={},focusF=state.focusF??={}
+const pointIdF=(i,j)=>i+'-'+j
+const testDueF=q=>pathsF[q.id]?.stage==='fixTest'
+const dueF=q=>testDueF(q)||(state.answers[q.id]&&state.answers[q.id].last!==0)
+const skillsF=s=>[...new Set(s.items.map(q=>transferById[q.id].skill))]
+const clearedSkill=skill=>transferById[skill].variants.some(v=>testLogF[v.id]?.passed===true)
+function pointCounts(s){
+ const skills=skillsF(s)
+ return {done:skills.filter(clearedSkill).length,total:skills.length,
+  fixes:s.items.filter(q=>pathsF[q.id]?.corrected).length,due:s.items.filter(dueF).length}
+}
+function rememberedF(i,j){
+ return modules[i].slides[j].items.find(q=>q.id===focusF[pointIdF(i,j)])
+}
+function flowInfo(i,j){
+ const s=modules[i].slides[j],a=resultsOf(s.items),c=pointCounts(s)
+ return `<span class="studyCounts">${state.visited[pointIdF(i,j)]?'已看讲解　':''}已练 ${a.n}/${a.total}　首答对 ${a.right}　已订正 ${c.fixes}　复测通过 ${c.done}/${c.total} 题</span>`
+}
+function pointPractice(i,j,s){
+ const c=pointCounts(s),resume=rememberedF(i,j),stage=pathsF[resume?.id]?.stage
+ let label='开始练习'
+ if(resume&&dueF(resume))label='继续订正'
+ else if(stage==='test')label='继续复测'
+ else if(stage==='ready')label=transferById[resume.id].variants.some(t=>!testLogF[t.id])?'换题复测':'同题巩固'
+ else if(resultsOf(s.items).n)label='继续练习'
+ return `<div class="lessonPractice">${btn(label,`topicQuiz(${i},${j})`,'primary beginPoint','','arrow-right')}${c.due&&label!=='继续订正'?btn('订正 '+c.due+' 题',`topicQuiz(${i},${j},true)`,'plain','rotate-ccw'):''}${btn('选题',`pickBase(${i},${j})`,'plain pickBase','list')}${flowInfo(i,j)}</div>`
+}
+function pickBase(i,j){
+ const {items}=modules[i].slides[j]
+ const rows=items.map((q,n)=>{
+  const p=pathsF[q.id],answered=state.answers[q.id]
+  const label=dueF(q)?'待订正':p?.stage==='test'?'继续复测':clearedSkill(q.id)?'复测通过':p?.stage==='ready'?
+   (transferById[q.id].variants.some(t=>!testLogF[t.id])?'换题复测':'同题巩固'):answered?'已练':p?.draft!=null?'继续作答':'未练'
+  return `<button class="fixItem pickItem"><span>${label}</span>${n+1}. ${q.q}${icon('chevron-right',18)}</button>`
+ })
+ pop(pointNames[i][j]+' · 选题',`<div class="fixList">${rows.join('')}</div>`)
+ $$('.pickItem',modal).forEach((b,n)=>b.onclick=()=>topicQuiz(i,j,false,items[n]))
+}
+function studySteps(active){
+ return `<div class="studySteps" aria-label="学习步骤">${['选考点','互动讲解','独立尝试','提交核对','错因订正','换题复测'].map((t,n)=>`<span ${active===n+1?'aria-current="step"':''}><i>${n+1}</i>${t}</span>`).join('')}</div>`
+}
+function topicQuiz(i,j,retry=false,target=null){
+ const s=modules[i].slides[j],id=pointIdF(i,j)
+ pos=j
+ if(!target)state.where=[i,j]
+ const pick=target||(retry?s.items.find(dueF):rememberedF(i,j))||s.items.find(dueF)||s.items.find(q=>!state.answers[q.id])||s.items[0]
+ function enter(base,action){
+  const p=pathsF[base.id]??={},pair=transferById[base.id]
+  focusF[id]=base.id
+  if(action==='new'||(!action&&p.stage==='ready'&&!dueF(base))){
+   const fresh=pair.variants.findIndex(v=>!testLogF[v.id])
+   p.variant=fresh<0?(p.variant+1||0)%pair.variants.length:fresh
+   p.repeated=fresh<0
+   p.guided=false
+   p.stage='test'
+   delete p.draft
+  }else if(action==='repair'||dueF(base)){
+   p.stage=testDueF(base)?'fixTest':'fix'
+  }else if(p.stage!=='test')p.stage='base'
+  const stage=p.stage,test=stage==='test'||stage==='fixTest',fix=stage==='fix'||stage==='fixTest'
+  const q=test?pair.variants[p.variant]:base,number=s.items.indexOf(base)+1
+  const order=shuffle([0,1,2,3]),began=Date.now()
+  const visual=test?(q.art?transferArt(q.art):''):(q.fig?figure(q.fig):'')
+  const step=test?6:fix?5:3
+  const tag=fix?(test?'复测订正':'原题订正'):test?(p.repeated?'同题巩固 · 不新增通过记录':'换题复测 · 独立作答'):'独立尝试'
+  let selected=p.draft??null,submitted=false
+  save()
+  screen('review',shell(i,2,`<div class="panel question studyQuestion" data-id="${q.id}" data-stage="${stage}">
+   <div class="row between"><label>${tag}　·　${number} / ${s.items.length}</label><small>按 1–4 改选，回车提交</small></div>
+   <h2>${q.q}</h2>
+   <div class="qgrid ${visual?'hasFig':''}">${visual?`<div class="qfig">${visual}</div>`:''}
+    <div class="options">${order.map((a,k)=>btn(`<em>${'ABCD'[k]}</em><span>${q.opts[a]}</span>`,'','option')).join('')}</div>
+   </div>
+   <div class="attemptBar">${btn('回看讲解',`lesson(${i},${j})`,'plain','book-open')}<small>${test&&p.repeated?'本项新题已用完，重做只作巩固。':test&&p.guided?'已回看讲解，本题只作巩固。':'提交前可改选'}</small><button disabled class="primary submitChoice">提交答案</button></div>
+   <div id="judge" aria-live="polite"></div>
+  </div>`))
+  const buttons=$$('.options button'),submit=$('.submitChoice')
+  function select(value){
+   if(submitted)return
+   p.draft=selected=value
+   buttons.forEach((b,k)=>b.setAttribute('aria-pressed',order[k]===selected))
+   submit.disabled=false
+   if(!fix&&!test)markStep(4)
+   save()
+  }
+  function markStep(n){$$('.studySteps span').forEach((el,k)=>k+1===n?el.setAttribute('aria-current','step'):el.removeAttribute('aria-current'))}
+  markStep(step)
+  if(selected!=null)select(selected)
+  buttons.forEach((b,k)=>b.onclick=()=>select(order[k]))
+  submit.onclick=()=>{
+   if(submitted||selected===null||!submit.isConnected)return
+   submitted=true
+   const ok=selected===0
+   const ledger=test?testLogF:state.answers
+   const firstAttempt=!ledger[q.id]
+   let a=ledger[q.id]??={first:selected,count:0}
+   if(!ok)a.lastWrong=selected
+   a.last=selected;a.count++;a.time=Math.round((Date.now()-began)/1000);a.date=Date.now()
+   if(test&&firstAttempt)a.passed=ok&&!fix&&!p.repeated&&!p.guided
+   const passed=test&&firstAttempt&&a.passed
+   if(fix&&ok)p.corrected=true
+   delete p.draft
+   p.stage=!ok?(test?'fixTest':'fix'):passed?'done':'ready'
+   if(passed)delete focusF[id]
+   streak=ok?streak+1:0;tone(ok);save()
+   buttons.forEach((el,n)=>{
+    el.disabled=true
+    if(order[n]===0){el.classList.add('right');el.innerHTML+=icon('check')}
+    else if(order[n]===selected){el.classList.add('wrong');el.innerHTML+=icon('x')}
+   })
+   $('.attemptBar').remove()
+   const result=!ok?(test?'复测未通过':'需要订正'):passed?'复测通过':fix?'已订正':test?'巩固答对，未新增通过记录':firstAttempt?'首答正确':'答对了'
+   const detail=ok?q.why:explainChoice(q,selected)
+   const comparison=a.count>1?`<small>这道题的首答　${q.opts[a.first]}　·　本次　${q.opts[selected]}</small>`:''
+   const more=pair.variants.some(v=>!testLogF[v.id])
+   const next=s.items.find(t=>!state.answers[t.id])
+   const shift=next?'下一题':'回到考点'
+   const mainAction=!ok?'订正':passed?shift:more?'换题复测':'同题巩固'
+   const extra=ok&&!passed?btn(shift,'','ghost nextBase'):''
+   const why=ok?detail:'<b>核对依据</b>　'+detail
+   $('#judge').innerHTML=`<div class="${ok?'good':'bad'}"><strong>${result}</strong><p>${why}</p>${comparison}</div>
+    <div class="row judgeActions">${btn('回看讲解',`lesson(${i},${j})`,'plain','book-open')}${correctionQueue().length&&ok?btn('继续订正','openCorrections()','plain'):''}${extra}${btn(mainAction,'','primary advanceChoice','','arrow-right')}</div>`
+   if(!ok||fix)markStep(5)
+   function nextBase(){delete focusF[id];save();next?enter(next):lesson(i,j)}
+   if($('.nextBase'))$('.nextBase').onclick=nextBase
+   $('.advanceChoice').onclick=()=>passed?nextBase():enter(base,ok?'new':'repair')
+   if($('#judge').getBoundingClientRect().bottom>innerHeight-10)$('#judge').scrollIntoView({block:'end'})
+  }
+ }
+ enter(pick)
+}
+document.addEventListener('keydown',e=>{
+ if(modal.open||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input,textarea,select,[role=slider],[contenteditable]'))return
+ if(view==='review'){
+  if(/^[1-4]$/.test(e.key)){$$('.options button')[+e.key-1]?.click();e.preventDefault()}
+  if(e.key==='Enter'&&!e.repeat&&$('.advanceChoice')&&!e.target.closest('button,a')){
+   e.preventDefault();$('.advanceChoice').click();return
+  }
+  if(e.key==='Enter'&&!e.repeat&&$('.submitChoice')&&!$('.submitChoice').disabled&&(!e.target.closest('button,a')||e.target.closest('.option,.submitChoice'))){
+   e.preventDefault();$('.submitChoice').click()
+  }
+ }
+ if(view==='learn'&&['ArrowLeft','ArrowRight'].includes(e.key)&&!e.target.closest('#viz')){
+  $('.under '+(e.key==='ArrowLeft'?'.ghost':'.primary'))?.click()
+ }
+})
+
+// A compound judgement can be partly right. Identify the exact dimension to recheck.
+// Indices refer to the original option order, regardless of the shuffle shown on screen.
+const errorNotesF={
+ q30:['这是车站到学校的方向，起点和终点颠倒了。','向东读对了，再核对终点在起点上方还是下方。','向北读对了，再核对终点在起点左侧还是右侧。'],
+ q31:['结果大了10倍，检查厘米换千米时的小数点。','结果小了10倍，先把图上1厘米换算成实地千米。','结果大了100倍，检查长度单位。'],
+ q32:['两处海拔相加得不到高差。','这是甲的海拔，还要扣除乙的海拔。','这是乙的海拔，还需比较甲乙两地。'],
+ q33:['向低值凸出的是山脊，水会分开。','位置选对了，甲的尖端朝向高值。','乙的尖端指向低处，留意南北两端的数字。'],
+ ext37:['乙段等高线较疏，水平距离更长。','升高相同，水平距离不同。','单看海拔无法得出水平距离。'],
+ q11:['南纬读对了，再核对横向经度的递增方向。','东经读对了，再核对纵向纬度的递增方向。','经度、纬度的字母都反了。'],
+ q12:['北半球判断正确。东经和东半球的分界不同。','西半球判断正确，南北半球看纬度字母。','先看纬度字母，再比较经度与160°E的位置。'],
+ ext15:['本段没有经过本初子午线。','西经也有部分位于东半球。','先找西经范围内的半球分界线。'],
+ q14:['纬度带正确，热带边界要看回归线。','热量带正确，纬度带的第一条分界在30°。','纬度带与热量带的分界不同，要分两次判断。'],
+ q21:['时差算对了，但东边的地方时更早到正午，应在钟面上加时。','每15°约差一小时，两地相差30°。','统一用北京时间时钟面才相同，题目问的是地方时。'],
+ q24:['昼夜长短和变化趋势都要重判。','变短的趋势正确，秋分后北京的白昼已经短于夜晚。','昼短夜长正确，再看太阳直射点的移动方向。'],
+ q52:['风力正确，来向和去向读反了。','来向正确，长羽不能只计一级。','风向和风力都需重读，先找来向再数风羽。'],
+ ext72:['级数正确，风羽端在东侧。','来向正确，短羽只加一级。','风向读反了，还漏算了一根短羽。'],
+ q53:['6℃只是最后一次观测值。','12℃是这组读数的极差。','16℃是四个数的和，还需要求平均。'],
+ ext76:['最低温低于零，别把负号丢掉。','这只算了零下的部分。','日较差为非负数，要用最高温减最低温。'],
+ ext87:['左右轴的单位对调了。','你读到的是7月，题目指定1月。','气温正确，降水柱要读同一个月。'],
+ q64:['这是背风坡的情况。','西坡判断正确，再看湿润空气迎山后的运动。','抬升冷却判断正确，来风先到西坡。'],
+ q70:['两率相加不能求出净增长率。','数值相同，百分号和千分号相差10倍。','出生率更高，增长率应为正数。'],
+ q72:['先把人口和面积的两个万约去，再算600除以2。','密度用人口除以面积，不能相乘。','人口和面积都带万，约去之后无需再除以100。'],
+ ext99:['只计算了出生和死亡。','只计算了迁入和迁出。','自然减少与净迁入的符号相反。']
+}
+function explainChoice(q,selected){
+ const miss=errorNotesF[q.id]?.[selected-1]??''
+ return '你选了「'+q.opts[selected]+'」。'+miss+'正确的是「'+q.opts[0]+'」。'+q.why
+}
+
 // Secondary material stays with its topic, including the chapter challenges.
 const challengeAt=[1,1,1,3,1,1,2,3]
 function shell(i,phase,body){
  section=i
  const back=phase?btn('返回考点',`lesson(${i},${pos})`,'plain','arrow-left'):btn(modules[i].name,`catalogF(${i})`,'plain','arrow-left')
- return `<div class="wrap course"><div class="bread">${back}<span>/</span><b>${pointNames[i][pos]}</b></div>${body}</div>`
+ return `<div class="wrap course"><div class="bread">${back}<span>/</span><b>${pointNames[i][pos]}</b>${phase!==1?studySteps(phase?3:2):''}</div>${body}</div>`
 }
 function adjacent(i,j,dir){
  const n=notes[notes.findIndex(t=>t.i===i&&t.j===j)+dir]
@@ -3195,7 +3783,7 @@ function relatedActivities(i,j){
  if(challengeAt[i]===j)links.push(['挑战',modules[i].game,`game(${i})`,'target'])
  if(site){
   const k=site.i,d=book.drafts[k]
-  links.push([d?'继续考察':visits(k)?'换图复测':'考察',site.place,`enterTrip(${k},${!!visits(k)})`,'flag'])
+  links.push([d?'继续考察':visits(k)?(visits(k)<4?'换图复测':'同图巩固'):'考察',site.place,`enterTrip(${k},${!!visits(k)})`,'flag'])
  }
  if(['3-2','5-1','6-1'].includes(i+'-'+j)){
   links.push([state.ridgeF?.answers.some(Boolean)?'继续调查':'综合题','雨会落在哪一坡？',`ridgeSheet(${i},${j})`,'layers'])
@@ -3212,17 +3800,12 @@ function ratePoint(known){
  save()
  $$('.recallPoint button').forEach((el,k)=>el.setAttribute('aria-pressed',k===+known))
 }
-function pointPractice(i,j,s){
- const a=resultsOf(s.items)
- const pending=a.n>0&&a.n<a.total
- const info=a.n?`<span>首答正确 ${a.right} / ${a.n}</span>`:''
- const fix=a.wrong?btn('订正 '+a.wrong+' 题',`topicQuiz(${i},${j},true)`,'plain','rotate-ccw'):''
- return `<div class="lessonPractice">${btn((pending?'继续练习 · ':'本考点练习 · ')+(pending?a.total-a.n:a.total)+' 题',`topicQuiz(${i},${j})`,'plain','clipboard-check','chevron-right')}${info}${fix}</div>`
-}
 function lesson(i,j=0){
  const m=modules[i];pos=Math.min(m.slides.length-1,j);const s=m.slides[pos],recall=state.recall[i+'-'+pos]
+ for(const q of s.items)if(pathsF[q.id]?.stage==='test')pathsF[q.id].guided=true
+ for(const site of sites)if(site.mi===i&&site.si===pos&&book.drafts[site.i]?.review)book.drafts[site.i].guided=true
  state.where=[i,pos];state.visited[i+'-'+pos]=1;save()
- screen('learn',shell(i,0,`<div class="panel teaching"><div class="mediaWrap"><div class="visual" id="viz"></div>${pointActivities(i,pos)}</div>
+ screen('learn',shell(i,0,`<div class="panel teaching"><div class="mediaWrap"><div class="visual" id="viz"></div><div id="predictF"></div>${pointActivities(i,pos)}</div>
  <article>
   <div class="lessonHead">
    <div class="lessonTools">
@@ -3234,61 +3817,116 @@ function lesson(i,j=0){
    <div class="keyIdea"><strong>必记</strong><div>${cue(s.core)}</div></div>
    <div class="maskHint">先补全空格，点一下核对，再点一下遮住。</div>
   </div>
+  ${pointPractice(i,pos,s)}
   <div class="lessonBody">
    <dl>${s.rows.map(([tag,t])=>`<div><dt>${tag}</dt><dd>${cue(t)}</dd></div>`).join('')}</dl>
    <div class="tip">${icon('lightbulb',19)}<div><strong>提醒</strong>${s.trap}</div></div>
    <details class="try"><summary><strong>口答</strong><span>${s.ask}</span>${icon('chevron-down',18)}</summary><p>${s.answer}</p><div class="recallPoint">${['再背一次','已记住'].map((t,k)=>`<button aria-pressed="${recall===(k?'known':'again')}" onclick="ratePoint(${!!k})">${t}</button>`).join('')}</div></details>
-   ${pointPractice(i,pos,s)}
   </div>
  </article></div>
  <div class="under">${adjacent(i,pos,-1)}
  <div class="steps">${m.slides.map((s,k)=>`<button title="${s.title}" class="${k===pos?'cur':state.visited[i+'-'+k]?'visited':''}" onclick="lesson(${i},${k})">${k+1}</button>`).join('')}</div>
  ${adjacent(i,pos,1)}</div>`))
  handsOn.display($('#viz'),s.visual,pos)
+ addPrediction(i,pos)
 }
 
-function topicQuiz(i,j,retry=false,target=null){
- const s=modules[i].slides[j]
- pos=j
- if(!target){state.where=[i,j];save()}
- const todo=s.items.filter(q=>retry?state.answers[q.id]&&state.answers[q.id].last!==0:!state.answers[q.id])
- const list=target?[target]:todo.length?todo:s.items.slice()
- let ix=0,marks=[],missed=new Set()
- function show(){
-  if(ix===list.length)return finish()
-  const q=list[ix], order=shuffle([0,1,2,3]),began=Date.now()
-  let panel=`<div class="panel question"><div class="row between"><label>${retry?'错题订正':'考点练习'}　${pad(ix+1)} / ${pad(list.length)}</label><small>${q.tag}　·　按 1–4 选择</small></div><h2>${q.q}</h2><div class="qgrid ${q.fig?'hasFig':''}">${q.fig?`<div class="qfig">${figure(q.fig)}</div>`:''}<div class="options">${order.map((a,k)=>btn(`<em>${'ABCD'[k]}</em><span>${q.opts[a]}</span>`,'','option')).join('')}</div></div><div id="judge" aria-live="polite"></div></div>`
-  screen('review',shell(i,2,panel))
-  const buttons=$$('.options button')
-  buttons.forEach((b,k)=>b.onclick=()=>{
-   const result=order[k],ok=result===0
-   buttons.forEach((el,n)=>{el.disabled=true;if(order[n]===0){el.classList.add('right');el.innerHTML+=icon('check')}else if(n===k){el.classList.add('wrong');el.innerHTML+=icon('x')}})
-   streak=ok?streak+1:0;tone(ok);let a=state.answers[q.id]??={first:result,count:0}
-   if(!ok)a.lastWrong=result
-   a.last=result;a.count++;a.time=Math.round((Date.now()-began)/1000);a.date=Date.now();save();marks.push(ok)
-   if(!ok&&!missed.has(q.id)){missed.add(q.id);list.splice(Math.min(ix+4,list.length),0,q)}
-   $('#judge').innerHTML=`<div class="${ok?'good':'bad'}">${ok?'✓　答对了'+(streak>=3?' · 连续答对 '+streak+' 次':''):'正确答案为 '+('ABCD'[order.indexOf(0)])+'　'+q.opts[0]}<p>${q.why}</p></div><div class="under">${btn('回看讲解',`lesson(${q.mi},${q.si})`,'plain','book-open')}${btn(ix===list.length-1?'查看结果':'下一题','','primary','','arrow-right')}</div>`
-   $('#judge .primary').onclick=()=>{ix++;show()}
-   if($('#judge').getBoundingClientRect().bottom>innerHeight)$('#judge').scrollIntoView({block:'end',behavior:reduce?'instant':'smooth'})
-  })
- }
- function finish(){
-  const a=resultsOf(s.items)
-  screen('review',shell(i,2,`<div class="panel question">
-   <label>${pointNames[i][j]}</label><h2>本轮答对 ${marks.filter(Boolean).length} / ${marks.length} 次</h2>
-   <p>已练 ${a.n} / ${a.total} 题　·　首答正确 ${a.right} 题　·　待订正 ${a.wrong} 题</p>
-   <div class="under">${btn(a.n===a.total?'再练一次':'继续练习',`topicQuiz(${i},${j})`,'ghost','rotate-ccw')}
-   ${target?correctionNext():a.wrong?btn('订正错题',`topicQuiz(${i},${j},true)`,'primary','','arrow-right'):adjacent(i,j,1)}</div></div>`))
- }
- show()
+// Try a short example before moving to the independently graded questions.
+const predictionsF={
+ '3-0':['从村落乙去村落丙，主要往哪走？',['西南','东北'],1,'先站在乙。丙在右上，北箭头朝上，所以向东北。调换起点和终点，方向也会反过来。'],
+ '3-2':['两条路都升高200米，哪条较陡？',['水平走800米','水平走400米'],1,'同样爬高，水平距离越短，坡越陡。切到俯视图，找等高线最密的一侧。'],
+ '1-0':['从北极沿同一条经线向南走，哪项保持不变？',['经度','纬度'],0,'离开极点后，同一条经线上的经度相同。向赤道走，北纬度数变小，纬线圈越来越长。'],
+ '1-3':['32°S同时属于哪两带？',['低纬、热带','中纬、南温带'],1,'先按30°和60°分纬度带，再按23.5°和66.5°分热量带。32°S落在南回归线与南极圈之间。'],
+ '2-0':['120°E正午时，75°E地方时约是？',['9时','15时'],0,'75°E在西侧，太阳更晚到达当地正午。相差45°，每15°约1小时，西减3小时。'],
+ '5-0':['「这座城每年夏季多雷雨」描述什么？',['天气','气候'],1,'「每年夏季」概括多年特征，属于气候。如果改为「今晚有雷雨」，说的就是短时天气。'],
+ '5-2':['四次读数都是3℃，四次读数的极差是多少？',['3℃','0℃'],1,'平均值是总和除以次数，仍为3℃。极差是最大值减最小值。四次读数未必包含全天最高温和最低温。'],
+ '4-0':['陆地较集中的北半球，面积较大的是？',['海洋','陆地'],0,'全球海洋约占71%，陆地约占29%。北半球集中较多陆地，但本半球内仍是海洋面积大。'],
+ '0-1':['哪项属于行星自身适合生命的条件？',['稳定的恒星光照','存在液态水'],1,'判断条件来自哪里。水和大气是行星自身条件，稳定的恒星光照和相对安全的宇宙环境属于外部条件。']
 }
-document.addEventListener('keydown',e=>{
- if(modal.open||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input,textarea,select,[role=slider],[contenteditable]'))return
- if(view==='review'&&/^[1-4]$/.test(e.key))$$('.options button')[+e.key-1]?.click()
- if(view==='learn'&&['ArrowLeft','ArrowRight'].includes(e.key)&&!e.target.closest('#viz')){
-  $('.under '+(e.key==='ArrowLeft'?'.ghost':'.primary'))?.click()
+function addPrediction(i,j){
+ const key=pointIdF(i,j),data=predictionsF[key],root=$('#predictF')
+ if(!data)return
+ const [prompt,opts,correct,why]=data
+ root.innerHTML=`<strong>先试一试　${prompt}</strong><div class="row">${opts.map(t=>btn(t,'','ghost')).join('')}</div><output aria-live="polite"></output>`
+ const buttons=$$('button',root)
+ buttons.forEach((b,k)=>b.onclick=()=>{
+  buttons.forEach((el,n)=>el.setAttribute('aria-pressed',n===k))
+  $('output',root).textContent=(k===correct?'判断正确。':'再想一步。')+why
+ })
+}
+
+// Independent short-answer transfers. Each question retains its own first script and rubric.
+function writtenCase(k,n,v){
+ const second=v===1
+ if(k===0){
+  const intro=second?'南半球夏至日，科考队由 P 驶向 Q。图中上北下南。':'北半球冬至日，科考队由 P 驶向 Q。图中上北下南。'
+  const prompts=['写出 P 的经纬度并判断它所在的东西半球，写出依据。','判断 Q 所在的南北、东西半球及相对 P 的方位，说明图中依据。','写出太阳直射的纬线，说明 P 所在半球和当地昼夜长短。']
+  const keys=second?[
+   ['P 为130°E、20°S。','130°E在160°E以西，位于东半球。'],
+   ['Q 为140°E、10°S，在南半球、东半球。','Q 在 P 的右上方，即东北方。'],
+   ['太阳直射南回归线，约23.5°S。','P 在南半球，这天昼长夜短。']
+  ]:[
+   ['P 为70°W、20°N。','70°W在20°W以西，位于西半球。'],
+   ['Q 为80°W、10°N，在北半球、西半球。','Q 在 P 的左下方，即西南方。'],
+   ['太阳直射南回归线，约23.5°S。','P 在北半球，这天昼短夜长。']
+  ]
+  return [transferArt(second?'net4':'net0'),intro,prompts[n],keys[n]]
  }
-})
+ if(k===1){
+  const intro=second?'营地海拔300米，观测点海拔700米，图距5厘米，比例尺为1∶80 000。湿润气流从北向南爬坡。':'营地海拔200米，观测点海拔500米，图距4厘米，比例尺为1∶25 000。湿润气流从南向北爬坡。'
+  const prompts=['分别算出高差和实地水平距离，写出算式和单位。','指出甲乙中哪处是山谷，说明等高线依据，并判断溪流方向。','指出迎风坡的方位和降水情况，用数字地图帮助队员避开危险。']
+  const keys=second?[
+   ['700−300＝400米。','5×80 000＝400 000厘米＝4千米。'],
+   ['甲处等高线向北侧高值弯曲，甲是山谷。','乙是山脊。水向南侧低处流。'],
+   ['北坡迎风，空气抬升冷却，水汽易凝结，降水较多。','可叠加实时降雨和道路数据，绕开积水路段。']
+  ]:[
+   ['500−200＝300米。','4×25 000＝100 000厘米＝1千米。'],
+   ['乙处等高线向南侧高值弯曲，乙是山谷。','甲是山脊。水向北侧低处流。'],
+   ['南坡迎风，湿润气流上升冷却，易形成降水。','可叠加降雨、地形与营地位置，避开低洼地。']
+  ]
+  return [transferArt(second?'ridge2':'ridge0'),intro,prompts[n],keys[n]]
+ }
+ if(k===2){
+  const intro=second?'南纬34°大陆西岸，河谷平原人口9万，面积300平方千米。居民打算迁往湿热多雨的地区。':'北纬31°大陆东岸，河谷平原人口18万，面积400平方千米。居民打算迁往干热多风沙的地区。'
+  const prompts=['求气温年较差，结合气温、降水季节与位置判断气候类型。','计算人口密度，并用两项自然条件解释河谷聚落选址。','依据迁入地的气候，提出两条民居改建建议并分别解释。']
+  const keys=second?[
+   ['24−8＝16℃。','南半球1月炎热少雨，7月温和多雨。','结合大陆西岸位置，符合地中海气候。'],
+   ['90 000÷300＝300人／平方千米。','河谷平原平坦，便于建房。','河水便于灌溉和生活取水。'],
+   ['增大屋顶坡度以排雨。','架高地板以通风、防潮。']
+  ]:[
+   ['28−4＝24℃。','夏季高温多雨，冬季温和少雨。','结合大陆东岸位置，符合亚热带季风气候。'],
+   ['180 000÷400＝450人／平方千米。','地面平缓，便于建设。','靠近河流，取水方便。'],
+   ['用厚墙减慢传热。','缩小迎风侧窗户，减少风沙进入。']
+  ]
+  return [transferArt('clim'+v),intro,prompts[n],keys[n]]
+ }
+}
+function writtenPassed(k,n){
+ return [0,1].some(v=>evidence[`essay:${k}:${n}:${v}`]?.passed)
+}
+function writtenTitle(k){return writing[k].title+' · 复测'}
+function writtenTest(k,n,v){
+ const [graph,intro,prompt,criteria]=writtenCase(k,n,v)
+ const item=evidence[`essay:${k}:${n}:${v}`]??={kind:'essay',k,n,v}
+ writingPanel(writtenTitle(k),`换题复测 · 材料 ${v+1}`,graph,intro,[{
+  item,title:`第 ${n+1} 问`,prompt,criteria,
+  get draft(){return item.draft??''},set draft(s){item.draft=s}
+ }],false)
+}
+function followWriting(item){
+ const {kind,k,n,i}=item
+ if(kind==='trip')return btn(book.drafts[i]?'继续考察':visits(i)<4?'换图复测':'同图巩固',`enterTrip(${i},true)`,'primary transferPart')
+ if(kind==='ridge'){
+  const a=state.ridgeF,next=a&&a.v===item.v&&a.open&&!a.marks.includes(null)&&ridgeQuestions.every((_,n)=>!evidence[ridgeId(a,n)]?.pending)
+  if(next)return btn((state.ridgeSeen??[]).includes((a.v+1)%4)?'同图巩固':'换题复测','ridgeFrom??=[3,2];finishRidge(true)','primary transferPart')
+  return btn('回到综合调查','ridgeSheet(3,2)','primary transferPart')
+ }
+ const forms=[0,1].map(v=>evidence[`essay:${k}:${n}:${v}`])
+ let idx=forms.findIndex(a=>a?.pending)
+ if(idx<0)idx=forms.findIndex(a=>!a?.full)
+ if(idx<0)return '<small>两份复测材料均已练习</small>'
+ return btn(forms[idx]?.pending?'订正复测题':forms[idx]?.draft?'继续复测':'换题复测',`writtenTest(${k},${n},${idx})`,'primary transferPart','','arrow-right')
+}
 
 // Keep subjective self-assessment independent of coverage, choice marks and station visits.
 // Original drafts retain their earlier keys. A missed prompt keeps its own material version.
@@ -3322,14 +3960,16 @@ function restoreOmissions(){
  })
 }
 function correctionQueue(){
- const items=weak().map(q=>{
+ const items=bank.filter(dueF).map(q=>{
   const s=modules[q.mi].slides[q.si]
-  return {type:'选择题',label:pointNames[q.mi][q.si]+' · 第 '+(s.items.indexOf(q)+1)+' 题',open:()=>topicQuiz(q.mi,q.si,true,q)}
+  return {type:testDueF(q)?'复测题':'选择题',label:pointNames[q.mi][q.si]+' · 第 '+(s.items.indexOf(q)+1)+' 题',open:()=>topicQuiz(q.mi,q.si,true,q)}
  })
  for(const item of Object.values(evidence)){
   if(!item.pending)continue
   const {kind,i,v,k,n}=item
-  if(kind==='writing'){
+  if(kind==='essay'){
+   items.push({type:'复测题',label:writtenTitle(k)+' · 第 '+(n+1)+' 问',open:()=>writtenTest(k,n,v)})
+  }else if(kind==='writing'){
    items.push({type:'综合题',label:writing[k].title+' · 第 '+(n+1)+' 问',open:()=>applyPoint(k,n)})
   }else if(kind==='trip'){
    items.push({type:'考察',label:sites[i].place+' · '+mission(i,v).title+'（第 '+(v+1)+' 次）',open:()=>retryField(item)})
@@ -3345,12 +3985,13 @@ function correctionButton(){
 }
 function directoryProgress(){
  const full=Object.values(evidence).filter(a=>a.kind==='writing'&&a.full).length
- return `已测 ${coverage()} / ${notes.length}　·　综合题自评答全 ${full} / ${sum(writing.map(w=>w.parts.length))} ${correctionButton()}`
+ const passed=sum(writing.map((w,k)=>w.parts.filter((_,n)=>writtenPassed(k,n)).length))
+ return `已练 ${coverage()} / ${notes.length}　·　综合题自评答全 ${full} / ${sum(writing.map(w=>w.parts.length))}${passed?'　·　自评复测通过 '+passed+' 问':''} ${correctionButton()}`
 }
 function updateCorrections(){
  if(view==='atlas')header()
  const next=$('.question button[onclick="openCorrections()"]',main)
- if(next)next.outerHTML=correctionNext()
+ if(next&&!correctionQueue().length)next.remove()
  if(view==='catalog')$('.folioHead .kicker').innerHTML=directoryProgress()
 }
 function correctionNext(){
@@ -3429,14 +4070,14 @@ function writingPanel(title,label,diagram,intro,parts,group){
  }
  function draw(part,el){
   const {item,prompt,cue}=part
-  const status=item.pending?'待订正':item.full?'自评答全':''
+  const status=item.pending?'待订正':item.passed||item.kind==='writing'&&writtenPassed(item.k,item.n)?'自评复测通过':item.corrected?'已订正':item.full?'自评答全':''
   el.innerHTML=`<div class="row between"><b>${part.title}</b><span class="partState ${item.pending?'miss':''}">${status}</span></div>
    <strong>${prompt}</strong>${cue?`<small>${cue}</small>`:''}
    <textarea rows="2" aria-label="${part.title}" placeholder="写下判断和依据，或在纸上作答"></textarea>
    <div class="row between partActions">
     <label><input type="checkbox"> 已在纸上作答</label>
     ${btn('核对要点','','primary checkPart')}
-   </div><div class="partReview" aria-live="polite"></div>`
+   </div><div class="partReview" aria-live="polite">${item.full&&item.kind==='writing'?followWriting(item):''}</div>`
   const field=$('textarea',el),paper=$('input',el),check=$('.checkPart',el)
   const review=$('.partReview',el)
   field.value=part.draft
@@ -3447,6 +4088,8 @@ function writingPanel(title,label,diagram,intro,parts,group){
    part.draft=field.value
    item.paper=paper.checked
    if(item.full){
+    review.innerHTML=''
+    delete item.corrected
     item.full=false
     $('.partState',el).textContent=''
     updateCorrections()
@@ -3457,6 +4100,7 @@ function writingPanel(title,label,diagram,intro,parts,group){
   check.onclick=()=>{
    if(!field.value.trim()&&!paper.checked)return
    const attempt={text:field.value,paper:paper.checked}
+   const independent=item.kind==='essay'&&!item.first&&!item.pending
    item.first??=attempt
    persist()
    field.readOnly=true
@@ -3465,12 +4109,19 @@ function writingPanel(title,label,diagram,intro,parts,group){
    const first=item.first.text||'纸上作答'
    const compare=item.first.text!==attempt.text||!!item.first.paper!==attempt.paper
    review.innerHTML=`<div class="criteria">
-    <b>对照自己的回答，逐条核对</b>
-    <ul>${part.criteria.map((t,j)=>`<li>${item.missing?.includes(j)?'<em>上次需补</em>':''}${t}</li>`).join('')}</ul>
+    <b>对照原答，点选漏掉的要点</b>
+    <ul>${part.criteria.map((t,j)=>`<li><label><input class="missPart" type="checkbox" value="${j}"> ${item.missing?.includes(j)?'<em>上次需补</em>':''}${t}</label></li>`).join('')}</ul>
     ${compare?`<details><summary>对照首答</summary><div class="mytext">${esc(first)}</div></details>`:''}
-    <div class="row">${btn('还要练','','plain practiceAgain','rotate-ccw')}${btn('已答全','','primary allThere','check')}</div>
+    <div class="row">${btn('还要练，订正','','plain practiceAgain','rotate-ccw')}${btn('已答全','','primary allThere','check')}</div>
    </div>`
+   const missing=()=>$$('.missPart:checked',el).map(b=>Number(b.value))
+   $$('.missPart',el).forEach(b=>b.onchange=()=>{$('.allThere',el).disabled=missing().length>0})
    function assess(full){
+    if(full&&missing().length)return
+    const fixing=!!item.pending
+    if(!full&&missing().length)item.missing=missing()
+    if(full&&independent)item.passed=true
+    if(full&&fixing)item.corrected=true
     item.full=full
     item.pending=!full
     if(!full){
@@ -3479,14 +4130,16 @@ function writingPanel(title,label,diagram,intro,parts,group){
     }else delete item.missing
     persist()
     updateCorrections()
+    if(item.kind==='ridge'&&$('#ridgeNext'))ridgeCount()
     if(!full){
      draw(part,el)
      $('textarea',el).focus({preventScroll:true})
-     $('.partState',el).textContent='已加入待订正，可随时重练'
+     $('.partState',el).textContent='待订正 · 请重新独立作答'
+     $('.checkPart',el).textContent='提交订正'
     }else{
      $('.partState',el).className='partState'
-     $('.partState',el).textContent='自评答全'
-     review.innerHTML=`<div class="row between">${btn('重新作答','','plain redoPart','rotate-ccw')}${group||!correctionQueue().length?'':correctionNext()}</div>`
+     $('.partState',el).textContent=independent?'自评复测通过':fixing?'已订正':item.kind==='essay'?'自评完成':'自评答全'
+     review.innerHTML=`<div class="row between">${btn('重新作答','','plain redoPart','rotate-ccw')}${followWriting(item)}</div>`
      $('.redoPart',el).onclick=()=>{
       item.full=false
       item.paper=false
@@ -3513,6 +4166,7 @@ function writingPanel(title,label,diagram,intro,parts,group){
    p.draft=''
    p.item.paper=false
    p.item.full=false
+   delete p.item.corrected
   }
   redraw()
   updateCorrections()
@@ -3609,9 +4263,18 @@ function commitF(){
  advanceF(d.review?'decide':'why')
 }
 function reasonF(k){
- let d=draftF(),m=mission(d.i,d.v)
+ const d=draftF()
+ if(d.step!=='why')return
+ d.reasonPick=k;save()
+ $$('.reasonsF button').forEach((el,i)=>el.setAttribute('aria-pressed',d.order[i]===k))
+ $('#confirmReason').disabled=false
+}
+function confirmReasonF(){
+ const d=draftF(),k=d.reasonPick,m=mission(d.i,d.v)
+ if(d.step!=='why'||k==null)return
+ delete d.reasonPick
  if(d.firstReason==null)d.firstReason=k
- if(k!==0){d.bad=k;return retryF('解释依据',m.tip)}
+ if(k!==0){d.bad=k;return retryF('解释依据','再看这条依据「'+m.reasons[k]+'」。'+m.tip)}
  advanceF('check')
 }
 function revealF(){let d=draftF();d.help=true;issueF('使用提示');showTrip(false)}
@@ -3636,7 +4299,7 @@ function taskF(d,m){
  if(d.step==='write')return `<h3>${m.prompt}</h3>${material}
  <textarea rows="4" maxlength="650" aria-label="我的原答" placeholder="写下结论和依据" oninput="writeF(this.value)">${esc(d.text)}</textarea>
  ${help}${linkField(d.review?'提交并验证':'核对依据','commitF()','arrow-right','leaf fullF')}`
- if(d.step==='why')return `<h3>${m.reason}</h3><div class="reasonsF">${d.order.map((k,n)=>`<button onclick="reasonF(${k})" ${d.bad===k?'disabled':''}><span>${'ABC'[n]}</span>${m.reasons[k]}</button>`).join('')}</div>${feedback}`
+ if(d.step==='why')return `<h3>${m.reason}</h3><div class="reasonsF">${d.order.map((k,n)=>`<button onclick="reasonF(${k})" aria-pressed="${d.reasonPick===k}" ><span>${'ABC'[n]}</span>${m.reasons[k]}</button>`).join('')}</div>${feedback}<button id="confirmReason" class="leaf fullF" onclick="confirmReasonF()" ${d.reasonPick==null?'disabled':''}>提交答案</button>`
  return `<h3>对照原答，逐条自查</h3><div class="mytext">${esc(d.text)}</div>
  <p class="footNote">按原答自评。标「需补」后，可从地图的「待订正」重练原题。</p>
  ${m.checks.map((s,j)=>`<div class="rubricF"><div>${s}</div><div>${[true,false].map((ok,k)=>`<button onclick="rateF(${j},${ok})" aria-pressed="${d.marks[j]===ok}">${k?'需补':'写到了'}</button>`).join('')}</div></div>`).join('')}
@@ -3649,7 +4312,7 @@ function showTrip(top=true){
  let stages=d.review?['write','decide','why','check']:['mark','decide','write','why','check'],j=stages.indexOf(d.step)
  const names={mark:'圈条件',decide:'读图决策',write:d.review?'独立写答':'写解释',why:'辨依据',check:'自查'}
  fieldPage('trip',`<div class="workspaceF">
- <div class="tripTitle"><div><div class="kicker">${pad(s.i+1)}　${s.place}　/　${s.topic}${d.review?'　·　换图复测':''}</div><h2>${m.title}</h2></div>
+ <div class="tripTitle"><div><div class="kicker">${pad(s.i+1)}　${s.place}　/　${s.topic}${d.review?(d.v>=4?'　·　同图巩固':'　·　换图复测'):''}</div><h2>${m.title}</h2></div>
  <div class="progressF">${stages.map((k,n)=>`<span class="${j===n?'now':j>n?'past':''}"><i>${j>n?icon('check',14):n+1}</i>${names[k]}</span>`).join('')}</div></div>
  <div class="bench">${panelF(d,m)}<div class="sheetF" id="taskF">${taskF(d,m)}</div></div>
  <div class="underF">${linkField('考点 · '+pointNames[s.mi][s.si],'lesson('+s.mi+','+s.si+')','book-open','backF')}${storeOK?'已自动保存':'无法保存，请保持页面打开'}</div></div>`,top)
@@ -3662,8 +4325,12 @@ function finishF(){
    if(!evidence[tripId(d)]?.full&&d.correction.trim().length<2)return toast('请先补写遗漏的内容。')
    issueF('原答遗漏')
  }else d.correction=''
- const passed=d.review&&!d.issues.length
- book.progress[i]={runs:d.v+1,passed,needsReview:!!d.issues.length}
+ const fresh=d.v>0&&d.v<4&&d.v>=book.newFrom[i]
+ const passed=d.review&&fresh&&!d.issues.length&&!d.help&&!d.guided&&d.firstPick===mission(i,d.v).key&&d.firstReason===0&&!evidence[tripId(d)]
+ const previous=book.progress[i]
+ const verified=passed||!!previous?.verified
+ const title=passed?'考察复测通过':!d.review?'考察完成':!fresh?'同图巩固完成':'复测需再练'
+ book.progress[i]={runs:d.v+1,passed,verified,newReview:true,needsReview:!!d.issues.length}
  book.last=i
  delete book.drafts[i]
  book.pick=null
@@ -3673,11 +4340,15 @@ function finishF(){
  <div class="tripTitle"><div><div class="kicker">${s.place}　/　${s.topic}</div><h2>${m.title}</h2></div></div>
  <div class="bench"><div class="plate"><div class="plateTop"><strong>${m.fig}</strong><span>${m.unit}</span></div>
  <div class="graph staticF" inert><svg id="plotF" viewBox="0 0 600 360" role="img" aria-label="${m.fig}">${m.draw(m.key)}</svg></div></div>
- <div class="sheetF" id="taskF"><h3>${passed?'独立复测通过':'考察完成'}</h3>
+ <div class="sheetF" id="taskF"><h3>${title}</h3>
  ${d.issues.length?`<div class="cueF">再练时留意　${d.issues.join('、')}</div>`:''}
+ ${d.firstPick!=null&&d.firstPick!==m.key?`<p>初次判断　${m.options[d.firstPick]}　→　订正　${m.options[m.key]}</p>`:''}
+ ${d.firstReason?`<p>初选依据　${m.reasons[d.firstReason]}　→　订正　${m.reasons[0]}</p>`:''}
+ ${d.review&&d.guided?'<p>本次回看过讲解，只计为练习。</p>':''}
+ <div class="mytext">首答　${esc(d.text)}</div>${d.correction?`<div class="mytext">补写　${esc(d.correction)}</div>`:''}
  <p>${m.checks.join(' ')}</p>
  <div class="linksF">
- ${linkField('换图复测','enterTrip('+i+',true)','rotate-ccw','outlineField')}
+ ${linkField(d.v<3?'换图复测':'同图巩固','enterTrip('+i+',true)','rotate-ccw','outlineField')}
  ${linkField('回看考点','lesson('+s.mi+','+s.si+')','book-open','outlineField')}
  </div>
  ${linkField('下一站 · '+sites[next].place,'enterTrip('+next+')','arrow-right','leaf fullF')}
@@ -3688,6 +4359,411 @@ window.addEventListener('pagehide',save)
 window.addEventListener('hashchange',openMapOrCatalog)
 openMapOrCatalog()
 
+/* shared-review:start */
+;(()=>{
+'use strict'
+const subject={"name": "地理", "color": "#07688b", "icon": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4.5\" ry=\"10\"/><path d=\"M2 12h20\"/>"}
+const el=selector=>document.querySelector(selector)
+const escapeHTML=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const labels=['未开始','已看讲解','练习中','已练习','待订正','复测通过','待补强']
+const level=(due,verified,attempt,seen,draft)=>due?4:verified?5:draft?2:attempt?3:seen?1:0
+function stepOf(parent,selector='*'){
+  const rail=el(parent)
+  return rail?[...rail.children].filter(x=>x.matches(selector)).findIndex(x=>x.hasAttribute('aria-current'))+1:0
+}
+function navigate(path,after){
+  if(location.hash==='#'+path){after();return}
+  window.addEventListener('hashchange',()=>{if(location.hash==='#'+path)after()},{once:true})
+  location.hash=path
+}
+const adapter=(()=>{
+const groups=modules.map((m,i)=>({
+  title:m.name,items:m.slides.map((s,j)=>{
+    const id=pointIdF(i,j)
+    return {
+      id,title:pointNames[i][j],detail:'复习指导 P'+s.page+' · '+s.items.length+' 道练习',keywords:s.title+' '+s.core,
+      status:()=>{const c=pointCounts(s);return level(c.due,c.done===c.total&&c.total,resultsOf(s.items).n,state.visited[id],s.items.some(q=>pathsF[q.id]?.draft!=null))},
+      learn:()=>lesson(i,j),practice:()=>topicQuiz(i,j,!!pointCounts(s).due)
+    }
+  })
+}))
+return {
+  groups,map:'.ocean',directoryLink:'.course .bread button[onclick^="catalogF"]',pins:'.ocean .isle',pinOrder:sites.map(s=>s.mi),
+  back:()=>view==='trip'||view==='catalog'?home():home(sites.findIndex(s=>s.mi===section)),
+  toolTitle:()=>({trip:'实地考察',catalog:'各章题目与进度',ridge:'综合题'})[view],
+  current:()=>el('main .studySteps')?{id:pointIdF(section,pos),step:stepOf('main .studySteps'),begin:'.lessonPractice .beginPoint'}:null,
+  tools:()=>{
+    const s=sites.find(s=>s.mi===chapterIndex())
+    const saved=book.drafts[s.i],completed=visits(s.i)
+    return [
+      [(saved?'继续考察':'实地考察')+' · '+s.place,()=>enterTrip(s.i)],
+      ...(!saved&&completed?[[completed<4?'换图复测':'同图巩固',()=>enterTrip(s.i,true)]]:[]),
+      ['各章题目与进度',()=>catalogF()],
+      ...(correctionQueue().length?[['全部待订正',openCorrections]]:[]),
+      [state.sound?'关闭音效':'开启音效',sound],['远征指南',fieldGuide]
+    ]
+  }
+}
+
+})()
+const courseGroups=adapter.groups
+const rows=courseGroups.flatMap((g,c)=>g.items.map((item,i)=>({...item,c,i})))
+function unique(items){
+  const first=new Map()
+  for(const row of items)if(!first.has(row.id))first.set(row.id,row)
+  return [...first.values()]
+}
+const allRows=unique(rows)
+const host=document.createElement('div')
+host.id='review-shell'
+const root=host.attachShadow({mode:'open'})
+const get=id=>root.getElementById(id)
+const artwork={
+  back:'<path d="M20 12H4m7-7-7 7 7 7"/>',
+  next:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/>',
+  arrow:'<path d="m9 5 7 7-7 7"/>',down:'<path d="m6 9 6 6 6-6"/>',
+  close:'<path d="m6 6 12 12M6 18 18 6"/>',
+  search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+  subject:subject.icon
+}
+const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${artwork[k]}</svg>`
+const badge=`<span class="badge">${icon('subject')}</span>`
+const steps=['选择考点','互动讲解','独立尝试','提交核对','错因订正','换题复测']
+root.innerHTML=`<style>:host([hidden]) {display:none!important}
+:host {display:block; color:#193c36; font:16px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; font-variant-numeric:tabular-nums; --green:#116450; --muted:#596e66; --line:#dce5de; --pad:clamp(24px,3vw,60px); letter-spacing:0}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+button,a,input {color:inherit; font:inherit}
+button,a {display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;border:0;text-decoration:none;cursor:pointer;padding:0;border-radius:9px;white-space:nowrap;font-weight:620}
+button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #176bb7;outline-offset:2px}
+button:hover,a:hover {background:#eaf2ec;color:#0c5341}
+button:active {background:#d7ebdf}
+svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;flex:none}
+h2,h3,p,ol {margin:0;padding:0}
+.bar,.row,.brand,.actions,.steps,.steps li,.icons {display:flex;align-items:center}
+.bar {position:relative;z-index:30;height:68px;justify-content:space-between;padding:0 var(--pad);gap:16px;background:#fffdf6;box-shadow:0 1px 0 #2133281c,0 3px 10px #2133280a}
+.brand {gap:14px;white-space:nowrap}
+.brand>b {font-size:23px;font-weight:800;letter-spacing:.035em;display:flex;align-items:center;gap:10px}
+.badge {display:grid;place-items:center;background:var(--accent);color:white;width:37px;height:37px;border-radius:50%}
+.badge svg {width:22px;height:22px}
+#back {min-height:38px;padding:0 7px;margin-left:-7px}
+.brand::before {content:none}
+.separator {height:24px;width:1px;background:#cbd7cd}
+.sub {color:#536c62;font-size:15px;font-weight:580}
+.actions {gap:12px}
+.actions>button {min-height:40px;padding:0 13px;border-radius:22px}
+.actions #toc {background:#def0e6;color:#105e4e;padding:0 17px}
+.actions #toc:hover {background:#c9e9d9}
+#tools svg {width:16px}
+#more {position:absolute;top:58px;right:var(--pad);background:#fff;padding:7px;border-radius:14px;min-width:200px;box-shadow:0 12px 36px #12241d33;border:1px solid var(--line)}
+#more>* {display:flex;justify-content:flex-start;width:100%;padding:9px 13px;font-size:15px}
+#due {color:#9a361a;background:#fff0e2}
+#total {font-size:15px;color:#385b51;margin-right:10px}
+#total b {color:var(--green);font-size:17px}
+.steps {justify-content:center;flex:1;gap:clamp(3px,.54vw,14px);list-style:none;font-weight:570;color:#576c63;font-size:clamp(13px,1.05vw,17px)}
+.steps li {gap:.4em;white-space:nowrap;padding:7px clamp(3px,.52vw,11px);border-radius:9px}
+.steps i,.num {font:650 .94em/1 system-ui;display:grid;place-items:center;min-width:1.57em;height:1.57em;border-radius:50%;background:#edf1eb;color:#54695e}
+.steps [aria-current] {color:white;background:var(--green);font-weight:730}
+.steps [aria-current] i {background:white;color:var(--green)}
+#card {position:absolute;z-index:6;left:var(--pad);bottom:max(24px,4.2vh);width:clamp(270px,25vw,395px);background:#fffef8fa;border:2px solid white;box-shadow:0 6px 30px #00180d38,0 1px 4px #0002;border-radius:21px;padding:clamp(16px,1.55vw,24px);text-align:left}
+.row {justify-content:space-between;gap:14px}
+#card .row {gap:7px;font-size:14px}
+#chapter {text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:var(--accent);font-weight:750}
+#chapterList {gap:3px;font-size:14px;min-height:27px;padding:0 2px}
+#chapterList svg {width:15px}
+#card h2 {font-size:clamp(20px,1.58vw,26px);line-height:1.42;color:#183b35;letter-spacing:.02em;margin:14px 0 5px}
+#card p {font-size:14px;color:var(--muted);line-height:1.65}
+.main {background:var(--green);color:#fff;border-radius:10px;min-height:40px;padding:0 16px}
+.main:hover {background:#084838;color:white}
+#start {width:100%;margin:19px 0 1px;min-height:47px;font-size:17px;gap:10px}
+dialog {width:min(1120px,91vw);height:min(800px,88vh);padding:0;border:1px solid #fff9;border-radius:20px;color:#193c36;background:white;box-shadow:0 32px 80px #06271f40;overflow:hidden}
+dialog[open] {display:flex;flex-direction:column}
+dialog::backdrop {background:#09282178;backdrop-filter:blur(5px)}
+.heading {padding:20px 24px;background:#fffef8;border-bottom:1px solid var(--line)}
+.heading h2 {font-size:23px;display:flex;gap:11px;align-items:center}
+.heading strong {font-size:14px;font-weight:550;color:var(--muted)}
+.heading label {position:relative;margin-left:auto}
+.heading label svg {position:absolute;top:11px;left:13px;color:var(--muted)}
+input {border:1px solid #bacbc1;height:42px;width:clamp(280px,25vw,370px);border-radius:12px;padding:0 12px 0 41px;background:#fff}
+input::placeholder {color:#607268}
+#close {width:38px;height:38px}
+#close svg {width:22px;height:22px}
+.layout {flex:1;min-height:0;display:grid;grid-template-columns:24% 1fr}
+#chapters,.results {overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#chapters {background:#f4f7f3;padding:15px 12px}
+#chapters button {justify-content:space-between;gap:6px;white-space:normal;text-align:left;width:100%;padding:11px 12px;font-size:15px;margin-bottom:3px}
+#chapters small {font-size:14px;color:var(--muted);font-weight:550}
+#chapters button[aria-pressed=true] {background:#1b6553;color:white}
+#chapters button[aria-pressed=true] small {color:white}
+#chapters button:nth-child(2) {margin-bottom:14px}
+#chapters button:nth-child(2):not([aria-pressed=true]) {color:#9b4529}
+.results {padding:0 24px 18px}
+.results h3 {background:#fff;padding:19px 0 11px;font-size:17px;color:var(--green);border-bottom:2px solid #deebe3;z-index:1}
+.item {display:grid;grid-template-columns:minmax(0,1fr) 83px 92px 92px;gap:12px;align-items:center;min-height:78px;padding:8px 0;border-bottom:1px solid #e5ebe6}
+.item .name {white-space:normal;justify-content:flex-start;gap:12px;text-align:left;min-width:0;padding:5px 4px}
+.item .name small {display:block;color:var(--muted);font-weight:500;margin-top:2px;font-size:13px}
+.item .name b {overflow-wrap:anywhere;font-weight:680;line-height:1.43}
+.num {font-size:13px;min-width:27px;height:27px}
+.item button:not(.name) {font-size:15px;height:37px;min-height:0;padding:0 8px}
+.item .practice {border:1px solid #c2d7c9;color:var(--green)}
+.status {color:var(--muted);font-size:14px;text-align:center}
+.status[data-level="4"] {color:#a03c18}
+.status[data-level="5"] {color:#0b7353;font-weight:700}
+.empty {padding:45px 0;text-align:center}
+.empty button {margin-left:10px;padding:8px 12px;color:var(--green);background:#e4f4ea}
+.foot {font-size:14px;padding:12px 24px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:1240px){
+ #card {width:25vw;left:2.4vw}
+ .bar {gap:6px;padding:0 20px}
+ .bar.lesson .badge {display:none}
+ .bar.lesson .brand {gap:10px}
+ .bar.lesson .brand>b {font-size:18px}
+ .bar.lesson .actions {gap:2px}
+ .bar.lesson .actions>button,.bar.lesson .actions #toc {padding:0 9px;font-size:14px}
+ .steps {gap:1px;font-size:13px}
+ .steps li {padding:7px 4px}
+ .item {grid-template-columns:minmax(0,1fr) 68px 84px 84px;gap:8px}
+ .results {padding:0 16px 12px}
+ .heading {padding:16px 20px}
+}
+@media(prefers-reduced-motion:no-preference){dialog[open] {animation:appear .16s ease-out} @keyframes appear {from{opacity:.5;translate:0 6px}}}
+</style>
+<div class="bar" role="navigation" aria-label="学科导航">
+ <div class="brand"><a id="back"></a><i class="separator"></i><b>${badge}${subject.name}</b><span id="subtitle" class="sub">复习地图</span></div>
+ <ol class="steps" aria-label="复习步骤">${steps.map((s,i)=>`<li><i>${i+1}</i>${s}</li>`).join('')}</ol>
+ <div class="actions">
+  <span id="total"></span><button id="due"></button>
+  <button id="toc" aria-haspopup="dialog">${icon('list')}考点目录</button>
+  <button id="tools" aria-expanded="false" aria-controls="more">学科工具${icon('down')}</button>
+ </div>
+ <div id="more" hidden></div>
+</div>
+<section id="card" aria-live="polite" aria-label="本章复习">
+ <div class="row"><span id="chapter"></span><button id="chapterList" aria-haspopup="dialog"></button></div>
+ <h2 id="topic"></h2><p id="hint"></p>
+ <button id="start" class="main"></button>
+</section>
+<dialog id="catalog" aria-labelledby="caption">
+ <div class="row heading">
+  <h2 id="caption">${badge}${subject.name} · 考点目录</h2>
+  <label>${icon('search')}<input id="query" type="search" autofocus placeholder="搜索章节、考点或关键词" aria-label="搜索章节、考点或关键词"></label>
+  <button id="close" aria-label="关闭目录">${icon('close')}</button>
+ </div>
+ <div class="layout">
+  <div id="chapters" role="group" aria-label="按章节筛选"></div>
+  <div class="results" id="results"></div>
+ </div>
+ <div class="foot row"><span id="count" role="status"></span><span>${adapter.note||'复测通过按考点统计，待订正优先显示。'}</span></div>
+</dialog>`
+host.style.setProperty('--accent',subject.color)
+host.hidden=true
+document.body.prepend(host)
+const popup=get('catalog'),query=get('query'),list=get('results'),menu=get('more')
+let filter=-1,active,selected=0,last=null,prior=null,mapped=false
+const memoryKey='review:point:'+subject.name
+try{last=JSON.parse(sessionStorage.getItem(memoryKey))}catch{}
+const chapterIndex=()=>selected
+const normalizeKey=v=>String(v).normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+function showResults(restore=false){
+  const term=normalizeKey(query.value)
+  const options=rows.filter(r=>{
+    if(filter===-2&&r.status()!==4||filter>=0&&filter!==r.c)return false
+    return !term||normalizeKey([courseGroups[r.c].title,r.title,r.detail,r.keywords].join(' ')).includes(term)
+  })
+  const matches=unique(options)
+  get('count').textContent='共 '+matches.length+' 个考点'
+  const html=[]
+  let section
+  for(const r of matches){
+    if(section!==r.c){
+      section=r.c
+      html.push(`<h3>${escapeHTML(courseGroups[r.c].title)}</h3>`)
+    }
+    const status=r.status(),locked=r.locked?.(),name=escapeHTML(r.title),n=rows.indexOf(r)
+    html.push(`<div class="item" data-row="${n}">
+      <button class="name" data-open="learn"><span class="num">${String(r.i+1).padStart(2,'0')}</span><b>${name}<small>${escapeHTML(r.detail)}</small></b></button>
+      <span class="status" data-level="${status}">${labels[status]}</span>
+      <button class="main" data-open="learn" aria-label="${name}，${locked?'继续复测':'互动讲解'}">${locked?'继续复测':'互动讲解'}</button>
+      <button class="practice" data-open="practice" ${locked?'hidden':''}>${status===4?'去订正':status===2?'继续练习':status===6?'查看反馈':'直接练习'}</button>
+    </div>`)
+  }
+  list.innerHTML=html.join('')||'<p class="empty">没有匹配的考点。<button id="reset">查看全部</button></p>'
+  list.scrollTop=restore?prior?.top||0:0
+  get('chapters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.c===filter)))
+}
+function chooseFilter(c){
+  filter=c
+  query.value=''
+  showResults()
+}
+function showCatalog(c=-1,restore=false){
+  hideMenu()
+  filter=restore&&prior?prior.c:c
+  if(filter===-2&&!allRows.some(r=>r.status()===4))filter=-1
+  query.value=restore&&prior?prior.term:''
+  const button=(name,n,i)=>`<button data-c="${i}">${escapeHTML(name)}<small>${n}</small></button>`
+  get('chapters').innerHTML=button('全部考点',allRows.length,-1)+button('待订正',allRows.filter(x=>x.status()===4).length,-2)+
+    courseGroups.map((g,i)=>button(g.title,g.items.length,i)).join('')
+  if(!popup.open)popup.showModal()
+  showResults(restore)
+  get('chapters').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
+  query.focus({preventScroll:true})
+}
+get('chapters').onclick=e=>{
+  const b=e.target.closest('[data-c]')
+  if(b)chooseFilter(+b.dataset.c)
+}
+query.oninput=()=>showResults()
+list.onclick=e=>{
+  if(e.target.id==='reset'){chooseFilter(-1);query.focus();return}
+  const b=e.target.closest('[data-open]')
+  if(!b)return
+  const r=rows[+b.closest('.item').dataset.row]
+  prior={c:filter,term:query.value,top:list.scrollTop}
+  popup.close()
+  enter(r,b.dataset.open)
+}
+function enter(r,key){
+  r[key]()
+  window.scrollTo(0,0)
+}
+popup.onkeydown=e=>e.stopPropagation()
+popup.onclick=e=>{
+  if(e.target!==popup)return
+  const b=popup.getBoundingClientRect()
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)popup.close()
+}
+get('close').onclick=()=>popup.close()
+get('toc').onclick=()=>showCatalog(-1,document.body.dataset.review==='study')
+get('due').onclick=()=>showCatalog(-2)
+get('chapterList').onclick=()=>showCatalog(selected)
+get('start').onclick=()=>enter(active,active.status()===4||active.status()===2?'practice':'learn')
+function hideMenu(){
+  menu.hidden=true
+  get('tools').setAttribute('aria-expanded','false')
+}
+get('tools').onclick=()=>{
+  if(!menu.hidden)return hideMenu()
+  const items=adapter.tools()
+  if(!mapped)items.push(['返回总站',()=>location.href='../index.html'])
+  if(document.fullscreenEnabled)items.push([document.fullscreenElement?'退出全屏':'进入全屏',async()=>{
+    try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}
+  }])
+  menu.replaceChildren()
+  for(const [label,fn] of items){
+    const b=document.createElement('button')
+    b.textContent=label
+    b.onclick=()=>{hideMenu();get('tools').focus();fn()}
+    menu.append(b)
+  }
+  menu.hidden=false
+  get('tools').setAttribute('aria-expanded','true')
+}
+document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(menu)&&!e.composedPath().includes(get('tools')))hideMenu()})
+host.addEventListener('focusout',()=>queueMicrotask(()=>{if(!root.activeElement)hideMenu()}))
+root.addEventListener('keydown',e=>{if(!menu.hidden&&e.key==='Escape'){hideMenu();get('tools').focus()}})
+get('back').onclick=e=>{
+  if(mapped)return
+  e.preventDefault()
+  hideMenu()
+  adapter.back()
+}
+function drawCard(){
+  const group=courseGroups[selected]
+  const subset=rows.filter(r=>r.c===selected)
+  const saved=subset.find(r=>r.id===last?.id&&r.status()!==5)
+  active=subset.find(r=>r.status()===4)||saved||subset.find(r=>r.status()===2)||subset.find(r=>r.status()!==5)||subset[0]
+  const status=active.status()
+  get('chapter').textContent=group.title
+  get('chapter').title=group.title
+  get('chapterList').innerHTML=subset.length+' 个考点'+icon('arrow')
+  get('topic').textContent=active.title
+  get('hint').textContent=active.detail
+  const action=status===4?'去订正':active.locked?.()?'继续复测':status===2?'继续练习':status===5?'回看讲解':status||saved?'继续复习':'开始复习'
+  get('start').innerHTML=action+icon('next')
+  const due=allRows.filter(r=>r.status()===4).length
+  get('due').hidden=!due
+  get('due').textContent='待订正 '+due
+  get('total').innerHTML='复测通过 <b>'+allRows.filter(r=>r.status()===5).length+'</b> / '+allRows.length+' 个考点'
+}
+function sync(){
+  const map=el(adapter.map)
+  const point=!map&&adapter.current()
+  const tool=!map&&!point&&adapter.toolTitle?.()
+  const mode=map?'map':point?'study':tool?'tools':''
+  if(!mode){
+    host.hidden=true
+    delete document.body.dataset.review
+    if(popup.open)popup.close()
+    return
+  }
+  host.hidden=false
+  if(document.body.dataset.review!==mode){
+    document.body.dataset.review=mode
+    hideMenu()
+    mapped=!!map
+    if(!point)root.querySelectorAll('.steps li').forEach(li=>li.removeAttribute('aria-current'))
+    get('back').href=mapped?'../index.html':location.pathname
+    get('back').innerHTML=icon('back')+(mapped?'返回总站':'返回地图')
+    get('card').hidden=get('total').hidden=!mapped
+    get('subtitle').hidden=!!point
+    get('due').hidden=true
+    root.querySelector('.bar').classList.toggle('lesson',!!point)
+    root.querySelector('.steps').hidden=!point
+  }
+  if(tool){
+    get('subtitle').textContent=tool
+    return
+  }
+  if(map){
+    get('subtitle').textContent='复习地图'
+    adapter.onMap?.()
+    const pins=[...map.querySelectorAll(adapter.pins)]
+    const n=pins.findIndex(x=>x.getAttribute('aria-pressed')==='true')
+    selected=adapter.pinOrder?.[n]??Math.max(0,n)
+    drawCard()
+    return
+  }
+  const r=rows.find(x=>x.id===point.id&&(point.chapter==null||x.c===point.chapter))
+  if(r){
+    selected=r.c
+    if(last?.id!==r.id||last?.c!==r.c){
+      last={id:r.id,c:r.c}
+      try{sessionStorage.setItem(memoryKey,JSON.stringify(last))}catch{}
+    }
+  }
+  root.querySelectorAll('.steps li').forEach((li,i)=>{
+    if(point.step===i+1)li.setAttribute('aria-current','step')
+    else li.removeAttribute('aria-current')
+  })
+  // Keep the native handlers, including any special handling of partially completed work.
+  const begin=point.step===2&&point.begin&&el(point.begin)
+  if(begin&&/^(直接练习|开始整组练习|开始独立练习|进入练习|进入独立练习)/.test(begin.textContent.trim())){
+    const t=[...begin.childNodes].find(n=>n.nodeType===3&&n.data.trim())
+    if(t)t.data='开始练习'
+  }
+}
+// Chapter links in the teaching views return to the same searchable list.
+if(adapter.directoryLink)document.addEventListener('click',e=>{
+  if(document.body.dataset.review!=='study'||!e.target.closest(adapter.directoryLink))return
+  e.preventDefault()
+  e.stopPropagation()
+  showCatalog(selected)
+},true)
+const observer=new MutationObserver(sync)
+for(const mount of document.querySelectorAll('body>main,body>#app')){
+  observer.observe(mount,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current','hidden']})
+}
+sync()
+if(new URLSearchParams(location.search).get('catalog')==='1'&&mapped){
+  const u=new URL(location.href)
+  u.searchParams.delete('catalog')
+  history.replaceState(history.state,'',u)
+  showCatalog()
+}
+})()
+/* shared-review:end */
 </script><!-- ISC License
 
 Copyright (c) 2026 Lucide Icons and Contributors

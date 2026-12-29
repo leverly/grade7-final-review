@@ -255,6 +255,76 @@ textarea::placeholder,input::placeholder{color:#596f66;opacity:1}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
+
+.sixStrip .direct,.sixStrip .link,.workChoice .link,.unitStart .direct{color:#126451;font-weight:650}
+.sixStrip .direct,.unitStart .direct{padding:7px 14px;border-radius:20px;background:#e4f4ed;white-space:nowrap}
+.sixStrip .direct:hover,.unitStart .direct:hover{background:#d0e9de}
+.sixStrip .trailCount{gap:14px}
+.sixStrip .trailCount small{white-space:nowrap}
+#app .sixStrip{margin-bottom:10px}
+#app .prediction{margin-top:14px}
+#app .prediction .qTry{text-align:left}
+#app .paperLine{display:flex;align-items:center;gap:9px;margin:12px 0;line-height:1.6;color:#284b43;font-weight:550;cursor:pointer}
+.paperLine input{width:18px;height:18px;accent-color:#116957;flex:none}
+#app .paperTest,#app .revNote,#app .flowResult,#app .workChoice{border:1px solid #cde4da;background:#f1faf5;padding:16px 18px;border-radius:15px;margin-top:16px;line-height:1.7;color:#174f43;overflow-wrap:anywhere}
+#app .revNote{color:#6e4212;background:#fff8e9;border-color:#eddab9}
+#app .revNote .recipe{margin:12px 0;font-size:15px}
+#app .revNote .recipe li{color:#403d30}
+#app .revNote details{margin-top:10px}
+#app .missLine{display:block;line-height:1.7;margin-top:12px;color:#395951}
+#app .workChoice .link{margin:6px}
+.summaryTotals{flex-wrap:wrap}
+#summaryTotals .metric{gap:7px}
+#summaryTotals{flex-wrap:wrap}
+#app .unitStart{display:flex;align-items:center;gap:12px;margin:8px 0}
+#app .unitStart .item{flex:1}
+#app .unit small[id^="stat"]{text-align:right;line-height:1.6;max-width:280px}
+#app .flowResult .row,#app .revNote .row{gap:16px}
+#app #fb,#app #flowResult{scroll-margin-top:90px}
+#app .quiz .answer,#app .wraptext{overflow-wrap:anywhere}
+#app .quiz input[readonly]{opacity:1}
+
+/* shared-review:start */
+/* Only the subject map and the normal point workflow use this shell.
+   Native papers, simulations, print views and dialogs keep their own controls. */
+body[data-review] { --bar:68px; --head:68px; --mast:68px }
+body[data-review]>header,body[data-review]>#app>header.bar,
+body[data-review=map] :is(#note,#launch,#ticket,.dock,#intro,.ocean .ticket,.openIndex,.garden .station,.garden .lookup,.allLink,.hero .all,#homePlan,.art a.pin),
+body[data-review=study] :is(.topicSteps ol,.point-rail,.teach .flow,.teach .crumbs,.course .studySteps,.content>.steps,.sixStrip .trailCount small,.point-page>.line:first-child>a:last-child,.content>.crumb>a:first-child,.content>.crumb>a:first-child+span) {
+  display:none!important
+}
+body[data-review=study] {background:#f3f6f2}
+body[data-review=study] .topicSteps {align-self:start}
+body[data-review=study] #app .topicSteps .pointFlags {margin-top:12px}
+body[data-review=study] :is(.point-rail+.point-heading,.teach .title) {margin-top:0}
+body[data-review=study] .teach .title {margin-bottom:16px}
+body[data-review=study] .sixStrip .trailCount {margin-left:auto}
+body[data-review=study] :is(#forecast .actions a.primary,.directPractice,.lessonPractice .beginPoint,.sixStrip .direct,.point-main [onclick="beginPoint()"],[data-act=ptResume],.startPractice [data-act=start]) {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:42px;padding:9px 18px;border-radius:10px;background:#116450;color:white;
+  border:1px solid #116450;box-shadow:none;font:700 16px/1.4 "PingFang SC","Microsoft YaHei",system-ui,sans-serif
+}
+body[data-review=study] :is(#forecast .actions a.primary,.directPractice,.lessonPractice .beginPoint,.sixStrip .direct,.point-main [onclick="beginPoint()"],[data-act=ptResume],.startPractice [data-act=start]):hover {background:#084838}
+body[data-review=map] .unit-pin {display:flex;gap:9px;align-items:center;border:3px solid white;color:#183951;padding-right:16px}
+body[data-review=map] .unit-pin span {min-width:2.1em;width:auto;padding:0 .5em;border-radius:22px}
+body[data-review=map] .unit-pin[aria-pressed=true] {background:#ae3542;color:white}
+body[data-review=map] .unit-pin[aria-pressed=true] span {background:white;color:#9d3557}
+body[data-review=map] .unit-pin:hover {background:#ffe4a9;color:#523813}
+body[data-review=map] .town {min-height:575px}
+@media print {#review-shell {display:none!important}}
+body[data-review=study] {min-height:100vh}
+body[data-review=study] #study {background:transparent}
+body[data-review=study] :is(.point-submit,.submitChoice,[data-act=ptSubmit],[data-act=submit],[onclick="submitQ()"],#submit) {
+  background:#116450;color:#fff;box-shadow:none;border:1px solid #116450;
+  border-radius:10px;min-height:42px;padding:9px 18px;font:700 16px/1.4 "PingFang SC","Microsoft YaHei",system-ui,sans-serif
+}
+body[data-review=study] :is(.point-submit,.submitChoice,[data-act=ptSubmit],[data-act=submit],[onclick="submitQ()"],#submit):disabled {opacity:1;color:#50665d;background:#e1eae5;border-color:#e1eae5;cursor:not-allowed}
+body[data-review=study] :is(.point-submit,.submitChoice,[data-act=ptSubmit],[data-act=submit],[onclick="submitQ()"],#submit):enabled:hover {background:#084838}
+body[data-review=study] :is(.fixNow,.btn.transfer,.advanceChoice,.correctNow,.primary.launchTrial,[data-act=ptCorrect],[data-act=ptNext],[data-act=correct],[data-act=transfer],[onclick="nextTest()"],[onclick="correctPoint()"],[data-act=again].primary,#practice a.primary[href*="/retest/"]) {
+  background:#116450;color:#fff;box-shadow:none;border:1px solid #116450;
+  border-radius:10px;min-height:42px;padding:9px 18px;font:700 16px/1.4 "PingFang SC","Microsoft YaHei",system-ui,sans-serif
+}
+/* shared-review:end */
 </style></head><body><header id="head"></header><main class="wrap" id="app"></main><footer><div class="wrap between flex"><span>北京西城　七年级上册　<span class="hide">仅供个人复习使用</span></span><button onclick="go('about')">考试范围与资料来源 ↗</button></div></footer><script>
 const icons={"Film":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M7 3v18\"/><path d=\"M3 7.5h4\"/><path d=\"M3 12h18\"/><path d=\"M3 16.5h4\"/><path d=\"M17 3v18\"/><path d=\"M17 7.5h4\"/><path d=\"M17 16.5h4\"/>","Shuffle":"<path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\"/>","Undo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","Lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","Trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","CalendarRange":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M3 10h18\"/><path d=\"M8 2v4\"/><path d=\"M17 14h-6\"/><path d=\"M13 18H7\"/><path d=\"M7 14h.01\"/><path d=\"M17 18h.01\"/>","PenTool":"<path d=\"M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z\"/><path d=\"m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18\"/><path d=\"m2.3 2.3 7.286 7.286\"/><circle cx=\"11\" cy=\"11\" r=\"2\"/>","ScrollText":"<path d=\"M15 12h-5\"/><path d=\"M15 8h-5\"/><path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>","BookOpenText":"<path d=\"M12 7v14\"/><path d=\"M16 12h2\"/><path d=\"M16 8h2\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/><path d=\"M6 12h2\"/><path d=\"M6 8h2\"/>","Feather":"<path d=\"M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z\"/><path d=\"M16 8 2 22\"/><path d=\"M17.5 15H9\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","BookCheck":"<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/><path d=\"m9 9.5 2 2 4-4\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","Printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>"}
 const I=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]}</svg>`
@@ -806,13 +876,13 @@ function evidence(){
  return picked.map(s=>'<p>'+esc(s)+'</p>').join('')+(a.length?a.slice().sort((a,b)=>a-b).map(n=>'<details><summary>第 '+(n+1)+' 段　'+t[1][n].slice(0,13)+'…</summary>'+t[1][n]+'</details>').join(''):picked.length?'':'点选原文短句，把依据带到这里。')
 }
 function about(year){return title('考试范围与资料来源')+`<div class="stack refs"><div class="box"><h2>本次考试</h2><p>2027 年 1 月 11 日（周一）08:00–10:00，满分 100 分。范围、分值和考试形式依据学校《重要-初一期末考试说明及复习建议》第 1–3 页。校内复习资料仅供自用。</p>${mods.map(([n,s,,,,desc])=>'<b>'+n+'　'+s+'</b><p>'+desc+'</p>').join('')}</div>
-<div class="box"><h2>教材、课标与真题</h2><p>按统编七上编排关联课后补白、阅读综合实践、整本书阅读与写作。下列链接需要联网，练习可离线完成。</p>${ext(urls.std,'教育部《义务教育语文课程标准（2022 年版）》第四学段')}${ext(urls.pep,'人民教育出版社　统编初中语文教材修订说明（七年级）')}<p>引用题号指考法来源，不代表本次预测。专项的三篇记叙文、作文题和自评要点为本站练习设计。未收录学校内部原卷。</p></div>${pastPapers(year)}<div class="box"><h2>学习记录</h2><p>集中冲刺包含 24 组方法与例题、121 次笔答和 5 次修改答案。作文两题任选一题。对照阅读看过分析就会记录，判断型例题选对后记录。选练不计入主线。展开对应考点可以回看原题和自己的答案。简答、写作和修改答案需要自评。</p><p>草稿、自评、段落标记与练习进度保存在当前浏览器。切换设备、移动文件或清理浏览器可能导致记录无法读取。请及时导出重要作文。演练自评不等于教师评分。</p></div></div>`}
+<div class="box"><h2>教材、课标与真题</h2><p>按统编七上编排关联课后补白、阅读综合实践、整本书阅读与写作。下列链接需要联网，练习可离线完成。</p>${ext(urls.std,'教育部《义务教育语文课程标准（2022 年版）》第四学段')}${ext(urls.pep,'人民教育出版社　统编初中语文教材修订说明（七年级）')}<p>引用题号指考法来源，不代表本次预测。专项记叙文、换题材料、作文题和自评要点为本站练习设计。未收录学校内部原卷。</p></div>${pastPapers(year)}<div class="box"><h2>学习记录</h2><p>24 个考点分别记录看过、已练、已订正、复测通过。已练包括有首答的考点。已订正只记录实际改对的考点。复测只记录新材料首次独立答对或按原答摘录自评通过的考点，背默要求七篇分别通过。原有练习和五组修改答案可从章目录进入，旧进度不推算复测成绩。</p><p>草稿、自评、段落标记与练习进度保存在当前浏览器。切换设备、移动文件或清理浏览器可能导致记录无法读取。请及时导出重要作文。演练自评不等于教师评分。</p></div></div>`}
 function download(){let data=all.filter(id=>db[id]).map(id=>{let v=db[id];return Q[id].name+'　'+(done(id)?(Array.isArray(Q[id].ans)?'已自评':'已答对'):v.state===-1?'待重练':'草稿')+'\n'+(v.title||'')+'\n'+(v.plan||'')+'\n'+(v.val||v.last||'')}).join('\n\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['西城书房  语文复习记录\n\n'+(data||'尚未作答')+printShots()+lessonExport()+lessonIDs.map(i=>journal[i]?.lab?.text?'\n\n'+course[i].name+'\n'+journal[i].lab.text+'\n'+(journal[i].lab.rule||''):'').join('')+Object.values(db.independent||{}).filter(v=>v?.text||v?.revision||v?.note).map(v=>'\n\n历史作答 '+(v.no||'')+'\n'+(v.text||'')+'\n'+(v.note||'')+'\n'+(v.revision||'')).join('')],{type:'text/plain;charset=utf-8'}));a.download='语文复习记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 const kind=q=>fullEssay(q)?'写作':q.m===4?'短练自评':q.opt?'单选':Array.isArray(q.ans)?'简答自评':'填空'
 function session(){try{sessionStorage.setItem(key,JSON.stringify({origin,queue}))}catch(e){}}
 const current=()=>Q[queue[pos]],rec=()=>db[queue[pos]]??={}
 function update(k,v){rec()[k]=v;save()}
-function select(n){paperFX('tap');update('val',current().opt[n]);document.querySelectorAll('.pick').forEach((b,i)=>b.classList.toggle('chosen',i===n))}
+function select(n){paperFX('tap');update('val',current().opt[n]);document.querySelectorAll('.pick').forEach((b,i)=>{b.classList.toggle('chosen',i===n);b.setAttribute('aria-pressed',i===n)})}
 function mark(n,b){let a=rec().mark||[];update('mark',a.includes(n)?a.filter(i=>i!==n):[...a,n]);b.classList.toggle('marked');$('evidence').innerHTML=evidence()}
 const norm=s=>s.replace(/[\s，。？！、；,.!?：:;"“”‘’]/g,'')
 const words=s=>[...s.replace(/\s/g,'')].length
@@ -867,63 +937,35 @@ const connectTask={
 }
 
 function quiz(){
- let q=current(),{name,ask,ans,opt,txt,id,m,ref}=q,v=rec(),sub=Array.isArray(ans),z=fullEssay(q),reveal=!!v.show,ansv=v.val||'',locked=reveal?'readonly':''
+ let q=current(),{name,ask,ans,opt,txt,id,m,ref}=q,v=rec(),test=testOf(id),sub=Array.isArray(ans),z=fullEssay(q),reveal=!!v.show,ansv=v.val||'',locked=reveal?'readonly':''
  let t=txt?texts[txt]:null
  let left=t?`<article class="reader box"><small>原创记叙文　·　点击文中短句标出依据，再点取消</small><h2 class="push">${t[0]}</h2><p class="storyGuide">${storySetting[txt]}</p>${!reveal&&['r7','r13','r14'].includes(id)?cutPanel(q,t):''}${readerButtons(t,v)}</article>`:''
   if(versePages[id])left=`<article class="reader box poemRead"><small>古诗词原文</small><div class="verseSheet">${verseText(versePages[id])}</div></article>`
- return `<div class="${left?'':'narrow'}"><div class="between top">${button(I('ArrowLeft',16)+' 返回', 'go(origin)','link')}<small>${sprintMode()?mods[m][0]+'　/　独立作答':queue.length>1&&!z?'第 '+(pos+1)+' / '+queue.length+' 项':'笔答'}</small></div><div class="${left?'study':''}">${left}<section class="box quiz"><div class="between flex"><span class="tag" style="--c:${mods[m][4]}">${mods[m][0]}　${kind(q)}</span><small>${ref?'参考 '+20+ref.split('·')[0]+' 西城第 '+ref.split('·')[1]+' 题考法':'校内范围专项'}　${id==='p7'?'改编':'自编'}</small></div>
-<h2>${name}</h2>${z?'<small>两题任选其一　'+link('切换到另一题 '+chev,'q/'+(id=='z1'?'z2':'z1')+runSuffix()).replace('class="link"','class="link" style="display:inline-flex"')+'</small>':''}
+ return `<div class="${left?'':'narrow'}"><div class="between top">${button(I('ArrowLeft',16)+' 返回', 'go(origin)','link')}<small>${test?'新材料 · 首答独立通过才计入复测':sprintMode()?mods[m][0]+'　/　'+(v.correcting?'订正原题':'独立作答'):queue.length>1&&!z?'第 '+(pos+1)+' / '+queue.length+' 项':'笔答'}</small></div><div class="${left?'study':''}">${left}<section class="box quiz"><div class="between flex"><span class="tag" style="--c:${mods[m][4]}">${mods[m][0]}　${kind(q)}</span><small>${ref?'参考 '+20+ref.split('·')[0]+' 西城第 '+ref.split('·')[1]+' 题考法':'校内范围专项'}　${id==='p7'?'改编':'自编'}</small></div>
+<h2>${name}</h2>${workTabs(q)}${z?'<small>两题任选其一　'+link('切换到另一题 '+chev,'q/'+(id=='z1'?'z2':'z1')+runSuffix()).replace('class="link"','class="link" style="display:inline-flex"')+'</small>':''}
 ${contextFor(q)}<p class="ask">${ask}</p>${txt?'<div class="clippings" id="evidence">'+evidence()+'</div>':''}
-${!reveal?(needsRetry(id)?retryHint(q,v):qGuide(id)):''}
+${!reveal?(needsRetry(id)?retryHint(q,v)+diagnosis(q,v):test?'':qGuide(id)):''}${paperStart(q,v)}
 ${z&&(!needsRetry(id)||reveal)?clips():''}${z?`<label>作文题目<input class="field" id="subject" ${id==='z1'?'readonly':''} placeholder="请把题目补充完整" value="${esc(v.title??(id==='z1'?'慢了一步':''))}" ${locked} oninput="update('title',this.value)"></label><label>构思草稿<textarea rows="3" style="min-height:80px" placeholder="写给谁看？题眼是什么？选什么材料？哪一处详写？想象故事要遵守什么规则？" ${locked} oninput="update('plan',this.value)">${esc(v.plan)}</textarea></label>正文`:''}
-${opt?opt.map((s,i)=>`<button class="pick ${ansv===s?'chosen':''} ${reveal&&i===ans?'right':''}" onclick="select(${i})" ${reveal?'disabled':''}><b>${'ABCD'[i]}</b>${s}</button>`).join(''):sub?`<textarea id="entry" aria-label="我的回答" class="${z?'essay':''}" ${locked} oninput="update('val',this.value);${z?'wordCount()':''}" placeholder="${z?'在这里写正文，修改时会保存草稿。':'先写下自己的答案，再核对要点。'}">${esc(ansv)}</textarea>`:`<input id="entry" class="field" ${locked} value="${esc(ansv)}" oninput="update('val',this.value)" placeholder="填写答案，标点可省略" aria-label="我的回答">`}
-${z?'<small id="words"></small>':''}
+${opt?opt.map((s,i)=>`<button class="pick ${ansv===s?'chosen':''} ${reveal&&i===ans?'right':''}" aria-pressed="${ansv===s}" onclick="select(${i})" ${reveal?'disabled':''}><b>${'ABCD'[i]}</b>${s}</button>`).join(''):sub?`<textarea id="entry" aria-label="我的回答" class="${z?'essay':''}" ${locked} oninput="update('val',this.value);${z?'wordCount()':''}" placeholder="${z?'在这里写正文，修改时会保存草稿。':'先写下自己的答案，再核对要点。'}">${esc(ansv)}</textarea>`:`<input id="entry" class="field" ${locked} value="${esc(ansv)}" oninput="update('val',this.value)" placeholder="填写答案，标点可省略" aria-label="我的回答">`}
+${proofSelection(q,v)}${z?'<small id="words"></small>':''}
 <div id="warn" class="bad" role="alert"></div>
-${reveal?`<div class="answer" id="fb"><strong class="responseMark ${sub||done(id)?'ok':'bad'}">${sub?'逐项核对，点「摘原话」找出自己答到这一点的句子':done(id)?'回答正确':'回答有误，请对照解析'}</strong>${sub?rubrics(q).map((s,i)=>`<p>${s}</p>${quoteField(i,'q','entry',v.quotes?.[i])}`).join(''):`<p>参考答案　<b>${opt?'ABCD'[ans]+'　'+opt[ans]:ans}</b></p>`}${traceAnswer(q,v)}<p><b>${sub?'参考思路':'解析'}</b>　${q.why}</p>${challenge(q,v)}${postMethod(q)}${previousAnswers(v)}</div>${sub?`<div class="row flex push">${button('还要练','rate(-1)')}${button('自评通过 '+I('Check'),'rate(1)','btn primary')}<small id="rate">${v.rated?(v.state===1?'已自评':'已标记为待重练'):'请自评后继续'}</small></div>`:''}`:button((sub?'核对要点':'提交答案')+' '+arr,'submitQ()','btn primary push')}
-${sprintMode()?rushAnswerNav(reveal,q):`<div class="between flex line">${reveal?button(z?'修改作文':'重新作答','retry()','link'):pos>0?button('上一题','step(-1)','link'):'<small>先独立作答</small>'}${(!reveal&&(pos===queue.length-1||z))?'':button(pos===queue.length-1||z?'完成并返回':'下一题 '+chev,"step(1)",'btn')}</div>`}
+${reveal?`<div class="answer" id="fb"><strong class="responseMark ${sub||done(id)||v.paperPending?'ok':'bad'}">${sub?'逐项核对，点「摘原话」找出自己答到这一点的句子':v.paperPending?'先对照纸面':done(id)?'回答正确':'回答有误，请对照解析'}</strong>${sub?rubrics(q).map((s,i)=>`<p>${s}</p>${quoteField(i,'q','entry',v.quotes?.[i],v.rated)}`).join(''):`<p>参考答案　<b>${opt?'ABCD'[ans]+'　'+opt[ans]:ans}</b></p>`}${!v.paperPending?traceAnswer(q,v):''}<p><b>${sub?'参考思路':'解析'}</b>　${q.why}</p>${challenge(q,v)}${previousAnswers(v)}</div>${paperReview(q,v)}${sub&&!v.rated?`${markMissing(q,v)}<div class="row flex push">${button('还要练','rate(-1)')}${button('自评通过 '+I('Check'),'rate(1)','btn primary')}<small id="rate">${v.rated?(v.state===1?'已自评':'已标记为待重练'):'请自评后继续'}</small></div>`:''}`:button('提交答案 '+arr,'submitQ()','btn primary push')}
+${flowFooter(q,v)}
 </section></div></div>`
 }
 function redraw(keepPlace=false){
  const y=keepPlace?app.querySelector('.reader')?.scrollTop:0
- app.innerHTML=(sprintMode()?runStatus():'')+quiz()
+ app.innerHTML=studyBar(current().unit,current())+quiz()
  if(y&&app.querySelector('.reader'))app.querySelector('.reader').scrollTop=y
  if(fullEssay(current()))wordCount()
  if(!keepPlace)$('retryHint')?.focus({preventScroll:true})
 }
-function submitQ(){let q=current(),v=rec();if(!norm(v.val||''))return $('warn').textContent='请先作答，再核对。'
- if(Array.isArray(q.ans)&&thin(v.val,6))return $('warn').textContent='还缺具体内容。请检查是否只有套话或重复，至少写六个字。'
- if(fullEssay(q)){v.title=$('subject').value.trim();if(q.id==='z2'&&!/^藏在.+里的春天$/.test(v.title.replace(/[《》_＿\s]/g,'')))return $('warn').textContent='请把“藏在____里的春天”补成完整题目。';if(!v.title)return $('warn').textContent='请先写好题目。'}
- if(!Array.isArray(q.ans))v.state=(q.opt?v.val===q.opt[q.ans]:norm(v.val)===norm(q.ans))?1:-1
- if(!v.firstDraft){v.firstAt=Date.now();v.firstGuided=!!v.guided;if(!Array.isArray(q.ans))v.firstOK=v.state===1}
- v.firstDraft??=v.val;v.show=true;paperFX(done(q.id)?'stamp':'turn');save();header();redraw(true);$('fb').scrollIntoView({block:'nearest'})}
 const rubrics=q=>fullEssay(q)?q.ans.slice(0,-1):q.ans
-function rate(n){let v=rec();if(n===1&&fullEssay(current())&&(words(v.val)<500||words(v.val)>800))return $('rate').textContent='请先将正文改至 500–800 字。'
- let err=quoteProblem(v,v.val,rubrics(current()).map(()=>true))
- if(n===1&&(thin(v.val,6)||err))return $('rate').textContent=err||'请修改重复或过短的回答。'
- v.state=n;v.rated=true;v.checkedAt=Date.now()
- if(n===1)paperFX('stamp')
- if(sprintMode()){
-  $('progression').hidden=false
-  $('progression').innerHTML=button(rushNextText()+' '+arr,'advanceRush()','btn primary')
-  syncBar()
- }
- save();$('rate').textContent=n===1?'已自评':'已标记为待重练。可立即重答，也可稍后点右上角「待重练」。';header()
-}
-function resetAnswer(q,v){
- v.firstDraft??=v.val
- v.last=v.val
- v.lastQuotes=Array.isArray(v.quotes)?v.quotes.slice():[]
- if(v.val===v.firstDraft&&!v.firstQuotes?.length)v.firstQuotes=v.lastQuotes
- v.quotes=[];v.check={}
- if(!Array.isArray(q.ans)||needsRetry(q.id)&&!fullEssay(q))v.val=''
- v.rated=false;v.show=false
- if(v.state===1)v.state=0
-}
 function preparePending(id){
  const v=db[id],q=Q[id]
  if(!q||!needsRetry(id)||!v.show)return
  // 已核对、尚未自评的重答仍是草稿，保留已填的原话。
- if(Array.isArray(q.ans)&&v.rated===false)v.show=false
+ if(v.paperPending||Array.isArray(q.ans)&&v.rated===false)return
  else resetAnswer(q,v)
  save()
 }
@@ -1083,7 +1125,7 @@ function oneQuestion(id){
 }
 function openPending(m){
  const units=m==null?whole:tracks[m].units
- const ids=units.flatMap(u=>u.t.ids).filter(needsRetry)
+ const ids=pendingFor(units.flatMap(u=>u.t.ids))
  if(!ids.length)return
  if(ids.length===1)return oneQuestion(ids[0])
  const dialog=$('retryPicker'),list=$('retryList')
@@ -1119,20 +1161,6 @@ function traceAnswer(q,v){
  if(norm(v.val).length>120)return '<p class="bad">请只填题目要求的部分。</p>'
  return '<div class="wordDiff">'+compareChars(v.val,q.ans).map(x=>'<div>'+esc(x)+'</div>').join('')+'</div>'
 }
-function postMethod(q){
- let t=topicOf(q.id),others=t.ids.filter(k=>k!==q.id&&!finishedQ(k))
- let next=others.find(k=>q.txt&&Q[k].txt!==q.txt)||others[0]
- let more=next&&!sprintMode()&&queue.length===1&&origin.startsWith('module')&&q.poem==null&&!fullEssay(q)
- return '<details class="routeCheck"><summary>换一道题，怎么用这个方法？</summary><div class="promptName">'+t.label+'　·　'+t.clue+'</div>'+methodSteps(t)+(more?button('换题再试　'+Q[next].name+' '+chev,'swapExample(\''+next+'\')','link push'):q.poem==null?'<p>再读一遍题干，逐项核对自己是否回答了每个问题。</p>':'<p>合上答案，把整段重新默在纸上，核对偏旁和笔画。</p>')+'</details>'
-}
-function swapExample(k){
- if(Array.isArray(current().ans)&&!rec().rated){
-  $('rate').textContent='先选择“还要练”或“自评通过”，再换题。'
-  $('rate').scrollIntoView({block:'center'});return
- }
- oneQuestion(k)
-}
-
 function lessonExport(){return lessonIDs.filter(i=>journal[i]?.pick||journal[i]?.answer).map(i=>{let t=course[i],v=memo(i);return ['','',t.name,t.test,'我的第一步　'+(v.pick||''),'初答　'+(v.answer||''),'补写　'+(v.rewrite||''),'自评　'+methodFlag(i),...t.points.filter((s,k)=>v.checks?.[k]===false).map(s=>'还缺少　'+s)].join('\n')}).join('')}
 
 const seen=i=>memo(i).lab??={}
@@ -1192,6 +1220,7 @@ const handoff={
  r7:'这次删的是结尾。下一篇试着拿走中间的一段回忆，看看读者对结尾的理解会怎样变化。',
  a10:'刚才靠动作理解说话的意思。下一题到图书室里去，看句子里的声音能帮你选出哪个词。',
  a6:'从合唱队换到朗读活动。句首的词变了，仍然可以先找“谁做了什么”。',
+ a8:'刚才让灯光伸手，现在看看另一种写法。比较灯笼和脚印，抓住形状、排列和感受。',
  a7:'灯光会“伸手”，风又会做什么？读下一句时，先找平常只有人会做的动作。',
  p11:'刚才读“涨”，先看水位的变化。下一首比较“悬”和“斜”，也先想象景物的样子。',
  w7:'刚才找出“坐”的是狼。接下来读人物对话，要分清是谁在责备谁，谁没有按时赴约。',
@@ -1201,25 +1230,24 @@ const handoff={
 }
 function nextConnection(i){
  if(!sprintMode())return ''
- const here=lessonAt(),n=inOrderFrom(here)
- if(!n||n.i!==here.i||n.type!=='q')return ''
- const msg=handoff[n.key]||(i===6?'接下来按篇默写。先看清题目要哪段、哪几句，再离开屏幕在纸上写。':'')
+ const id=defaultId(lessonAt().i)
+ const msg=handoff[id]||(i===6?'接下来按篇默写。先看清题目要哪段、哪几句，再离开屏幕在纸上写。':'')
  return msg?`<div class="nextConnection"><b>下一题怎么用</b><p>${msg}</p></div>`:''
 }
 function lessonView(i,analysis){
  const t=course[i],v=seen(i),[title,setting]=readings[i]
  const back=analysis?'learn/'+i+runSuffix():dirOf(whole.find(u=>entryLessons[u.i]===i))
  return `<div class="lessonRead"><div class="between top">${link(analysis?'← 回到例题':'← 返回目录',back)}<small>${analysis?'例题分析':'对照阅读'}</small></div>
- <div class="readLayout"><article class="box closeRead"><small>${i<6?'例文':i<9?'课内篇目':i===9?'整本书阅读':'写作情境'}</small>
+ <div class="readLayout"><article class="box closeRead"><small>${i<6?'例文':i===6?'方法示例':i<9?'课内篇目':i===9?'整本书阅读':'写作情境'}</small>
  <h2>${title}</h2><p class="setting">${setting}</p><div id="readSource">${passage(i,0)}</div>${analysis?nextConnection(i):''}</article>
  <section class="box lessonCard"><h1>${t.name}</h1><h3>${t.ask}</h3>
  ${analysis?`${v.text?'<details class="myRead"><summary>对照我的想法</summary><p class="wraptext">'+esc(v.text)+'</p></details>':''}
  <ol class="readSteps">${t.steps.map((step,j)=>`<li><b>${step}</b><p>${t.ideas[j]}</p></li>`).join('')}</ol>
  <div class="readAnswer"><b>参考写法</b><p>${t.answer}</p></div><p class="readingTip">${t.trap}</p>
- <div class="row flex push">${button((sprintMode()?rushNextText():'自己练一题')+' '+arr,'continueLesson('+i+')','btn primary')}</div>
+ <div class="row flex push">${directButton(whole.find(u=>entryLessons[u.i]===i).i,true)}</div>
  <details class="myRead" ${v.rule?'open':''}><summary>记下自己的方法</summary><textarea rows="2" aria-label="我的方法" placeholder="下次遇到这样的题，我会先……" oninput="seen(${i}).rule=this.value;save()">${esc(v.rule)}</textarea></details>`:
- `<label class="workLabel">我的想法 <small>可选，自动保存</small><textarea rows="4" id="labText" placeholder="${i===6?'可以先在纸上写，也可以在这里输入。':'可以摘出原文中的词句，再说说你的理由。'}" oninput="seen(${i}).text=this.value;save()">${esc(v.text)}</textarea></label>
- ${button('看分析 '+arr,'openLesson('+i+')','btn primary push')}`}</section></div></div>`
+ `<details class="myRead"><summary>写下想法（可选）</summary><label class="workLabel">我的想法 <small>可选，自动保存</small><textarea rows="4" id="labText" placeholder="${i===6?'可以先在纸上写，也可以在这里输入。':'可以摘出原文中的词句，再说说你的理由。'}" oninput="seen(${i}).text=this.value;save()">${esc(v.text)}</textarea></label></details>
+ ${prediction(i)}`}</section></div></div>`
 }
 
 // Optional short paper and mechanical stamp effects, produced locally at the time of a gesture.
@@ -1353,7 +1381,7 @@ const runPrefs=db.rush??={}
 // 重练沿用原题和原存档。已练进度保留，待重练只在答对或自评通过时解除。
 const needsRetry=id=>db[id]?.state===-1
 const finishedQ=id=>done(id)||needsRetry(id)
-const retryCount=(ids=all)=>ids.filter(needsRetry).length
+const retryCount=(ids=all)=>pendingFor(ids).length
 const checks=runPrefs.examples??={}
 const unitOrder=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,16,18,19,20,21,22,23]
 const entryLessons={17:0,16:1,19:2,3:3,6:4,7:5,8:6,9:7,11:8,13:9,21:10,22:11}
@@ -1406,9 +1434,8 @@ function inOrderFrom(it,items=sequence){
  return items.slice(start).concat(items.slice(0,start)).find(s=>!stepDone(s))
 }
 function rushState(){
- let at=lessonAt(runPrefs.at||'')
- let next=inOrderFrom(at||sequence.find(it=>!stepDone(it)&&isDraft(it)))
- return {at,next,completed:whole.filter(unitDone).length,last:!next}
+ const completed=whole.filter(u=>verified(u.i)).length
+ return {next:resumeUnit().items[0],completed,last:completed===whole.length}
 }
 function selectedEssay(){return runPrefs.at?.match(/^q\/(z[12])\/run$/)?.[1]||((db.z2?.val||db.z2?.title||db.z2?.plan)&&!db.z1?.val?'z2':'z1')}
 function beginStep(it){
@@ -1422,21 +1449,14 @@ function advanceRush(){
  if(here&&!sequence.includes(here))return go(returnPath())
  beginStep(here?inOrderFrom(here):rushState().next)
 }
-function fromDesk(m){
- const block=tracks.find(t=>t.m===m)
- const start=block.items.find(it=>!stepDone(it))
- beginStep(start||block.items[0])
-}
-function fromUnit(i){
- const u=whole.find(v=>v.i===i)
- beginStep(u.items.find(it=>!stepDone(it))||u.items[0])
-}
+function fromDesk(m){startFromMap(m)}
+function fromUnit(i){beginStep(unitFor(i).items[0])}
 function nextUnit(){
  const cur=lessonAt()
  if(!cur)return go('home')
  const target=whole[cur.position+1]
  if(!target)return go('home')
- beginStep(target.items.find(it=>!stepDone(it))||target.items[0])
+ beginStep(target.items[0])
 }
 function rushNextText(){
  const here=lessonAt(),n=inOrderFrom(here)
@@ -1452,7 +1472,7 @@ function rushNextText(){
  if(b.poem!=null)return a?.poem===b.poem?'默写下一段':'默写 · 《'+verses[b.poem][0]+'》'
  return (here.type==='q'?'下一题':'独立练习')+' · '+b.name
 }
-const nextStepButton=()=>button(rushNextText()+' '+arr,'advanceRush()','btn primary')
+const nextStepButton=()=>lessonAt()?.type==='focus'?directButton(lessonAt().i,true):button(rushNextText()+' '+arr,'advanceRush()','btn primary')
 
 function runStatus(){
  const it=lessonAt()
@@ -1480,18 +1500,9 @@ function inspectGlyph(i){
 }
 
 
-function syncBar(){
- let el=app.querySelector('.runStrip')
- if(el)el.outerHTML=runStatus()
-}
 function returnPath(){
  let it=lessonAt()
  return it?dirOf(it):'home'
-}
-function rushAnswerNav(reveal,q){
- let v=rec(),ready=reveal&&(!Array.isArray(q.ans)||v.rated)
- return `<div class="between flex line">${reveal?button(fullEssay(q)?'修改作文':'再答一次','retry()','link'):'<small>作答自动保存，可以随时接着练。</small>'}
- <div id="progression" ${ready?'':'hidden'}>${nextStepButton()}</div></div>`
 }
 function exampleView(t){
  const i=t.index,v=checks[i],picked=v?.pick
@@ -1500,7 +1511,7 @@ function exampleView(t){
 }
 function probe(i,j,b){
  const t=topics[i],v=checks[i]??={}
- v.first??=j;v.pick=j;save()
+ v.first??=j;v.pick=j;if(entryLessons[i]==null)six.read[i]=true;save()
  paperFX(j===t.ok?'stamp':'tap')
  const node=b.closest('.quickTry')
  node.outerHTML=exampleView(t);header()
@@ -1584,7 +1595,7 @@ function header(){
  ${home?'<a class="hub-back" href="../index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回总站</a>':''}
  <button class="brand" aria-label="${home?'语文备考站，冲刺地图':'返回地图'}" onclick="go('home')">${home?emblem:I('ArrowLeft',23)}<strong>${home?'冲刺地图':'返回地图'}</strong><span>七上语文 · 期末备考</span></button>
  <div class="tools row">
- <button class="save row ${local?'':'bad'}" title="${local?'查看学习记录与备份':'仅本次有效，点击导出'}" onclick="go('backup')">${I('flag',17)} ${local?'已练 '+whole.filter(unitDone).length+' / '+whole.length+' 个考点<span>记录与备份</span>':'未保存 · 导出'}</button>
+ <button class="save row ${local?'':'bad'}" title="${local?'查看学习记录与备份':'仅本次有效，点击导出'}" onclick="go('backup')">${I('flag',17)} ${local?'已练 '+whole.filter(u=>trained(u.i)).length+' · 复测通过 '+whole.filter(u=>verified(u.i)).length+'/'+whole.length+'<span>记录与备份</span>':'未保存 · 导出'}</button>
  ${pending?`<button class="pending hasRetry" onclick="openPending()" ${pending>1?'aria-haspopup="dialog"':''} title="${pending>1?'选择要重练的原题':'重练原题'}">${I('Undo2',16)}待重练 ${pending} 题${chev}</button>`:'<span class="pending">待重练 0 题</span>'}
  ${tool('paper',db.foley?'volume-2':'volume-x',db.foley?'关闭音效':'开启音效','togglePaper()',!!db.foley)}
  ${tool('screen',full?'minimize':'maximize',full?'退出全屏':'全屏','toggleScreen()')}
@@ -1600,9 +1611,9 @@ function helpView(){
  <div class="between"><h2 id="helpName">怎么用这张地图？</h2><button class="tool" aria-label="关闭" onclick="$('helpBox').close()">${I('x',22)}</button></div>
  <p>北京西城 · 1 月 11 日 08:00–10:00 · 满分 100 分</p>
  <h3>从头到尾复习一遍</h3>
- <p>点「开始集中冲刺」，从基础运用一路学到作文。先看例题和方法，再独立作答。跳过的考点会在最后补上，选练不计入进度。</p>
+ <p>选考点，试一试例题或直接练习。独立写好再提交，按原话核对。答错先订正，答对换新题。复测失误时回看方法，改对后用另一道新题验证。</p>
  <h3>已练和待重练怎么算？</h3>
- <p>已练记录复习进度。客观题答错、主观题选「还要练」都可以继续下一步，同时计入待重练。点右上角「待重练」回到原题。答对或自评通过后，这道题就会移出待重练。</p>
+ <p>已练记录复习进度。答错或自评选「还要练」会计入待重练。订正后再换题，原题重做不算复测通过。点右上角「待重练」回到原题。答对或自评通过后，这道题就会移出待重练。</p>
  <h3>直接找薄弱点</h3>
  <p>点地图上的板块换起点。也可以在「全部考点」搜索篇名或题型，点考点名称看方法，点右边的题数选练习。</p>
  <h3>下次接着学</h3>
@@ -1614,24 +1625,18 @@ const questions=['怎样一遍就把字写准？','怎样默写才不漏句？',
 const openers=['从“静”和“净”开始，找出字形差别。','找准诗句的画面，再落笔默写。','从推倒果树到救树，看人物的选择。','读《一把伞》，看一个动作如何写出心情。','读一道作文题，试着找出题眼。']
 function trackCard(m,st){
  const block=tracks[m],{units,items}=block
- const active=st.next?.m===m,done=items.every(stepDone)
- const next=active?st.next:items.find(it=>!stepDone(it))||items[0]
- const start=next===items[0],review=!!(runPrefs.at||sequence.some(stepDone)||isDraft(next))
- const written=items.filter(it=>it.type==='q')
- const full=st.last&&m===0,pending=retryCount(group(m)),remaining=full?retryCount():0
+ const active=st.next?.m===m,done=units.every(u=>verified(u.i))
+ const next=resumeUnit(m),review=!!(six.at||runPrefs.at||sequence.some(stepDone))
+ const pending=retryCount(group(m)),start=next===units[0]&&!trained(next.i)&&!savedRead(next.i)&&!six.last[next.i]
  const label=done?'重看本章':active?(review?'接着复习':'开始集中冲刺'):'从这里开始'
- const action=active?'advanceRush()':'fromDesk('+m+')'
- const title=full?'五个板块已复习一遍':start?questions[m]:topics[next.i].label
- let desc=full?(remaining?'还有 '+remaining+' 题待重练，点右上角「待重练」。':'已练完 '+whole.length+' 个考点，当前没有待重练的题。'):start?openers[m]:next.type==='focus'?topics[next.i].clue:stepTypes[next.type]+' · '+next.label
- if(next.key==='essay'){
-  const essay=selectedEssay()
-  const length=words(db[essay]?.val||'')
-  desc=length?'正文已写 '+length+' 字 · 要求 500–800 字':'先列提纲，再写一篇 500–800 字的作文。'
- }
+ const action='startFromMap('+m+')'
+ const title=st.last&&m===0?'24 个考点复测通过':start?questions[m]:next.t.label
+ let desc=done?'本章各考点都已独立通过新题。':start?openers[m]:progressFor(next.i)||next.t.clue
+ if(!done&&six.last[next.i]){const id=six.last[next.i];desc+=(desc?'　·　':'')+(needsRetry(id)?'继续订正':testOf(id)?'继续复测':db[id]?.state===1?'换题复测':'继续作答')}
  return `<div class="between"><b class="flag row">${I('flag',16)}${mods[m][0]}</b>
  <button id="chapterLink" onclick="go('module/${m}')">本章 ${units.length} 个考点 ${chev}</button></div>
  <h1>${title}</h1><p>${desc}</p>
- <div class="fact row">${I('clipboard-check',16)} ${mods[m][1]} <span>·</span> ${pending?button('本章待重练 '+pending+' 题 '+chev,'openPending('+m+')','chapterRetry bad'):done?'本章已练一遍':nDone(written)?'笔答 '+nDone(written)+' / '+written.length:mods[m][2]}</div>
+ <div class="fact row">${I('clipboard-check',16)} ${mods[m][1]} <span>·</span> ${pending?button('本章待重练 '+pending+' 题 '+chev,'openPending('+m+')','chapterRetry bad'):done?'本章复测通过':units.some(u=>trained(u.i))?'复测通过 '+units.filter(u=>verified(u.i)).length+' / '+units.length:mods[m][2]}</div>
  ${button(label+' '+arr,action,'btn primary')}`
 }
 function selectDesk(m){
@@ -1642,7 +1647,7 @@ function selectDesk(m){
  $('note').innerHTML=trackCard(m,rushState())
 }
 function station(b,active,atlas){
- const {m,units}=b,here=m===active,n=units.filter(unitDone).length,clear=n===units.length&&!retryCount(group(m))
+ const {m,units}=b,here=m===active,n=units.filter(u=>verified(u.i)).length,clear=n===units.length&&!retryCount(group(m))
  return `<button class="ticket ${here?'here':''} ${clear?'finished':''}" aria-pressed="${here}" onclick="${atlas?'selectDesk('+m+')':"go('module/"+m+"')"}" ${atlas?'style="left:'+pins[m][0]+'%;top:'+pins[m][1]+'%" aria-controls="note" title="查看本章复习起点"':''}>
  <i>${clear?I('Check'):editionNo(m)}</i><strong>${mods[m][0]}</strong>${atlas?'':'<small>'+n+' / '+units.length+'</small>'}</button>`
 }
@@ -1659,18 +1664,18 @@ function cover(){
  </section>`
 }
 function catalogView(){
- const pending=all.filter(needsRetry),selfRated=pending.filter(id=>Array.isArray(Q[id].ans)).length
+ const pending=pendingFor(all),selfRated=pending.filter(id=>Array.isArray(Q[id].ans)).length
  return `<section id="catalog" class="sheet">
  <div class="between catalogHead">
- <div><div id="summaryTotals">${totals()}</div><div class="row"><h1>全部考点</h1><small>客观题答错 ${pending.length-selfRated} 题，主观题选「还要练」${selfRated} 题。两类都计入已练，也列为待重练。</small></div></div>
+ <div><div id="summaryTotals">${totals()}</div><div class="row"><h1>全部考点</h1><small>待重练含客观或纸笔未过 ${pending.length-selfRated} 题、主观自评需补 ${selfRated} 题。✓ 表示复测通过。</small></div></div>
  <label class="search">${I('Search',18)}<input id="find" type="search" placeholder="查找考点或篇目" aria-label="查找考点或篇目" oninput="filterTopics(this.value)"></label></div>
  <div id="chapters">${tracks.map(({m,units})=>`<section class="chapter">
  <button class="chapterName between" onclick="go('module/${m}')"><strong>${editionNo(m)}　${mods[m][0]}</strong><small>${mods[m][1]} ${chev}</small></button>
  ${units.map((u,j)=>{
  const n=retryCount(u.t.ids)
  return `<div class="topicRow" id="topic${u.i}">
- <button onclick="beginStep(whole[${u.position}].items[0])"><i>${!n&&unitDone(u)?I('Check',14):j+1}</i>${u.t.label}</button>
- <button class="${n?'hasRetry':''}" onclick="go('module/${m}/unit${u.i}')" aria-label="${u.t.label}，共 ${u.t.ids.length} 题${n?'，待重练 '+n+' 题':''}，选择练习">${n?'待重练 '+n+'<span class="outOf"> / '+u.t.ids.length+'</span>':u.t.ids.length} 题 ${I('ChevronRight',14)}</button></div>`}).join('')}
+ <button onclick="beginStep(whole[${u.position}].items[0])"><i>${!n&&verified(u.i)?I('Check',14):j+1}</i>${u.t.label}</button>
+ <button class="${n?'hasRetry':''}" onclick="go('module/${m}/unit${u.i}')" aria-label="${u.t.label}，共 ${u.t.ids.length} 题${n?'，待重练 '+n+' 题':''}，选择练习">${n?'待重练 '+n:u.t.ids.length} 题 ${I('ChevronRight',14)}</button></div>`}).join('')}
  </section>`).join('')}</div>
  <p id="noResults" hidden>没有找到相关考点，试试“默写”“病句”或“西游记”。${button('清空搜索',"$('find').value='';filterTopics('');$('find').focus()",'link')}</p>
  <p class="indexHelp" id="findCount" role="status">点考点名称看方法，点题数选练习。点板块名称查看考查范围。</p>
@@ -1709,9 +1714,9 @@ function directory(m,selected){
 
 function totals(block){
  const items=block?.items||sequence,n=block?retryCount(group(block.m)):0
- return ['method','q','audit'].map((kind,j)=>{
-  let rows=items.filter(it=>kind==='method'?['learn','focus'].includes(it.type):it.type===kind)
-  return `<div class="metric"><i>${I(['BookOpen','Write','Search'][j],23)}</i><span>${kind==='q'?'笔答已练':stepTypes[kind]}</span><strong>${nDone(rows)} <small>/ ${rows.length}</small></strong></div>`
+ const units=block?.units||whole
+ return indicators.map(([name,test],j)=>{
+  return `<div class="metric"><i>${I(['BookOpen','Write','Search','Check'][j],23)}</i><span>${name}</span><strong>${units.filter(u=>test(u.i)).length} <small>/ ${units.length}</small></strong></div>`
  }).join('')+(block?`<div class="metric${n?' hasRetry':''}"><i>${I('Undo2',23)}</i><span>本章待重练</span><strong>${n} 题</strong></div>`:'')
 }
 
@@ -1722,19 +1727,19 @@ function groupLine(it){
  return goB('<div class="grow"><small>'+stepTypes[it.type]+'</small><strong>'+title+'</strong></div><small>'+state+'</small>'+chev,it.path+'/run','item')
 }
 function unitStats(u){
- const countQ=u.items.filter(s=>s.type==='q'),misses=retryCount(u.t.ids)
- return (misses?'<span class="bad">待重练 '+misses+' 题</span>　':'')+(unitDone(u)&&!misses?'✓ 已练完':countQ[0].key==='essay'?(nDone(countQ)?'已写':'二选一'):'笔答 '+nDone(countQ)+' / '+countQ.length)
+ const countQ=u.items.filter(s=>s.type==='q'),misses=retryCount(u.t.ids),status=progressFor(u.i)
+ return (status?status+'<br>':'')+(misses?'<span class="bad">待重练 '+misses+' 题</span>　':'')+(unitDone(u)&&!misses?'原题已练完':countQ[0].key==='essay'?(nDone(countQ)?'已写':'二选一'):'笔答 '+nDone(countQ)+' / '+countQ.length)
 }
 function unitRows(m,selected){
  const block=tracks.find(t=>t.m===m)
- return `<div class="box practice" style="--ink:${mods[m][4]}"><div class="between flex"><h2>${mods[m][0]}</h2>${button((block.items.every(stepDone)?'重看方法':'从这里开始')+' '+arr,'fromDesk('+m+')','btn beginHere')}</div>
- <p class="indexHelp">每个考点先读例题，再独立作答。选练不计入进度。</p>
+ return `<div class="box practice" style="--ink:${mods[m][4]}"><div class="between flex"><h2>${mods[m][0]}</h2>${button((block.units.every(u=>verified(u.i))?'重看方法':'从这里开始')+' '+arr,'fromDesk('+m+')','btn beginHere')}</div>
+ <p class="indexHelp">先做互动讲解，或直接练习。订正后换题，只有新题首次独立答对或自评通过才计入复测。</p>
  ${block.units.map(u=>{
  let t=u.t,i=u.i,mem=t.ids===memoIds,z=t.ids.includes('z1')
  let open=selected==='unit'+i||(mem&&/^work[0-6]$/.test(selected))||(selected==='game'&&u.extra.some(it=>it.type==='play'))
  const labs=u.items.filter(it=>['learn','focus'].includes(it.type)),games=u.extra.filter(it=>it.type==='play'),end=u.items.filter(it=>it.type==='audit')
  return `<details class="unit" id="unit${i}" ${open?'open':''}><summary><i>${editionNo(u.position)}</i><div class="grow"><strong>${t.label}</strong><small>${t.clue}</small></div><small id="stat${i}">${unitStats(u)}</small></summary>
- ${labs.map(groupLine).join('')}
+ <div class="unitStart">${labs.map(groupLine).join('')}${directButton(i)}</div>
  <div class="penLabel">${mem?'按篇背默　·　先手写再输入':z?'两题任选一篇，另一篇可单独练':'独立练习'}</div>
  ${mem?'<p class="indexHelp">五首诗词和《诫子书》逐段默写。《论语》练十二章所说的内容，提示语及章末出处请另对课本。</p>'+dictation.map((ks,n)=>bookFold(ks,n,selected)).join(''):(t.ids.includes('u1')?'<p class="indexHelp">六个单元为抽查，请逐课核对课本中的“读读写写”和课下注释。</p>':'')+t.ids.map(itemLink).join('')}
  ${end.map(groupLine).join('')}
@@ -1746,11 +1751,6 @@ function launch(ids,back){
  if(!ids.length)return go(back)
  origin=back;queue=ids;pos=0;session();go('q/'+queue[0])
 }
-function continueLesson(i){
- if(sprintMode())return advanceRush()
- const u=whole.find(u=>entryLessons[u.i]===i),written=u.items.filter(it=>it.type==='q')
- beginStep(written.find(it=>!stepDone(it))||written[0])
-}
 function pastPapers(year){
  return `<details class="box games" id="papers" ${year!=null?'open':''}><summary>${I("Search",21)}西城真题与考法　·　2024 / 2025</summary>
  <p class="tip push">原卷链接需要联网。站内练习为改编或自编，题号仅说明考法来源。</p>
@@ -1760,6 +1760,7 @@ function pastPapers(year){
 function normalize(r){
  let [p,x,y]=r.split('/'),n=+x
  if(p==='plan'||p==='day')return 'home'
+ if(p==='q'&&testOf(x)&&!pools[db[x]?.parent]?.includes(x))return 'home'
  if(p==='focus'&&topics[n]&&!y)return 'focus/'+n+'/run'
  if((p==='learn'||p==='demo')&&/^\d+$/.test(y))return p+'/'+x
  if(p==='methods')return 'module/'+tracks[0].m
@@ -1780,6 +1781,7 @@ function render(){
  $('retryPicker')?.close()
  document.body.dataset.view=['catalog','module','backup','about'].includes(p)?'directory':['q','focus','play','audit','learn','demo'].includes(p)?'study':'atlas'
  if(p!=='play')hold=''
+ remember(p,x,n)
  if(sprintMode()&&lessonAt()&&sequence.includes(lessonAt())&&runPrefs.at!==route&&!(p==='q'&&needsRetry(x))){runPrefs.at=route;save()}
  if(p==='q'&&Object.hasOwn(Q,x)){
   if(sprintMode()){origin=returnPath();queue=[x];pos=0}
@@ -1802,7 +1804,8 @@ function render(){
  else if(p==='demo'&&course[n])html=demo(n)
  else if(p==='backup'||p==='about'){html=p==='backup'?oldPage():about(x==='past'?Number(y)||0:null)}
  else{document.body.dataset.view='atlas';html=cover()}
- if(sprintMode()&&['learn','demo','play','audit','focus'].includes(p)){html=runStatus()+html}
+ if(['learn','demo','focus'].includes(p)&&lessonAt()){html=studyBar(lessonAt().i)+html}
+ else if(sprintMode()&&['play','audit'].includes(p)){html=runStatus()+html}
  header();app.innerHTML=html;scrollTo(0,0)
  if(p==='catalog'&&catalogSearch){$('find').value=catalogSearch;filterTopics(catalogSearch)}
  if(p==='home')catalogSearch=''
@@ -1810,8 +1813,897 @@ function render(){
  else if(p==='module'&&y==='game')app.querySelector('.unit[open]')?.scrollIntoView({block:'start'})
  if(p==='about'&&x==='past')$('papers')?.scrollIntoView({block:'start'})
 }
+
+// 复测题不进原练习目录。同一材料在不同入口共用一次首答资格。
+const transfers={},pools={}
+function pair(keys,...forms){
+ const ids=keys.split(' '),base=Q[ids[0]]
+ const variants=forms.map((form,j)=>{
+  const id='tx_'+ids[0]+'_'+j,{article,...data}=form
+  const q=transfers[id]={id,unit:base.unit,m:base.m,...data}
+  if(article){
+   q.txt=id
+   texts[id]=[article[0],article.slice(1)]
+   storySetting[id]='读这篇新短文。点选与题目有关的原句，再在右栏作答。'
+  }
+  return id
+ })
+ for(const id of ids){
+  if(!Q[id]||Q[id].unit!==base.unit||pools[id])throw Error('请核对题组 '+id)
+  pools[id]=variants.filter(k=>typeof Q[id].ans!=='string'||norm(transfers[k].ans)!==norm(Q[id].ans))
+ }
+}
+const choose=(name,ask,opt,ans,why)=>({name,ask,opt:opt.split('|'),ans,why})
+const explain=(name,ask,points,why,article)=>({name,ask,ans:points.split('|'),why,article})
+const fillNew=(name,ask,ans,why)=>({name,ask,ans,why})
+pair('a1 a11',...['清晨静读好文章','冬日书声满京城','小城春日读书节','静夜灯前读新书'].map(s=>fillNew('另起一行','在纸上用正楷抄写“'+s+'”。抄完再照纸面输入，不能涂改。',s,'从末格往前对一遍。重点看“读”的言字旁、横折提和右下部的笔画。')))
+pair('a2 a12',
+ choose('录一段导览','下列导览词中，字形和读音都对的一项是？','水波粼粼（lín）|性情粗犷（kuàng）|人声顶沸（dǐng）|棱镜（líng）',0,'“粼粼”读 lín lín。“粗犷”读 cū guǎng。“鼎沸”取锅中沸水之意。“棱镜”的“棱”读 léng。'),
+ choose('晨读校音','选出读音和书写都正确的一项。','着落（zháo）|一霎时（chà）|应和歌声（hè）|小心翼翼（yì）地徘徊（huí）',2,'应和指跟着唱、附和，读 hè。着落读 zhuó luò，一霎时读 shà，徘徊读 pái huái。'),
+ choose('给故事配音','哪一项完全正确？','爱慕虚荣（mò）|称职（chèn）|滑稽（jì）|决别（jué）',1,'“称职”指适合职务，读 chèn。慕读 mù，稽读 jī，告别用“诀”。'))
+pair('a13 u1 u2 u3 u4 u5 u6',...[
+ ['一场小雨后，远山也变得 lǎng rùn 了。','朗润','写景物明朗润泽，注意“朗”右边的月。'],
+ ['风刚一停，小路便 jìng mì 下来。','静谧','“谧”是言字旁，下面有皿。'],
+ ['小猫蜷在炉边，神情十分 ān xiáng。','安详','神态平静从容，写“详”，辨清言字旁。'],
+ ['总队决定 pài qiǎn 人手支援。','派遣','“遣”有走之，别写成“遗”。'],
+ ['山雀在树梢 wǎn zhuǎn 地叫着。','宛转','按《春》课文用字，第一字宝盖头。'],
+ ['路过的行人停下脚步，zhù zú 观看。','驻足','停留用“驻”，别写成“住”。'],
+ ['操场上的队伍排得 cēn cī 不齐。','参差','多音字放回固定搭配中记。'],
+ ['老师一遍遍 dīng zhǔ 我们注意安全。','叮嘱','两个字都与说话有关，都是口字旁。'],
+ ['他一边读信，一边在纸上 quān diǎn。','圈点','作标记时读 quān。']
+].map(([s,a,w])=>fillNew('校对新稿','按课文用字，在纸上写出拼音对应的词，再输入。\n'+s,a,w)))
+pair('a15 a26',
+ choose('把词放回原文','“呼朋引伴地卖弄清脆的喉咙”中，“卖弄”在这里怎样理解？','贬斥鸟儿招摇|写鸟儿欢快地展示歌喉|想把歌声卖掉',1,'“呼朋引伴”“清脆”带着喜爱。“卖弄”在此处是带有亲昵意味的展示。'),
+ choose('读懂注释','“那是雨，是使人静谧、使人怀想、使人动情的秋雨啊！”“静谧”的读音和意思是？','jìng mì，安静|jìng yì，忧伤|jìng mì，热闹',0,'“谧”读 mì。结合秋雨使人沉静、怀想，可以排除热闹。'))
+pair('a9',
+ choose('三封信','“我拆开三封旧信。”按序判断“我、拆开、三、封、旧、信”，并核对“封”数的是什么。','代、动、量、数、形、名，数信|代、动、数、量、形、名，数信|代、动、数、量、形、名，数人',1,'“三”答多少，“封”是数信的单位。“我”指代人，“拆开”是动作，“旧”修饰“信”。'),
+ choose('贴画','“他贴好两张新画。”按序判断“他、贴好、两、张、新、画”及“张”的用途。','代、动、数、量、形、名，数画|代、动、量、数、形、名，数画|名、动、数、量、形、动，数人',0,'“两”给出数量中的数，“张”计量画。“贴好”表示动作及结果，新是性质，这里的画是事物。'))
+pair('a16',
+ choose('词性放回句中','“大家计划周末出发。”“这份计划写得清楚。”两处“计划”依次是？','名词、动词|都是动词|动词、名词',2,'前者是做打算，后者能用“这份”来指称，是名词。'),
+ choose('两处花','“他花了十元。”“花开了。”两个“花”的词性依次是？','动词、名词|名词、动词|都是名词',0,'花钱是动作，开花的花是植物的器官。'))
+pair('a10 a17',
+ choose('声响和内心','“球场渐渐____下来，队长的心却难以____。”哪组词最贴切，且第三个词与第二个意思相反？','寂静、平静、宁静|安静、平静、激动|冷静、安静、嘈杂',1,'球场有声响，内心有波动。“激动”与此处内心平静相反，“宁静”意思相近。'),
+ choose('贴切的搭配','“大雾里，远处的塔影十分____。雾散后，轮廓____了。”哪组反义词恰当？','朦胧、模糊|含蓄、坦率|模糊、清晰',2,'塔影的可见程度由低到高，模糊和清晰相对。“含蓄”常与表达相关。'))
+pair('a27',
+ explain('两个“深”','“潭水很深”“夜已经深了”分别指什么？各给一个反义或相对的说法，并说明比较角度。','水面到底的距离，与浅相对|入夜已久，可与夜还早对举','一处比较空间距离，一处比较时间早晚。不能说夜很浅来照搬空间义。'),
+ explain('两个“亮”','“屋里很亮”“嗓音很亮”。分别换成直白说法，说明两个比较角度。','屋里光线充足|嗓音响亮清晰','第一处看明暗，第二处听音色与响度。'))
+pair('a5',
+ choose('话里有话','哥哥嘴上说“又是你这个捣蛋鬼”，却把我歪歪扭扭的贺卡裱好挂在墙上。语气更接近哪一项？','亲昵，珍惜我的心意|厌恶，嫌我惹麻烦|严厉，警告我不许再画',0,'“裱好挂在墙上”表明珍惜。称呼看似责怪，行动却透露喜爱。'),
+ choose('看动作听语气','“真准时啊！”他指了指早已空掉的站台，叹了口气。这句话在说什么？','由衷称赞|委婉埋怨来迟|询问时间',1,'“空掉”“叹气”与字面赞美相反，暗示没赶上车。'))
+pair('a4',
+ choose('谁能这样做','找出成语使用对象有误的一句。','老师把过程讲得清清楚楚。|这套练习册印得眉清目秀。|他读书时常常废寝忘食。',1,'“眉清目秀”形容人的容貌，不能用来形容印刷质量。'),
+ choose('对象和程度','哪一句用错了成语？','满院鲜花，他看得目不暇接。|笑话讲完，我忍俊不禁。|一张空白纸上的一个小黑点让我目不暇接。',2,'“目不暇接”是东西多到眼睛看不过来。一个黑点不合数量条件。'))
+pair('a18',
+ choose('褒贬合适吗','下列句子哪一句中的褒贬色彩与本意相符？','他慷慨助人，真是个爱出风头的榜样。|她总先替别人考虑，这种无私令人敬重。|他见异思迁，值得大家学习。',1,'“无私”和“敬重”态度一致。“爱出风头”“见异思迁”含贬义。'),
+ choose('找出语气冲突','哪一句中成语的感情色彩与后文相冲突？','他随声附和，真有独立见解。|他精益求精，我很佩服。|他拈轻怕重，大家都不赞成。',0,'“随声附和”指缺少主见，不能用来赞美独立见解。'))
+pair('a3 a19',
+ explain('为阅览亭配对','上联“庭前听雨”，下联选“檐下观云”还是“山花烂漫”？划分节奏，说明结构和末字声调。','选檐下／观云，与庭前／听雨对应|处所对处所，动宾对动宾|雨仄云平','“山花／烂漫”是主谓关系。“观云”和“听雨”都是动作带宾语。雨三声，云二声。'),
+ explain('小院门联','上联“池边赏月”，下联选“柳下吟诗”还是“清风徐来”？写出停顿、结构和尾字声调。','池边／赏月对柳下／吟诗|处所对应，赏月和吟诗都是动宾|月仄诗平','“清风徐来”虽有景物，却是主谓结构。月四声，诗一声。'))
+function repair(ids,rows){
+ pair(ids,...rows.map(([s,a,b,w])=>explain('给校刊改稿','修改下面一句并说明病因，尽量少改，保留原意。\n'+s,a+'|'+b,w)))
+}
+repair('a6',[
+ ['由于本次参观，使我认识了许多植物。','删由于或使，保留参观和认识植物的因果','指出缺少主语并找回动作发出者','“由于本次参观，我认识了许多植物。”删去“由于”也能让“本次参观”作主语。'],
+ ['经过三次练习，让小宁能够独立上台。','只删经过或让，保留三次练习与结果','解释原句主语残缺','删“让”，小宁作主语。删“经过”，三次练习作主语。']])
+repair('a20',[
+ ['这次远足开阔了我的眼界和体力。','给体力另配增强等动词','指出开阔不能搭配体力','这次远足开阔了我的眼界，增强了我的体力。'],
+ ['听讲座能增长见识和视野。','改成增长见识、开阔视野','指出增长和视野不搭配','并列宾语要逐个试配。“增长”配“见识”，“开阔”配“视野”。']])
+repair('a21',[
+ ['请大家先交卷，再检查，避免不要漏题。','先检查再交卷','指出次序颠倒，删去不要，防止否定不当','请大家先检查，再交卷，避免漏题。'],
+ ['请先离开教室，再关好门窗，然后再重新返回教室一次。','先关门窗再离开，最后返回','说明顺序错、重新和再等重复','请先关好门窗，再离开教室，最后返回教室。']])
+pair('a22',
+ choose('通知怎么写','希望大家都交表，哪句话符合原意？','请避免漏交报名表。|请避免不漏交报名表。|请不要按时交表。',0,'“避免”否定的是漏交，再加“不”就反了。'),
+ choose('安全提示','要防止跌倒，哪句表意正确？','防止不摔倒，请慢行。|为防止摔倒，请慢行。|不要避免摔倒。',1,'“防止”后面直接写不希望发生的事。'))
+function effect(ids,rows){
+ pair(ids,...rows.map(([s,a,b,w])=>explain('从手法读到感受',s+'\n辨明修辞，写出画面和人物感受，指出依据。',a+'|'+b+'|联系处境写出感受',w)))
+}
+effect('a7 a24',[
+ ['转学头一天，我躲在门外。教室里的笑声跑过来，拉了拉我的衣袖。','拟人，把笑声当作人','跑、拉使声音像在邀我进门','笑声会跑会拉，仿佛有人主动邀请，冲淡了新生的拘谨。'],
+ ['考场里只剩我没写完。墙上的秒针跺着脚，催我快些。','拟人，秒针有人的动作','跺脚、催促让走针声显得急迫','没完成的处境使每一响都像催促，写出着急。']])
+effect('a8 a23',[
+ ['迷路半天，转过山坳，村里的灯是黑布上缀着的一把金豆。','比喻，灯光比作金豆','暗色中点点亮光，大小和颜色相似','散落的金色亮点指示了村庄的位置，带来安心。'],
+ ['第一次登台，台下响起的掌声是一阵暖雨，落在我攥紧的手上。','比喻，把掌声比作暖雨','掌声密集且温暖，写到紧握的手','密密的声音仿佛温暖的雨点，给紧张的我支持和勇气。']])
+
+
+// 同篇换定位线索及作答范围。原题已写整联时，排除完全相同的作答范围。
+const newClues=[
+ [['登高望海后，作者先写海水和山岛。默写这一动一静的两句。','水何澹澹，山岛竦峙。','澹澹写水动，竦峙写山立。'],['用四个分句写日月星河仿佛由海中生出。','日月之行，若出其中。星汉灿烂，若出其里。','前用其中，后用其里。'],['写出开头交代位置、目的和眼前水山的四个分句。','东临碣石，以观沧海。水何澹澹，山岛竦峙。','由登临转向所见，留意碣、澹、峙。']],
+ [['用花落鸟啼点明暮春，再写听到友人远行的消息。写开头两句。','杨花落尽子规啼，闻道龙标过五溪。','子规啼是声音，闻道是消息。'],['把心意托给能与友人同行的自然物，写出结尾两句。','我寄愁心与明月，随君直到夜郎西。','注意寄、随与地名夜郎。'],['从听到迁谪消息写到托付心意，默写中间两句。','闻道龙标过五溪。我寄愁心与明月，','闻道与我寄相承。']],
+ [['旧的一年还未结束，新春已经到来。默写表现时序交替的完整一联。','海日生残夜，江春入旧年。','残夜未尽、旧年未去，分别用生、入。'],['江水与岸的关系、风和帆的关系各写一句。','潮平两岸阔，风正一帆悬。','潮平见阔，风正帆悬。'],['从日出、春到写到请归雁送信。写出后两联。','海日生残夜，江春入旧年。乡书何处达？归雁洛阳边。','先时序，后归雁。注意雁、洛。']],
+ [['默写含有人家与旅途中坐骑的相邻两句。','小桥流水人家，古道西风瘦马。','先是人家，再是旅人所见。'],['写出由日暮收束到点明游子所在的最后两句。','夕阳西下，断肠人在天涯。','夕阳点时，天涯点地。'],['暮鸦、村落、瘦马先后入画。默写开头三个分句。','枯藤老树昏鸦，小桥流水人家，古道西风瘦马。','留意藤、鸦、瘦。']],
+ [['由回答来信转到眼前池水，默写前两句。','君问归期未有期，巴山夜雨涨秋池。','两个期遥相呼应，涨是水位升高。'],['从想象中的相聚写到追忆此刻，默写后两句。','何当共剪西窗烛，却话巴山夜雨时。','剪烛是将来，夜雨是想象中回望的今天。'],['从实写雨中池水转向设想共坐窗前，默写中间两句。','巴山夜雨涨秋池。何当共剪西窗烛，','以何当划分眼前与设想。']],
+ [['遇见不同的同行者，如何向他们学习？默写以同行为例的整章，不写提示语。','三人行，必有我师焉。择其善者而从之，其不善者而改之。','从之与改之相对。'],['复习中产生新领悟，便有资格教人。写出这两句，不写提示语。','温故而知新，可以为师矣。','把故与新、知与为对应起来。'],['用两层比较写出懂得、爱好、以之为乐的递进。只写孔子原话。','知之者不如好之者，好之者不如乐之者。','两句共用好之者。']],
+ [['写出两种坏习惯分别妨碍振奋精神和修养性情的两句。','淫慢则不能励精，险躁则不能治性。','慢和躁相对，注意励、治。'],['写学习和才能的条件，再从反面说学习和志向的作用。默写四个分句。','夫学须静也，才须学也，非学无以广才，非志无以成学。','须与无以，各用两次。'],['写从年龄增长到与社会脱节的四个分句，止于“接世”。','年与时驰，意与日去，遂成枯落，多不接世。','时驰、日去，继而枯落。']]
+]
+newClues.forEach((rows,n)=>pair(dictation[n].join(' '),...rows.map(([ask,a,w])=>({...fillNew('《'+verses[n][0]+'》 · 换线索默写',ask,a,w),poem:n}))))
+pair('p11',
+ explain('换字看春景','杜甫《绝句》“两个黄鹂鸣翠柳，一行白鹭上青天”。把“上”换成“在”损失什么？联系两句的景物作答。','解释向高处飞的动势|比较在只表位置|结合一行、青天或黄鹂鸣叫写春日生机','“上”使目光追着一行白鹭升向青天，和近处柳间鸟鸣一起写出活力。“在”只说地点。'),
+ explain('风里的花香','王安石《梅花》“遥知不是雪，为有暗香来”。把“来”换成“留”，能说明诗人远远认出梅花的原因吗？','写香气飘到诗人所在处|用遥知解释远近|比较留与来给人的不同画面','“来”把香气从梅枝送到远处的诗人身边。“留”偏重停在一处，弱化了隔着距离闻香辨梅的过程。'))
+pair('p9 p7 p10 p12',
+ explain('同是乡思','甲 王维“遥知兄弟登高处，遍插茱萸少一人”。乙 李白“举头望明月，低头思故乡”。各写了什么？比较虚实和表达感情的角度。','甲遥想亲人登高|甲从家人少一人落笔|乙写眼前月和动作|同是思乡，乙直写自己的思念','甲从对方的团聚中想象自己的缺席，乙由眼前月转入低头思乡。'),
+ explain('两种送别','甲 李白“孤帆远影碧空尽，唯见长江天际流”。乙 王昌龄“洛阳亲友如相问，一片冰心在玉壶”。谁在写所见，谁在设想？分别举证，说明情意有何不同。','甲送别时实见帆远江流|久望表现依依不舍|乙设想亲友询问|托友表明自己的清白操守','孤帆消失仍在望江，写不舍。“如相问”设想未来，冰心玉壶寄托高洁。'))
+pair('w7 w10 w6',
+ explain('借书的人 · 自编','甲借书于乙，约明日归之。逾期，乙往问，甲谢之。注　归，归还。谢，道歉。译出含“之”的两句，判断谁失约。','甲答应次日还书，第一个之指书|甲向乙道歉，第二个之指乙|逾期可知甲失约','甲是借书人。把书代回归之，把乙代回谢之，两处的动作对象不同。'),
+ explain('渡口 · 自编','舟人见童子立于岸，呼之。童子闻其声，乃从之渡。注　舟人，船夫。说清两处“之”及“其”的指向，译出事件。','船夫呼唤孩子|其声指船夫的声音|孩子随船夫渡河','见和呼的主语是舟人，闻与从的主语换成了童子。'))
+pair('w9',
+ explain('两种“顾” · 自编','甲“行数步，顾而笑。”乙“客三顾其庐，终得见焉。”注　庐，屋。分别解释顾，联系动作译出句意。','甲向后看，走几步回头笑|乙拜访，多次登门终于见到','前接行数步，顾写回头。后接其庐，顾是到访。'),
+ explain('两种“善” · 自编','甲“兄善射。”乙“闻其言，众皆曰善。”注　射，射箭。结合语境解释两个善，并分别翻译。','甲善是擅长，兄长擅长射箭|乙善是好，众人听后都叫好','甲后接技能，乙是众人的评价。'))
+pair('w4',
+ explain('都在后退 · 自编对读','甲“敌至，卒佯退，引之入谷，伏兵起。”乙“幼弟畏渡，兄退数步，执其手而行。”注　佯，假装。两文的退有何不同？各引一处说明目的。','甲佯退诱敌入谷|乙退回牵住弟弟|以伏兵与畏渡等依据区分设伏和帮助','前者用退制造败象，后者用退照应害怕过河的弟弟。动作相似，处境决定用意。'),
+ explain('都在熄灯 · 自编对读','甲“贼近，守者灭灯，伏于门侧。”乙“儿病始眠，母灭灯，徐出。”注　徐，慢慢。各引一处，比较灭灯的用意。','甲贼近、伏于门侧|乙儿病始眠、徐出|分别为了隐蔽防贼和避免惊醒孩子','甲需藏身以备来贼，乙怕光与动静惊扰病儿。'))
+pair('w11 w12 w5',
+ explain('传闻中的虎 · 自编','“里人传山有虎。老者问所从闻，皆指牧童。召而问之，乃石也。”注　里，村。解释之、乃，联系《穿井得一人》，写一条核实停课传言的做法。','之指牧童，乃是原来是|两文都向知情者核实|找到学校或老师发布的原通知并核对日期','找牧童如同问丁氏。转发人数不能证明真假，应核对直接来源。'),
+ explain('画船 · 自编','“生善画舟，临水试之，乃知图中之舟不可行，遂更其制。”注　更，改变。解释临、更，借学思关系给只背解题步骤的同伴一条可执行的建议。','到水边试，改造船的设计|从试行失败看出光记方法的局限|提出独立试题并分析原因等办法','试行暴露问题。独立做一道陌生题，再说明每一步为什么成立，才把学习和思考结合。'))
+pair('b1 b2',
+ explain('唐僧只会听信别人吗','选《西游记》中唐僧的两次不同选择，说明“唐僧没有自己的主见”是否全面。','用一次误判或动摇说明说法的来由|写另一件主动坚持的事及结果|解释两事如何修正判断','白骨精屡次变化，唐僧误解悟空并将他赶走。在女儿国面对挽留，他却坚持西行。辨别妖计和坚持取经是不同方面。'),
+ explain('八戒总想散伙吗','《西游记》中八戒在宝象国遇险一段前后有何不同表现？结合两件事，判断“只想散伙”是否全面。','交代师父遇险后曾想散伙|写后来上花果山请回悟空的行动|解释改变对局面的影响，限制只字','师父遇险、沙僧被擒，八戒一度想分行李，后来听劝，用激将法请回悟空。危急时会动摇，也能设法补救。'))
+pair('b3 b8',
+ explain('一个被忽略的帮手','《西游记》过火焰山时，铁扇公主第一次扇飞悟空后，灵吉菩萨怎样改变局面？写清行动、作用和你的发现。','援助悟空，给定风丹|扇子不能再把悟空扇走，未直接消灭火焰|用这一行动解释自己对配角的认识','灵吉菩萨给了抵御芭蕉扇的办法。我才意识到，帮助有时是让人有机会继续自己解决难题。'),
+ explain('雪地里的老师','《从百草园到三味书屋》中，闰土的父亲怎样教“我”捕鸟？写一个细节，联系成败谈你读后的新认识。','雪地支筛、拉绳或时机等具体情节|用我性急与他的耐心相照|解释哪一点改变自己的理解','他教的还有等待。鸟未走到筛下中央就拉绳，往往会扑空，耐心也得在做事中学。'))
+pair('b4 b5 b6',
+ explain('先怕，后来呢','给《阿长与〈山海经〉》写两条连起来的批注。抓长毛故事后和收到书后两次“敬意”，写出变化与发现。','听到长毛故事后的敬畏|得书后对她做成别人不肯做的事生敬意|比较两次敬意的根据并提出发现','儿时的敬畏带着对神奇本领的想象，后来发现她真正关心自己的愿望，敬意有了具体的来由。'),
+ explain('从受封到反抗','《西游记》中悟空初任弼马温时和知道官职高低后各有什么表现？各作一条批注，再写自己的发现。','初任照料马匹尽心|知道官小后恼怒离开|比较行动，解释能力与自尊的关系','起初认真养马，得知官职卑微后打出天门。把两处合看，更容易分清嫌弃劳动和不甘受轻视。'))
+
+
+// 现代文每组都换篇，段落与短句可照常点选、引用。
+pair('r2 r11',
+ explain('可以换成“给”吗','末段的“塞回”能换成“给”吗？联系前文的动作，说说理由。','向原处放回又带有坚持的意思|联系姑姑把钱压进掌心|看出我理解对方的心意并坚持付费','“塞回”回应先前的推让，动作里有坚持。我愿意平等地为她的劳动付费，“给”写不出这场来回。',['第一单','姑姑头一天摆摊，我挑了一个她缝的布包。','她说小孩子不能花钱，把我递过去的硬币压进我掌心，手一直没松。','我指着收款盒上的“开张大吉”，说想当她第一个顾客。趁她笑，我把硬币又塞回她手里。']),
+ explain('“放轻”少了什么','末句的“踮”能换成“走”吗？前文哪一处支持你的判断？','踮起脚尖刻意减轻脚步|联系弟弟刚睡着与地板声音|写出克制兴奋的体贴','地板易响。“踮”写出怕吵醒弟弟而特意控制动作，“走”只有移动。',['奖牌','我们家的木地板，踩一下能响两声。','我攥着奖牌冲到门口，想喊妈妈。门缝里，妈妈刚把弟弟哄睡，自己也靠在床沿上闭了眼。','我把奖牌裹在袖口，踮着脚进了屋。']))
+pair('r10',
+ explain('三次“等等”','依次解释三次“等等”的动机。反复写有什么作用？','起初想赶上车|后来请司机多等老人|最后等同伴，把受助变成助人','第一次为自己，第二次为陌生人，第三次主动为同伴留时间，同样的话串起视角的变化。',['等等','车门快关了，我追上去大喊“等等”，司机为我开了门。','一个拎着大包的老人正走来。我指着后视镜说“等等”，司机点点头。','放学走出校门，我想起拄拐的同桌，对伙伴说“等等”，自己转身去接他。']),
+ explain('三次“还早”','三处“还早”各是谁说的，用意有什么不同，反复写的作用是什么？','父亲不想催促|我以为真不急|我反过来宽慰父亲','同一句话先是宽慰，后被当真，最后成为孩子体贴父亲的方式。',['还早','小时候我系不好鞋带，爸爸说“还早”，蹲着等。','“还早！”我跑去又拿了本书。那天他进单位迟了。','今天他手术后第一次自己扣纽扣。我把手表藏进袖子，说“还早”。']))
+pair('r1 r5 r9',
+ explain('为什么改了名单','按报名、排练、演出梳理我做了什么、怎么想，指出变化的触发点。','报名争领唱，想被看见|排练听出低声部作用，改变看法|演出主动补位，重视整体','听到低声部停下后旋律单薄，是我从争领唱到主动补位的转折。',['空出的位子','报名那天，我把名字写在领唱一栏。站在第一排，妈妈一眼就能看见我。','排练时，低声部的同学请假。我们照旧高唱，我却觉得歌声薄得像一张纸。老师请我试着垫一个低音，纸忽然有了厚度。','演出那晚，领唱还有空位。我站到了最后一排，稳稳托住了大家的声音。']),
+ explain('三次对待旧书','按收拾书架、翻开扉页、第二天三个节点写出我的行动和想法，解释转折原因。','嫌旧把书放进废纸箱|发现两代人的标记，想留下|修补后让妹妹接着读，愿意传下去','同一行字下两种笔迹使旧书变成共同记忆。补书和留笔给妹妹说明我想延续它。',['两条线','收拾书架时，旧书封面掉了一半。我嫌它占地方，把它扔进废纸箱。','扉页弹开了。妈妈儿时画的红线还在，就在我那条蓝线旁边。我小心抹平了折角。','第二天我糊好封面，把书放在妹妹枕边，还给她留了一支绿铅笔。']))
+pair('r3 r14',
+ explain('两次“你先来”','两次“你先来”分别是谁对谁说的？删去末句会少什么？','师傅对我，我对学弟|从第一次动手到让别人试|语句照应，传递信任','相同的话点明身份互换。删去后只能看到我会修车，看不到我也把尝试的机会交给新人。',['气筒','第一次进修车棚，我不敢碰工具。师傅把气筒递给我，说“你先来”。','三年后，我已经能独自补胎。学弟站在车棚口，两手背在身后。','我照着师傅当年的样子，把气筒递过去，说“你先来”。']),
+ explain('为何又说“不算晚”','末句与哪一句照应？分清两次的说话人和听者，再写出照应的作用。','老师安慰迟到的孩子|孩子宽慰迟来的老师|回应前文，让曾经的理解有了回音','曾获宽容的我，如今也替行动不便的老师免去歉意。',['最后一排','从前我在医院照顾妈妈，晚到十分钟。老师替我拉开椅子，说“不算晚”。','毕业汇演结束了，拄拐的老师才赶到。他喘着气连说抱歉。','“不算晚。”我拉开最后一排的椅子，请同学为老师再唱一遍。']))
+pair('r6',
+ explain('雨里的鼓点','第二段的比喻和动词怎样写出声音？联系前后文解释。','雨声比作鼓点|追写雨势密急|联系等信时的不安与后来放松','密鼓追着脚步，外界的急促写出了等待结果的不安。末尾不再听见，衬出如释重负。',['候场','我在棚下等面试成绩，绕着椅子来回走。','雨点是一阵密鼓，紧紧追着我的脚步。','老师喊了我的名字，说通过了。雨还在下，鼓声却像停了。']),
+ explain('第一声笑','怎样理解把笑声写成火柴的句子？联系动作和前后气氛说明。','笑声比作火柴|擦亮写突然、短促而温暖|联系由陌生拘谨转向亲近','笑声本无光，擦亮却让人看见暗中突然的一点暖色，解释气氛如何改变。',['破冰','新生报到，十几个人挨着墙坐，谁都不看谁。','我的名字被念成了菜名，我先笑了。笑声是一根火柴，擦亮了整间教室。','好几个人凑过来，把各自的外号写给我看。']))
+pair('r12',
+ explain('一句问话','师傅为何这样问？这句话推动了哪个行动？','为坐轮椅的读者考虑，指出位置太高|我蹲下体验并调整书架','问话使我换一个高度检查，直接推动移书。',['新书架','我把新书整齐摆到最高层。坐轮椅的小读者抬起头。','师傅问我“坐着也够得着吗？”','我蹲下伸手，只摸到隔板。新书换到了中间一层。']),
+ explain('一句提醒','这句话替谁问？联系我接下来的两步行动，说说问话的作用。','照顾后来才到的人|我停止收摊、留下饭菜','问话使我从只看队尾转为替还在劳动的人想。',['队尾','午饭队伍散了，我要收起餐盒。','班长问“操场上收器材的同学吃了吗？”','我停下来，数了数远处的人影，留下四份热饭。']))
+pair('r7 r13',
+ explain('回忆能删吗','删去第二段，哪一步选择会显得突然？说清回忆中的经历、感受和现在的决定。','我曾被笑，害怕开口|老师等待让我说完整|因此留下停顿，保护第一次朗读者','回忆解释了停顿对朗读者意味着一次被耐心听完的机会，删去后无法理解我放弃剪辑的原因。',['三秒钟','剪班级朗诵录音时，小齐开头卡了三秒。我把光标移到了删除键。','第一次站在讲台上，我也卡过，底下有人笑。老师一直等着，等我把整句读完。那是我第一次敢抬头。','光标移开了。我留住那三秒，也留住了小齐吸一口气重新开口的声音。']),
+ explain('中段多余吗','去掉中间的回忆，结尾的动作还能解释清楚吗？用两处细节回答。','曾因门缝亮光找到回家路|亮光带来的安心|为晚归人留灯是当年经历的延续','回忆把看似浪费的亮光与晚归者安心联系起来，说明我为何放下开关。',['最后一盏','熄灯前，管理员让我检查走廊。我摸到最后一盏灯的开关。','刚来住宿那晚，我从医务室回来，一路找不到房间。远远望见门缝那道光，我才松了口气。','我缩回手。走廊尽头，晚归的室友还在上楼。']))
+pair('r4',
+ explain('为何以物为题','“蓝夹子”串起哪两件事？结合两处细节写标题的深意。','母亲为我夹笔记|我为母亲夹班次|线索串起互相照料','同一物件先帮我接上学习，后帮母亲找到车次，串起照顾从单向到双向的变化。',['蓝夹子','我病假回校，妈妈用蓝夹子标出了笔记里我落下的第一页。','她换工作后，常把两班公交记混。我找来时刻表。','第二天，她打开包，蓝夹子正夹在早班车那一页。']),
+ explain('换题目行吗','题目换成《一次接送》，会漏掉纸船串起的哪些事？写出标题的含义。','父亲叠船等我|后来我叠船等他|物件贯穿，等待与爱互换','接送只有一次，纸船却让相隔多年的两个等待连在一起。',['纸船','小时候，爸爸在校门口边等我边折纸船。','我每次都跑过去数船，猜他等了多久。','今天我接他做完检查，椅子上已摆了一排我折的小船。']))
+pair('r15',
+ explain('只展成品吗','背景　过去街坊互借布料、相帮缝补。有人主张展览只挂做好的被子。结合背景和文中细节评价，再写一个有相似感受的生活瞬间。','点明邻里互助的背景|用留布条或标记解释评价|联系个人的一件具体小事','碎布上的名字让人看见成品背后的帮助。我会保留它们，就像我也留着同学补给我的课堂笔记上各自的笔迹。',['布条上的名字','布展那天，我把一床拼花被挂得平平整整。姥姥却在箱底翻找。','她找出几条剩布，指着布角歪斜的名字，说当年哪家出过布就记在哪块上。','我在被子旁添了一个小小的玻璃框。']),
+ explain('该不该裁掉画边','背景　从前村里放露天电影，各家自带板凳，先到的人常替邻居留位。相片只保留银幕好不好？用背景和细节说明，再联系一件生活小事。','用留位习惯解释空凳|据具体细节说明照片价值|用个人经历回应','空凳上有写着姓名的纸条，拍下的是替晚归人着想的情分。我也曾在食堂发现同桌把书包放在身旁替我占座。',['银幕以外','我替爷爷整理放电影的老照片，屏幕旁总有一排空凳子。','放大一看，凳上压着写了名字的纸片。爷爷说，那几位还在地里收麦。','我关掉裁剪框，把相片完整地印了出来。']))
+pair('c1 c2',
+ explain('题眼换成“又”','《门又开了》。任选家庭或校园素材，列出两幅画面，标出详写处并解释“又”的作用。','交代第一次开门|第二次开门出现新情况|用变化解释又和详略','第一次开门收作业，简写。第二次门开，老师送回我遗落的画稿，详写他护住纸角的动作。“又”让第二次回来显得格外用心。'),
+ explain('补题与取舍','补全《我终于等到了____》。用两幅画面写出等待中的阻力和结果，说明何处详写、为什么。','补题且交代起初的难处|后一幅有具体结果|详略体现终于的分量','补“那声回应”。简写每天照料受伤的小鸟，详写它第一次跟着我的口哨叫出声。前面的安静衬出终于。'))
+pair('c4',
+ explain('谁留下来','小宁扶小雨进了医务室。她留下了。我很感激。把这段改成两三句，不写“感激”，让读者看清谁留下、我为何这样想。','用姓名交代留下者|用细节交代她为谁做了什么|让我的感受有依据','小宁扶妹妹小雨进了医务室，又留下来给她敷冰袋。我赶到时，小宁的午饭一口没动。'),
+ explain('谁在等','“外婆送妈妈到车站。她站了很久。我很难过。”改成两三句，不写“难过”，交代指代和触动你的细节。','明确谁站着|写出具体动作或景物|读者能推知我为何动情','妈妈的车早就拐弯了，外婆还站在站牌下。她举着装满鸡蛋的布袋，小声说，又忘了给她。'))
+pair('c3',
+ explain('会倒退的楼梯','《多出来的一级》。设定楼梯倒退的规则，用三五句话写一次选择、代价和结局。','明确触发规则|选择付出具体代价|结局符合规则','每回头一次，楼梯就多十级。我快到顶时听见身后有人摔倒，还是回了头。我们相互搀着，多爬了十级。'),
+ explain('记忆照相馆','设定拍下一张照片会改变一段记忆。用三到五句写出规则、一次两难选择和结果。','拍摄的条件和后果|写明要保留什么或放弃什么|结局遵守条件','照片能保留画面，却会抹去那一刻的声音。我想留住爷爷的笑脸，又舍不得他喊我。我放下相机，答了一声。'))
+pair('z1 z2',...['那一次，我没有走开','____也有温度','后来，我读懂了这句话'].map((name,j)=>explain('新题短提纲 · 《'+name+'》',
+ (j===1?'先补全题目。':'')+'换一件材料，围绕《'+name+'》写短提纲即可。交代题眼、起因与转折、一个详写细节、结尾怎样扣题。无需再写全文。',
+ '题眼与新材料对应，半命题已补全|起因和转折有因果|明确详写的动作或细节|结尾回应题眼',
+ ['可写本来要离开失误现场，后来选择留下。详写伸手收拾散落道具，结尾用仍留在台上的身影回应题目。','例如“纸条也有温度”。从误以为被责备到读懂留言，详写展开纸角，结尾把同样的关心传给别人。','开头留下没听懂的话，中间经历一次相似处境，详写自己也说出那句话的瞬间，结尾照应“后来”。'][j])))
+
+// 同考点内若任务要求不同，分开验证，不把辨义和谈语气、翻译和赏析混作一种练习。
+pair('a14',
+ choose('校报正字','下面哪个小标题没有错别字？','元宵节的热恼|一座沉默的雕像|帐蓬里的故事|清脆的鸟呜',1,'热闹用门字框，帐篷是竹字头，鸟鸣的鸣右边是鸟。“雕像”用单人旁。'),
+ choose('展板校对','哪一行书写无误？','翻越险峻的山峰|明郎的天空|迫不急待地出发|人声顶沸的广场',0,'天空明朗，迫不及待中的及是来得及，鼎沸的鼎指古代炊具。'))
+pair('a25',
+ explain('字面外的“多余”','比赛结束，队友递来毛巾、热水和干袜子。我笑着指指没拆封的背包：“看来我背了整整一包多余。”解释“多余”的所指与语气。','包里备的物品没用上，因队友已备好|结合笑和递物写出打趣中的感激','多余的是自己带的备用品，用不着它们恰因有人照料。笑着说，既打趣自己也感谢队友。'),
+ explain('真“麻烦”吗','“奶奶真麻烦。”我边说边把她缝的护膝装好，又把她写的洗涤小纸条仔细展平，夹进了日记本。用动作说明“麻烦”的意味。','用装好、展平或夹纸条说明珍惜|解释表面嫌麻烦实则亲昵或感动','若只有厌烦，不会珍藏一张小纸条。动作透露出对这份叮嘱的看重。'))
+pair('p8 p13',
+ explain('清晨的送别','王维《送元二使安西》“渭城朝雨浥轻尘，客舍青青柳色新。劝君更尽一杯酒，西出阳关无故人。”从前两句各取一处写朗读提示，解释眼前景怎样过渡到劝酒。','朝雨浥尘的清新画面|柳色新写雨后柳色，也点出送别环境|联系远行后难逢故人，写出挽留和关切','“浥”写雨湿路尘，“新”写柳色清润，可读得清亮。眼前一片清新，友人却要远行，劝他再饮一杯尤其显出不舍。'),
+ explain('暮色的来处','崔颢《黄鹤楼》“日暮乡关何处是？烟波江上使人愁。”从两句各取一个词，写清画面怎样引出乡愁。','日暮或乡关说明思归时刻与对象|烟波写江面迷蒙|望不见故乡，愁绪加深','天色已晚，游子问家乡在哪儿，眼前只有江上烟波。由追问到难见，乡愁有了具体来由。'))
+pair('w1 w8',
+ explain('风中的落叶 · 自编','“木叶纷下。甲曰，如蝶舞。乙曰，若石坠。”释“纷”“坠”。若落叶打着旋飘下，哪个比方更贴切？比较说明。','纷写繁多纷乱，坠指向下掉落|蝶舞有轻盈回旋的姿态|石坠偏直落，与打旋不合','两个比方都写下落，只有蝴蝶飞舞的轻巧姿态能兼顾回旋。'),
+ explain('雨声 · 自编','“雨初至，声疏。或曰，如珠落盘。或曰，若众鼓齐鸣。”释“疏”“或”。比较两个比方，哪个符合初雨？','疏指稀疏，或指有人|珠落盘能想见零星清脆的响声|众鼓齐鸣密集响亮，不合初雨','由“声疏”定标准，珠子断续落盘的声音更合适。'))
+pair('w3',
+ explain('学与问 · 自编','“问以解惑，学以长才。惑不解，则学日难。”解释“长”，用自己的话串起问、解惑和增长才干的关系。','长是增长|发问能消除疑惑|疑惑消除后便于继续求学、增长才能','求问能解开疑难，避免障碍越积越多，才有利于通过学习增长才干。'),
+ explain('积累与进步 · 自编','“勤读则识广，识广则能辨。”解释“广”和“辨”，写清两个“则”连接的关系。','广指广博，辨是辨别|勤读拓宽见识|见识广博使人能够辨别','前一个结果在后一句里成为条件。勤读使见识增长，见识增长有助于判断。'))
+pair('w2 w13',
+ explain('两句话劝同桌','同桌只背答案，从不回看推理。用《论语》中谈“学思”和“温故”的两处话，分别解释并给出具体行动。','引学思关系，说明只背不想的局限|引温故知新，解释复习还需有领会|每条都落到能执行的一步','可引“学而不思则罔”，请他遮住答案说出理由。再引“温故而知新”，把旧题换个条件，写下新发现。'),
+ explain('读书求快','同伴读书时一心刷页数，遇疑惑也不停。分别从《诫子书》的“静”和《论语》的“切问”给出建议。','解释静心对求学的作用|解释切问是恳切发问|把两点各落实为一条可做的事','“夫学须静也”提醒人专心读一段，不妨先收起计时器。“切问而近思”可落实为把卡住的词句写下，带着上下文求教。'))
+pair('b7',
+ explain('谁能降服黄风怪','《西游记》黄风岭一难，按目标、受阻、求助和结果梳理，说明黄风怪的本领让悟空改变了什么。','为救师父而战，受黄风所困|求助灵吉菩萨，妖怪被收服|从直接交战转为寻找克风之法','悟空受风伤眼，得知克制黄风的办法后请灵吉菩萨相助。遇到克制自己的本领，单靠硬打难以救人。'),
+ explain('通天河遇险','《西游记》通天河一难，师父为何落水？写悟空一方如何受阻、寻找转机和解决问题。','妖怪作法结冰，师父过河落水被擒|水中救人受阻，悟空去求援|观音以鱼篮收回金鱼，说明求援改变局面','追到水下也未能救出师父，悟空请来观音，收走了金鱼所变的灵感大王。'))
+pair('b9',
+ explain('两种指点','对读《从百草园到三味书屋》里教捕鸟的闰土父亲和《西游记》里为悟空指路的樵夫。他们各帮了什么？写出差异与自己的经历。','捕鸟要领及等待时机|樵夫指点悟空寻访菩提祖师|区分教方法和指方向，联系一件小事','一位示范怎样动手，另一位指明求师的去处。可以联系自己曾得到的具体帮助，写清是哪一类。'),
+ explain('遇到困难时','比较《西游记》里的白龙马与《朝花夕拾》里的长妈妈。各举一件替人解困的事，再联系生活写出一种新发现。','白龙马救师或劝八戒求援|长妈妈费心为孩子找书|比较解困方式并用经历说明理解','一个在师父遇险时主动设法救援，一个在生活中记住孩子的愿望。可用有人替自己解围或记住心愿的一刻写感受。'))
+pair('r8',
+ explain('为何重新贴回去','比较开头和结尾处理纸条的动作，结合中间的发现，说说作者珍惜什么。','起初只求书面整洁|读懂批注背后的互相帮助|恢复纸条是珍视学友间的交流','起初只看到旧痕迹，后来发现纸条保留了彼此帮助的过程，贴回去就是把这种联系留下。',['书里的纸条','整理班级图书时，我把夹在书里的便签一张张取出，想还给大家一本干净的书。','一张便签上有人问“这里为什么转弯？”下面三种笔迹，最后有人画出一幅小地图。','我又翻到那一页，小心地把便签贴回原处。']),
+ explain('一张没有删掉的照片','从两次选择说说我对合影的标准怎样改变，解释文章想留下什么。','最初在意队形和表情|弯腰的动作透露真实关照|留下不整齐的照片，珍惜同伴情谊','弯腰看似破坏队形，细看却是为了让同学入镜。作者重视的是真实的情谊。',['合影','我挑合影时总先看队形。第一张里，前排好几个人弯了腰，我把它拖进废纸篓。','放大另一张才发现，小个子同学被挡住了。第一张里，大家弯腰正是为了让他露出笑脸。','我把第一张找了回来，印了三十份。']))
+
+if(all.some(id=>!pools[id]?.length))throw Error('有未配对的练习')
+
+
+
+// 主线以考点组织，原来的题号、书签及答题记录不变。
+const six=db.six??={read:{},last:{}}
+const testIds=Object.keys(transfers)
+const testOf=id=>!!transfers[id]
+const baseId=id=>testOf(id)?db[id]?.parent:id
+const unitFor=i=>whole.find(u=>u.i===i)
+const lessonPath=i=>unitFor(i).items[0].path+'/run'
+const reached=id=>!!db[id]?.passedAt&&db[id].independent===true&&db[id].firstOK===true
+const proofs=i=>testIds.filter(id=>transfers[id].unit===i&&reached(id))
+const passedWorks=()=>new Set(proofs(8).map(id=>transfers[id].poem))
+const verified=i=>i===8?passedWorks().size===7:proofs(i).length>0
+const pendingFor=ids=>[...ids.filter(needsRetry),...testIds.filter(k=>needsRetry(k)&&ids.includes(baseId(k)))]
+const savedRead=i=>!!six.read[i]||(entryLessons[i]!=null?!!journal[entryLessons[i]]?.opened:checks[i]?.pick===topics[i].ok)
+const trained=i=>topics[i].ids.some(id=>finishedQ(id)||!!db[id]?.firstDraft)
+const fixed=i=>[...topics[i].ids,...testIds.filter(k=>transfers[k].unit===i)].some(k=>db[k]?.correctedAt)
+const indicators=[['看过',savedRead],['已练',trained],['已订正',fixed],['复测通过',verified]]
+function progressFor(i){
+ return indicators.map(([name,fn])=>fn(i)?name:'').filter(Boolean).join(' · ')+(i===8?'　背默 '+passedWorks().size+'/7':'')
+}
+const routeIds='a1 a2 a9 a10 a4 a3 a6 a8 p2 p11 p9 w7 w4 b1 b3 b4 r1 r2 r3 r7 r15 c1 c4 z1'.split(' ')
+function defaultId(i){
+ const last=six.last[i]
+ if(last&&Q[last]?.unit===i&&!reached(last))return last
+ if(i===8)return 'p'+([2,0,1,3,4,5,6].find(n=>!passedWorks().has(n))??2)
+ if(i===23)return selectedEssay()
+ return topics[i].ids.find(id=>needsRetry(id)||!!db[id]?.val&&!db[id].show)||routeIds[i]
+}
+function openPractice(i){
+ const id=defaultId(i)
+ oneQuestion(id)
+}
+function directButton(i,primary=false){
+ const id=defaultId(i)
+ let label=needsRetry(id)?'继续订正':testOf(id)?'继续复测':db[id]?.val?'继续练习':primary?'进入独立练习':'直接练习'
+ return button(label+' '+arr,'openPractice('+i+')',primary?'btn primary direct':'link direct')
+}
+function startFromMap(m){
+ const active=resumeUnit(m)
+ if(six.at?.startsWith('q/')&&Q[six.at.split('/')[1]]?.unit===active.i&&!verified(active.i))return go(six.at)
+ if(six.at===('demo/'+entryLessons[active.i]+'/run'))return go(six.at)
+ beginStep(active.items[0])
+}
+function resumeUnit(m){
+ const units=m==null?whole:tracks[m].units,at=six.at||runPrefs.at||''
+ const i=at.startsWith('q/')?Q[at.split('/')[1]]?.unit:lessonAt(at)?.i
+ const last=units.find(u=>u.i===i)
+ if(last&&!verified(i))return last
+ const from=last?units.indexOf(last)+1:0
+ return [...units.slice(from),...units.slice(0,from)].find(u=>!verified(u.i))||units[0]
+}
+function onward(i,skip=false){
+ const u=unitFor(i)
+ if(i===8&&!verified(i)&&!skip)return openPractice(8)
+ const next=[...whole.slice(u.position+1),...whole.slice(0,u.position)].find(s=>!verified(s.i))
+ if(!next)return go('home')
+ beginStep(next.items[0])
+}
+function studyBar(i,q){
+ const u=unitFor(i),id=q?.id,v=db[id]||{},test=testOf(id),error=needsRetry(id)
+ const stage=!q?'② 互动讲解':v.show&&Array.isArray(q.ans)&&!v.rated?'④ 逐项核对':error?'⑤ 错因订正':test?'⑥ 换题复测':v.show?'④ 提交核对':'③ 独立尝试'
+ return `<section class="runStrip between sixStrip"><div class="trailMeta row">${link(I('ArrowLeft',17)+' '+mods[u.m][0],dirOf(u))}<span>/</span><b>${u.t.label}</b></div>
+ <div class="trailCount row"><small>${stage}　·　${editionNo(u.position)} / 24</small>${!q?directButton(i):(!test||error)?link('回看讲解',lessonPath(i)):''}
+ ${!q&&u.position<23?button('下一考点 '+chev,'nextUnit()','skipUnit'):''}</div></section>`
+}
+// 对照阅读先作判断，再解释。演示和正式题使用不同材料。
+Object.assign(topics[1],{ask:'两处“行”的读音依次是什么？',options:['xíng、háng','háng、xíng'],ok:0,reason:'“行走”是向前走，读 xíng。“银行”是机构名称，读 háng。先判断意思，再读音。'})
+examples[1]=['多音字放回句子','一处表示动作，一处用在机构名称里。','他沿河行走，经过一家银行。']
+examples[14]=['配角怎样改变局面','《西游记》流沙河一段，八戒与沙僧交战未果。以下是情节梗概。','木叉前来说明取经人的身份，认出取经人的沙僧拜师，随后帮助众人渡河。']
+Object.assign(topics[14],{ask:'哪一条批注写出了配角给你的新发现？',options:['原以为渡河只靠本领，木叉一句话解开误会，我才明白看清彼此身份也能解困。','我很佩服木叉，他实在是个好人。'],ok:0,reason:'第一条写清说了什么、局面如何改变、自己的理解有何变化。第二条没有情节支撑。'})
+examples[23]=['先看详略','一位同学写《那张车票》，想讲一次把座位让给老人的经历。','出门准备和买票 250 字。\n沿途景色 300 字。\n看到老人，起身让座 50 字。']
+Object.assign(topics[23],{ask:'怎样让题目中的车票真正起作用？',options:['把沿途景色写得更细。','压缩沿途风景，详写攥着座位票却决定站起来的片刻。'],ok:1,reason:'车票代表了可以安心坐着的机会，写清放弃它的选择，题目才落到了实处。'})
+readings[6]=['杜甫《绝句》','用另一首熟悉的小诗练习定位。','看题','圈限定词','有颜色又有声音','有颜色又有声音','先找数量和景物。别急着把整首诗写下来。']
+Object.assign(course[6],{source:'默写诗中有颜色又有声音、写到两种鸟的前两句。',ask:'下面哪些线索需要同时满足？',ideas:['限定前两句，还点出两种鸟。','黄鹂、白鹭分别对应翠柳和青天。','“鸣”写声音，“上”写动作。顺着对举检查位置。'],answer:'两个黄鹂鸣翠柳，一行白鹭上青天。',trap:'写后两句即使没有错字也没有答到题意。先定位，再落笔。'})
+readings[7]=['李商隐《夜雨寄北》','诗人独自听雨，归期未定。','原句','试换“满”','涨','满','比较水位变化和水池的状态。']
+course[7].ask='用“满”替换“涨”，画面少了什么？再找两次夜雨的时间差。'
+course[7].ideas[0]='“涨”让人看见水位随夜雨渐高。“满”偏重水已盛满的状态，少了变化过程。'
+const predictions=[
+ ['“抢过”更突出什么？','我先伸手，急着撑伞','爸爸主动递给我',0,'“接过”可能是顺手接住。“抢过”把主动权交给我，再找前一天的原因。'],
+ ['梳理经过时，哪一环不可省？','天气预报','我看见父亲湿透的左肩',1,'删掉这次发现，第二天抢伞就缺了动机。转折处要留因果。'],
+ ['留下末句，新知道了什么？','雨几点停','伞下两个人开始分担',1,'“各湿了半边肩”让读者看到分担的结果，行动有了落点。'],
+ ['弟弟真想扔掉蛋糕吗？','舍不得，却让给我','嫌味道差',0,'“盯”“咽”说明想吃。动作与说法相反，含着体贴。'],
+ ['遮住开头的条件，剩下的句子缺什么？','时间','能作主语的成分',1,'“使”前没有发出动作的人或事。试着删一个词，读一遍主干。'],
+ ['“伸出手”让灯光多了什么？','像人在挽留我','说明光线很强',0,'人的动作落在灯光上，写出想走又想留下的犹豫。'],
+ ['按题意先锁定哪组线索？','窗外和船只','两种鸟、颜色、鸣声',1,'两种鸟锁定一联，声音和颜色帮助核对用字。'],
+ ['“涨”比“满”更突出什么？','雨中水位不断变化','水池边有人',0,'“涨”让人看到过程，进而想到雨下得久。'],
+ ['把“其一”换成谁，前后才连得上？','一只刚出现的狗','两只狼中的一只',1,'前面写两狼，后面一狼径去。另一只像狗一样坐着，“犬”写姿态。'],
+ ['哪一件事最能修正“只会惹祸”？','寻访仙人救树','推倒人参果树',0,'推树支持指责，救树说明事后肯负责。评价中的“只”经不起后一件事检验。'],
+ ['哪项材料有值得放慢的主动选择？','甲，记错时间','乙，回头等弟弟',1,'题眼“愿意”要求有选择。详写看见弟弟后停下的那一刻。'],
+ ['读者从哪里读出期待？','姐姐明天才到，今天就多摆筷子','仅交代姐姐在外读书',0,'时间与动作错开，心情从细节里显出来。写想象故事也要让读者看见规则如何带来后果。']
+]
+function prediction(k){
+ const [ask,a,b,ok,why]=predictions[k],v=seen(k).guess
+ return `<div class="quickTry prediction"><div><b>先判断</b>${ask}</div>${[a,b].map((s,j)=>`<button class="qTry ${j===v?j===ok?'rightPick':'wrongPick':''}" aria-pressed="${j===v}" onclick="guessLesson(${k},${j})"><b>${'甲乙'[j]}</b>${s}</button>`).join('')}
+ <div role="status">${v==null?'':(v===ok?'抓对了。':'再想一步。')+why}</div>${v==null?'':button('看分析 '+arr,'openLesson('+k+')','btn primary push')}</div>`
+}
+function guessLesson(k,j){
+ seen(k).guess=j
+ six.read[whole.find(u=>entryLessons[u.i]===k).i]=true
+ save();paperFX('tap')
+ app.querySelector('.prediction').outerHTML=prediction(k)
+ app.querySelector('.prediction [role=status]').scrollIntoView({block:'nearest'})
+}
+
+
+// 只在新题首次核对时签入复测结果。刷新、修改、自评重选均不能追认。
+Object.assign(Q,transfers)
+const paperTask=q=>q.unit===0||q.unit===8
+const paperCriteria=q=>q.unit===0?['偏旁、笔画与字形逐格无误','正楷端正，大小与占格合适','整行无增漏、无涂改']:['合书默写，纸面文字逐字无误','已对照课本检查标点和分句']
+function paperStart(q,v){
+ if(!paperTask(q)||v.show)return ''
+ return `<label class="paperLine"><input type="checkbox" id="onPaper" ${v.onPaper?'checked':''} onchange="update('onPaper',this.checked)">${v.correcting?'已在纸上另起一行重写':q.unit===0?'已在纸上用正楷抄好':'已合书，在纸上独立默写'}，再照纸面输入</label>`
+}
+function paperReview(q,v){
+ if(!paperTask(q)||!v.paperPending)return ''
+ return `<div class="paperTest"><b>输入相符，再看纸面</b>${paperCriteria(q).map((s,j)=>`<label class="paperLine"><input type="checkbox" onchange="paperCheck(${j},this.checked)" ${v.sheet?.[j]?'checked':''}>${s}</label>`).join('')}
+ ${button('纸面有误','confirmSheet(false)')} ${button('确认纸面无误','confirmSheet(true)','btn primary')}<p class="bad" id="rate" role="alert"></p></div>`
+}
+function paperCheck(j,on){(rec().sheet??=[])[j]=on;save()}
+function confirmSheet(ok){
+ const q=current(),v=rec()
+ if(!v.paperPending)return
+ const miss=paperCriteria(q).filter((x,j)=>!v.sheet?.[j])
+ if(ok&&miss.length)return $('rate').textContent='请先逐项核对。若有漏项，请选「纸面有误」。'
+ v.paperPending=false
+ recordResult(q,v,ok,ok?'':'纸面需重写，重点检查'+(miss.length?miss:paperCriteria(q)).join('、'))
+}
+function recordResult(q,v,ok,why=''){
+ const first=v.submissions===1&&!v.correcting&&!v.failedAt
+ v.state=ok?1:-1
+ v.rated=true;v.checkedAt=Date.now()
+ if(first)v.firstOK=ok
+ if(!ok){
+  v.failedAt??=v.checkedAt;v.reason=why
+  v.firstMiss??=why;v.independent=false
+ }else{
+  if(v.correcting)v.correctedAt=v.checkedAt
+  if(first&&testOf(q.id)&&v.independent&&!v.guided&&v.parent&&pools[v.parent]?.includes(q.id))v.passedAt=v.checkedAt
+  v.correcting=false
+ }
+ paperFX(ok?'stamp':'turn')
+ save();header();redraw(true)
+ $('flowResult')?.scrollIntoView({block:'nearest'})
+}
+function submitQ(){
+ const q=current(),v=rec(),sub=Array.isArray(q.ans),warn=s=>$('warn').textContent=s
+ if(v.show)return
+ if(!norm(v.val||''))return warn('请先作答，再提交。')
+ if(paperTask(q)&&!v.onPaper)return warn('请先在纸上完成，再勾选确认。')
+ if(sub&&thin(v.val,6))return warn('写出具体内容，至少六个字，避免重复和套话。')
+ if(sub&&v.correcting&&norm(v.val)===norm(v.last||'')&&(!fullEssay(q)||v.title===v.lastTitle))return warn('请把漏掉的内容补进原答，再提交订正。')
+ if(q.unit===4&&q.opt){
+  const proof=v.phraseProof?.trim()||''
+  if(norm(proof).length<2||!v.val.includes(proof)||norm(proof)===norm(v.val))return warn('从所选句子中摘出能说明对象、程度或语气的词语，至少两个字。')
+  if(!v.firstDraft)v.firstProof=proof
+ }
+ if(q.txt&&!v.phrases?.length&&!v.mark?.length)return warn('请先点选左栏的原文短句，标出这次作答的依据。')
+ if(fullEssay(q)){
+  v.title=$('subject').value.trim()
+  if(q.id==='z2'&&(!/^藏在.+里的春天$/.test(v.title.replace(/[《》\s]/g,''))||/[_＿]/.test(v.title)))return warn('请把“藏在____里的春天”补成完整题目。')
+  if(!v.title)return warn('请先写好题目。')
+ }
+ if(testOf(q.id)&&q.unit===23){
+  const essay=db[v.parent]||{}
+  if([essay.plan,essay.val,essay.firstDraft].some(s=>s&&norm(s)===norm(v.val)))return warn('请围绕新题另列提纲。原来的正文或提纲不计复测。')
+  if(q.name.includes('____')&&(!/[^_＿\s]也有温度/.test(v.val)||/[_＿]/.test(v.val)))return warn('请在提纲里写出补全的题目。')
+ }
+ if(!v.firstDraft){
+  v.firstAt=Date.now();v.firstGuided=!!v.guided;v.firstDraft=v.val;v.firstTitle=v.title;v.firstPlan=v.plan
+  v.firstPhrases=v.phrases?.slice()
+ }
+ v.submissions=(v.submissions||0)+1
+ v.show=true;v.rated=false
+ if(!sub){
+  const ok=q.opt?v.val===q.opt[q.ans]:norm(v.val)===norm(q.ans)
+  if(!ok||!paperTask(q))return recordResult(q,v,ok,ok?'':q.opt?choiceError(q,v):compareChars(v.val,q.ans).join('。'))
+  v.paperPending=true
+ }
+ save();header();redraw(true);$('fb').scrollIntoView({block:'start'})
+}
+function rate(n){
+ const v=rec(),q=current()
+ if(!v.show||v.rated||!Array.isArray(q.ans))return
+ const points=rubrics(q),err=quoteProblem(v,v.val,points.map(()=>true))
+ const size=words(v.val),length=fullEssay(q)&&(size<500||size>800)?'正文 '+size+' 字，请改至 500–800 字。':''
+ if(n===1&&(length||err||thin(v.val,6)))return $('rate').textContent=length||err||'请修改重复或过短的回答。'
+ const missing=points.filter((s,i)=>{
+  const x=v.quotes?.[i]?.trim()
+  return !x||norm(x).length<2||!v.val.includes(x)||v.quotes.slice(0,i).some(y=>y&&norm(y)===norm(x))
+ })
+ if(n<0&&!missing.length&&!length&&!v.miss?.trim())return $('rate').textContent='已摘全原话。请写下还要补的地方，或清空对应摘录。'
+ if(n<0)v.gaps=missing.map(s=>points.indexOf(s)+1)
+ recordResult(q,v,n===1,n<0?length+(missing.length?'缺少依据或还需补写　'+missing.join('、'):'')+(v.miss?'　我的判断　'+v.miss:''):'')
+}
+function markMissing(q,v){
+ return v.rated?'':`<label class="missLine">还缺哪一点？没有写到的项目可留空。<input class="field" aria-label="自评漏项" value="${esc(v.miss)}" placeholder="可写下漏项，例如没有交代行动的原因" oninput="update('miss',this.value)"></label>`
+}
+function resetAnswer(q,v){
+ v.firstDraft??=v.val
+ v.last=v.val;v.lastTitle=v.title
+ v.lastQuotes=Array.isArray(v.quotes)?v.quotes.slice():[]
+ if(v.val===v.firstDraft&&!v.firstQuotes?.length)v.firstQuotes=v.lastQuotes
+ v.phraseProof='';v.quotes=[];v.check={};v.sheet=[];v.onPaper=false;v.miss='';v.paperPending=false
+ v.correcting=needsRetry(q.id)||!!v.correcting
+ if(!Array.isArray(q.ans))v.val=''
+ v.rated=false;v.show=false
+ if(v.state===1)v.state=0
+}
+function diagnosis(q,v){
+ if(!v.correcting)return ''
+ const why=v.gaps?.length?'请重新检查第 '+v.gaps.join('、')+' 个要点。先独立补写，再看解析。':'按刚才发现的问题改答，再提交核对。'
+ return `<div class="revNote"><b>订正原题</b>　${esc(why||topics[q.unit].clue)}
+ <details><summary>对照我的首答</summary><p class="wraptext">${esc([v.firstTitle,v.firstPlan,v.firstDraft].filter(Boolean).join('\n'))}</p>
+ ${v.last!==v.firstDraft?'<b>上一次</b><p class="wraptext">'+esc(v.last)+'</p>':''}</details></div>`
+}
+function nextForm(id){
+ const forms=pools[id]
+ return forms.find(k=>db[k]?.parent===id&&!done(k))||forms.find(k=>!db[k])
+}
+function transfer(){
+ const q=current(),id=baseId(q.id)
+ if(!done(q.id)||(!testOf(q.id)&&!done(id))||!rec().show||rec().paperPending)return
+ const key=nextForm(id)
+ if(!key)return
+ db[key]??={parent:id,independent:true}
+ save();oneQuestion(key)
+}
+function flowFooter(q,v){
+ if(!v.show||v.paperPending||Array.isArray(q.ans)&&!v.rated)return ''
+ const test=testOf(q.id),ok=done(q.id),hit=reached(q.id)
+ const i=q.unit,parent=baseId(q.id),form=nextForm(parent)
+ const first=unitFor(i)
+ if(!ok)return `<div class="revNote" id="flowResult"><b>${test?'复测未通过 · 先订正，再换新题':'错因订正'}</b><p>${esc(v.reason||q.why)}</p>
+ <strong>再用一次这个方法</strong>${methodSteps(topics[i])}
+ <div class="row flex">${button('订正 '+arr,'retry()','btn primary fixNow')}${link('回看讲解',lessonPath(i))}</div></div>`
+ const status=hit?(i===8?'本篇复测通过 · 七篇已通过 '+passedWorks().size+'/7':'复测通过'):(v.correctedAt?'已订正':Array.isArray(q.ans)?'已自评':'已答对')
+ const next=hit&&i===8&&!verified(8)?'下一篇背默':whole.every(u=>verified(u.i))?'返回地图':'下一考点'
+ return `<div class="flowResult" id="flowResult"><b>${status}</b>${Array.isArray(q.ans)&&hit?'　<small>依据原答自评</small>':''}
+ ${hit?'':test?'<p>这次是对原题的订正。只有另一道新题的首次独立作答能计入复测。</p>':''}
+ ${!hit&&!form?'<p>本组新题已用完。可以继续巩固，重复作答不计新的复测成绩。</p>':''}
+ <div class="row flex push">${hit||!form?button(next+' '+arr,'onward('+i+','+(!hit)+')','btn primary onward'):button((db[form]?'继续复测':'换题复测')+' '+arr,'transfer()','btn primary transfer')}
+ ${!test?button(fullEssay(q)?'修改作文':'再答一次','retry()','link'):''}
+ ${link('本考点其他题',dirOf(first))}${extraPractice(parent)}${!sprintMode()&&queue.length>1?button('继续原题组','step(1)','link'):''}</div></div>`
+}
+function remember(p,x,n){
+ const it=lessonAt()
+ if(['focus','learn','demo'].includes(p)&&it){
+  six.at=route
+  if(p==='demo')six.read[it.i]=true
+  save()
+ }
+ if(p==='q'&&Q[x]){
+  if(needsRetry(x)&&!db[x].show)db[x].correcting=true
+  six.at=route
+  six.last[Q[x].unit]=x
+  save()
+ }
+}
+function workTabs(q){
+ if(q.unit!==8||testOf(q.id))return ''
+ return '<details class="workChoice"><summary>选择背默篇目　已通过 '+passedWorks().size+' / 7 篇</summary>'+dictation.map((ids,j)=>button((passedWorks().has(j)?'✓ ':'')+verses[j][0],"oneQuestion('p"+j+"')",'link')).join('')+'</details>'
+}
+
+
+function proofSelection(q,v){
+ if(q.unit!==4||!q.opt)return ''
+ return `<label class="missLine">选句依据　摘出搭配对象、数量或态度词<input id="phraseProof" class="field" aria-label="选句依据" placeholder="摘录所选句中的关键词，至少两个字" value="${esc(v.phraseProof)}" ${v.show?'readonly':''} oninput="update('phraseProof',this.value)"></label>`
+}
+function choiceError(q,v){
+ const reasons={
+  a2:['把酿的声母 n 读成了 l。','贮和储形近，读音不同。','','“气份”同时错了字形和声调。'],
+  a9:['','“她”指代人，且数与量的位置颠倒了。','先找动作“捡”，再区分“两”和“枚”。'],
+  a4:['展厅里有许多人，声音嘈杂，符合人声鼎沸。','细描叶脉恰能说明一丝不苟。','','答案滑稽，符合忍不住笑的情境。'],
+  a3:['“好书”是偏正，不能对应处所。','','“春风温暖”是主谓关系。','“雨”是仄声，不能与上联同为仄收。'],
+  a10:['','这两个词意思相近，且平静不如安静贴切。','寂静与安静同向。','冷静通常形容人的态度。'],
+  a18:['忘记喝茶和专心致志一致。','','不应该和漠不关心的批评态度一致。','出色还要更好，符合精益求精。']
+ }
+ return '你选了“'+v.val+'”。'+(reasons[q.id]?.[q.opt.indexOf(v.val)]||'请把所选项代回题干，按上面的解析逐处检查。')
+}
+function extraPractice(id){
+ const other={r2:'r11',c4:'c3',c3:'c4',a2:'a15',a15:'a13'}[id]
+ return other?link('选练 · '+Q[other].name,'q/'+other+'/run'):''
+}
+
+
 document.body.insertAdjacentHTML('beforeend',helpView())
  window.onhashchange=render;render()
+/* shared-review:start */
+;(()=>{
+'use strict'
+const subject={"name": "语文", "color": "#9e4031", "icon": "<path d=\"M12 6c-3-2-6.5-2.8-10-2v15c3.5-.8 7-.1 10 2 3-2.1 6.5-2.8 10-2V4c-3.5-.8-7 0-10 2Zm0 0v15\"/>"}
+const el=selector=>document.querySelector(selector)
+const escapeHTML=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const labels=['未开始','已看讲解','练习中','已练习','待订正','复测通过','待补强']
+const level=(due,verified,attempt,seen,draft)=>due?4:verified?5:draft?2:attempt?3:seen?1:0
+function stepOf(parent,selector='*'){
+  const rail=el(parent)
+  return rail?[...rail.children].filter(x=>x.matches(selector)).findIndex(x=>x.hasAttribute('aria-current'))+1:0
+}
+function navigate(path,after){
+  if(location.hash==='#'+path){after();return}
+  window.addEventListener('hashchange',()=>{if(location.hash==='#'+path)after()},{once:true})
+  location.hash=path
+}
+const adapter=(()=>{
+const groups=tracks.map(({m,units})=>({
+  title:mods[m][0],
+  items:units.map(({i,t,items})=>({
+    id:i,title:t.label,detail:'板块'+mods[m][1]+' · '+t.ids.length+' 道练习',
+    keywords:[t.clue,...t.ids.map(id=>Q[id].name),course[entryLessons[i]]?.source,examples[i]?.[0]].join(' '),
+    status:()=>level(pendingFor(t.ids).length,verified(i),trained(i),savedRead(i),six.last[i]&&!db[six.last[i]]?.show),
+    learn:()=>beginStep(items[0]),
+    practice:()=>{const id=pendingFor(t.ids)[0];if(id)oneQuestion(id);else openPractice(i)}
+  }))
+}))
+return {
+  groups, map:'#fullLead',directoryLink:'.sixStrip .trailMeta button', pins:'.landmarks .ticket', back:()=>go('home'),
+  toolTitle:()=>({module:'章节与选题',catalog:'章节与选题',backup:'记录与备份',about:'考试范围'})[route.split('/')[0]],
+  current:()=>{
+    if(!el('.sixStrip'))return
+    const q=route.startsWith('q/')?current():null,v=db[q?.id]||{}
+    return {id:q?q.unit:lessonAt()?.i, begin:'.sixStrip .direct',step:!q?2:v.paperPending||v.show&&Array.isArray(q.ans)&&!v.rated?4:needsRetry(q.id)||v.show&&v.correctedAt?5:testOf(q.id)?6:v.show?4:3}
+  },
+  tools:()=>[['章节与选题',()=>go('module/'+chapterIndex())],['学习记录与备份',()=>go('backup')],['考试范围与资料',()=>go('about')],[db.foley?'关闭音效':'开启音效',togglePaper],['使用说明',()=>el('#helpBox').showModal()]]
+}
+
+})()
+const courseGroups=adapter.groups
+const rows=courseGroups.flatMap((g,c)=>g.items.map((item,i)=>({...item,c,i})))
+function unique(items){
+  const first=new Map()
+  for(const row of items)if(!first.has(row.id))first.set(row.id,row)
+  return [...first.values()]
+}
+const allRows=unique(rows)
+const host=document.createElement('div')
+host.id='review-shell'
+const root=host.attachShadow({mode:'open'})
+const get=id=>root.getElementById(id)
+const artwork={
+  back:'<path d="M20 12H4m7-7-7 7 7 7"/>',
+  next:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/>',
+  arrow:'<path d="m9 5 7 7-7 7"/>',down:'<path d="m6 9 6 6 6-6"/>',
+  close:'<path d="m6 6 12 12M6 18 18 6"/>',
+  search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+  subject:subject.icon
+}
+const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${artwork[k]}</svg>`
+const badge=`<span class="badge">${icon('subject')}</span>`
+const steps=['选择考点','互动讲解','独立尝试','提交核对','错因订正','换题复测']
+root.innerHTML=`<style>:host([hidden]) {display:none!important}
+:host {display:block; color:#193c36; font:16px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; font-variant-numeric:tabular-nums; --green:#116450; --muted:#596e66; --line:#dce5de; --pad:clamp(24px,3vw,60px); letter-spacing:0}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+button,a,input {color:inherit; font:inherit}
+button,a {display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;border:0;text-decoration:none;cursor:pointer;padding:0;border-radius:9px;white-space:nowrap;font-weight:620}
+button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #176bb7;outline-offset:2px}
+button:hover,a:hover {background:#eaf2ec;color:#0c5341}
+button:active {background:#d7ebdf}
+svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;flex:none}
+h2,h3,p,ol {margin:0;padding:0}
+.bar,.row,.brand,.actions,.steps,.steps li,.icons {display:flex;align-items:center}
+.bar {position:relative;z-index:30;height:68px;justify-content:space-between;padding:0 var(--pad);gap:16px;background:#fffdf6;box-shadow:0 1px 0 #2133281c,0 3px 10px #2133280a}
+.brand {gap:14px;white-space:nowrap}
+.brand>b {font-size:23px;font-weight:800;letter-spacing:.035em;display:flex;align-items:center;gap:10px}
+.badge {display:grid;place-items:center;background:var(--accent);color:white;width:37px;height:37px;border-radius:50%}
+.badge svg {width:22px;height:22px}
+#back {min-height:38px;padding:0 7px;margin-left:-7px}
+.brand::before {content:none}
+.separator {height:24px;width:1px;background:#cbd7cd}
+.sub {color:#536c62;font-size:15px;font-weight:580}
+.actions {gap:12px}
+.actions>button {min-height:40px;padding:0 13px;border-radius:22px}
+.actions #toc {background:#def0e6;color:#105e4e;padding:0 17px}
+.actions #toc:hover {background:#c9e9d9}
+#tools svg {width:16px}
+#more {position:absolute;top:58px;right:var(--pad);background:#fff;padding:7px;border-radius:14px;min-width:200px;box-shadow:0 12px 36px #12241d33;border:1px solid var(--line)}
+#more>* {display:flex;justify-content:flex-start;width:100%;padding:9px 13px;font-size:15px}
+#due {color:#9a361a;background:#fff0e2}
+#total {font-size:15px;color:#385b51;margin-right:10px}
+#total b {color:var(--green);font-size:17px}
+.steps {justify-content:center;flex:1;gap:clamp(3px,.54vw,14px);list-style:none;font-weight:570;color:#576c63;font-size:clamp(13px,1.05vw,17px)}
+.steps li {gap:.4em;white-space:nowrap;padding:7px clamp(3px,.52vw,11px);border-radius:9px}
+.steps i,.num {font:650 .94em/1 system-ui;display:grid;place-items:center;min-width:1.57em;height:1.57em;border-radius:50%;background:#edf1eb;color:#54695e}
+.steps [aria-current] {color:white;background:var(--green);font-weight:730}
+.steps [aria-current] i {background:white;color:var(--green)}
+#card {position:absolute;z-index:6;left:var(--pad);bottom:max(24px,4.2vh);width:clamp(270px,25vw,395px);background:#fffef8fa;border:2px solid white;box-shadow:0 6px 30px #00180d38,0 1px 4px #0002;border-radius:21px;padding:clamp(16px,1.55vw,24px);text-align:left}
+.row {justify-content:space-between;gap:14px}
+#card .row {gap:7px;font-size:14px}
+#chapter {text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:var(--accent);font-weight:750}
+#chapterList {gap:3px;font-size:14px;min-height:27px;padding:0 2px}
+#chapterList svg {width:15px}
+#card h2 {font-size:clamp(20px,1.58vw,26px);line-height:1.42;color:#183b35;letter-spacing:.02em;margin:14px 0 5px}
+#card p {font-size:14px;color:var(--muted);line-height:1.65}
+.main {background:var(--green);color:#fff;border-radius:10px;min-height:40px;padding:0 16px}
+.main:hover {background:#084838;color:white}
+#start {width:100%;margin:19px 0 1px;min-height:47px;font-size:17px;gap:10px}
+dialog {width:min(1120px,91vw);height:min(800px,88vh);padding:0;border:1px solid #fff9;border-radius:20px;color:#193c36;background:white;box-shadow:0 32px 80px #06271f40;overflow:hidden}
+dialog[open] {display:flex;flex-direction:column}
+dialog::backdrop {background:#09282178;backdrop-filter:blur(5px)}
+.heading {padding:20px 24px;background:#fffef8;border-bottom:1px solid var(--line)}
+.heading h2 {font-size:23px;display:flex;gap:11px;align-items:center}
+.heading strong {font-size:14px;font-weight:550;color:var(--muted)}
+.heading label {position:relative;margin-left:auto}
+.heading label svg {position:absolute;top:11px;left:13px;color:var(--muted)}
+input {border:1px solid #bacbc1;height:42px;width:clamp(280px,25vw,370px);border-radius:12px;padding:0 12px 0 41px;background:#fff}
+input::placeholder {color:#607268}
+#close {width:38px;height:38px}
+#close svg {width:22px;height:22px}
+.layout {flex:1;min-height:0;display:grid;grid-template-columns:24% 1fr}
+#chapters,.results {overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#chapters {background:#f4f7f3;padding:15px 12px}
+#chapters button {justify-content:space-between;gap:6px;white-space:normal;text-align:left;width:100%;padding:11px 12px;font-size:15px;margin-bottom:3px}
+#chapters small {font-size:14px;color:var(--muted);font-weight:550}
+#chapters button[aria-pressed=true] {background:#1b6553;color:white}
+#chapters button[aria-pressed=true] small {color:white}
+#chapters button:nth-child(2) {margin-bottom:14px}
+#chapters button:nth-child(2):not([aria-pressed=true]) {color:#9b4529}
+.results {padding:0 24px 18px}
+.results h3 {background:#fff;padding:19px 0 11px;font-size:17px;color:var(--green);border-bottom:2px solid #deebe3;z-index:1}
+.item {display:grid;grid-template-columns:minmax(0,1fr) 83px 92px 92px;gap:12px;align-items:center;min-height:78px;padding:8px 0;border-bottom:1px solid #e5ebe6}
+.item .name {white-space:normal;justify-content:flex-start;gap:12px;text-align:left;min-width:0;padding:5px 4px}
+.item .name small {display:block;color:var(--muted);font-weight:500;margin-top:2px;font-size:13px}
+.item .name b {overflow-wrap:anywhere;font-weight:680;line-height:1.43}
+.num {font-size:13px;min-width:27px;height:27px}
+.item button:not(.name) {font-size:15px;height:37px;min-height:0;padding:0 8px}
+.item .practice {border:1px solid #c2d7c9;color:var(--green)}
+.status {color:var(--muted);font-size:14px;text-align:center}
+.status[data-level="4"] {color:#a03c18}
+.status[data-level="5"] {color:#0b7353;font-weight:700}
+.empty {padding:45px 0;text-align:center}
+.empty button {margin-left:10px;padding:8px 12px;color:var(--green);background:#e4f4ea}
+.foot {font-size:14px;padding:12px 24px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:1240px){
+ #card {width:25vw;left:2.4vw}
+ .bar {gap:6px;padding:0 20px}
+ .bar.lesson .badge {display:none}
+ .bar.lesson .brand {gap:10px}
+ .bar.lesson .brand>b {font-size:18px}
+ .bar.lesson .actions {gap:2px}
+ .bar.lesson .actions>button,.bar.lesson .actions #toc {padding:0 9px;font-size:14px}
+ .steps {gap:1px;font-size:13px}
+ .steps li {padding:7px 4px}
+ .item {grid-template-columns:minmax(0,1fr) 68px 84px 84px;gap:8px}
+ .results {padding:0 16px 12px}
+ .heading {padding:16px 20px}
+}
+@media(prefers-reduced-motion:no-preference){dialog[open] {animation:appear .16s ease-out} @keyframes appear {from{opacity:.5;translate:0 6px}}}
+</style>
+<div class="bar" role="navigation" aria-label="学科导航">
+ <div class="brand"><a id="back"></a><i class="separator"></i><b>${badge}${subject.name}</b><span id="subtitle" class="sub">复习地图</span></div>
+ <ol class="steps" aria-label="复习步骤">${steps.map((s,i)=>`<li><i>${i+1}</i>${s}</li>`).join('')}</ol>
+ <div class="actions">
+  <span id="total"></span><button id="due"></button>
+  <button id="toc" aria-haspopup="dialog">${icon('list')}考点目录</button>
+  <button id="tools" aria-expanded="false" aria-controls="more">学科工具${icon('down')}</button>
+ </div>
+ <div id="more" hidden></div>
+</div>
+<section id="card" aria-live="polite" aria-label="本章复习">
+ <div class="row"><span id="chapter"></span><button id="chapterList" aria-haspopup="dialog"></button></div>
+ <h2 id="topic"></h2><p id="hint"></p>
+ <button id="start" class="main"></button>
+</section>
+<dialog id="catalog" aria-labelledby="caption">
+ <div class="row heading">
+  <h2 id="caption">${badge}${subject.name} · 考点目录</h2>
+  <label>${icon('search')}<input id="query" type="search" autofocus placeholder="搜索章节、考点或关键词" aria-label="搜索章节、考点或关键词"></label>
+  <button id="close" aria-label="关闭目录">${icon('close')}</button>
+ </div>
+ <div class="layout">
+  <div id="chapters" role="group" aria-label="按章节筛选"></div>
+  <div class="results" id="results"></div>
+ </div>
+ <div class="foot row"><span id="count" role="status"></span><span>${adapter.note||'复测通过按考点统计，待订正优先显示。'}</span></div>
+</dialog>`
+host.style.setProperty('--accent',subject.color)
+host.hidden=true
+document.body.prepend(host)
+const popup=get('catalog'),query=get('query'),list=get('results'),menu=get('more')
+let filter=-1,active,selected=0,last=null,prior=null,mapped=false
+const memoryKey='review:point:'+subject.name
+try{last=JSON.parse(sessionStorage.getItem(memoryKey))}catch{}
+const chapterIndex=()=>selected
+const normalizeKey=v=>String(v).normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+function showResults(restore=false){
+  const term=normalizeKey(query.value)
+  const options=rows.filter(r=>{
+    if(filter===-2&&r.status()!==4||filter>=0&&filter!==r.c)return false
+    return !term||normalizeKey([courseGroups[r.c].title,r.title,r.detail,r.keywords].join(' ')).includes(term)
+  })
+  const matches=unique(options)
+  get('count').textContent='共 '+matches.length+' 个考点'
+  const html=[]
+  let section
+  for(const r of matches){
+    if(section!==r.c){
+      section=r.c
+      html.push(`<h3>${escapeHTML(courseGroups[r.c].title)}</h3>`)
+    }
+    const status=r.status(),locked=r.locked?.(),name=escapeHTML(r.title),n=rows.indexOf(r)
+    html.push(`<div class="item" data-row="${n}">
+      <button class="name" data-open="learn"><span class="num">${String(r.i+1).padStart(2,'0')}</span><b>${name}<small>${escapeHTML(r.detail)}</small></b></button>
+      <span class="status" data-level="${status}">${labels[status]}</span>
+      <button class="main" data-open="learn" aria-label="${name}，${locked?'继续复测':'互动讲解'}">${locked?'继续复测':'互动讲解'}</button>
+      <button class="practice" data-open="practice" ${locked?'hidden':''}>${status===4?'去订正':status===2?'继续练习':status===6?'查看反馈':'直接练习'}</button>
+    </div>`)
+  }
+  list.innerHTML=html.join('')||'<p class="empty">没有匹配的考点。<button id="reset">查看全部</button></p>'
+  list.scrollTop=restore?prior?.top||0:0
+  get('chapters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.c===filter)))
+}
+function chooseFilter(c){
+  filter=c
+  query.value=''
+  showResults()
+}
+function showCatalog(c=-1,restore=false){
+  hideMenu()
+  filter=restore&&prior?prior.c:c
+  if(filter===-2&&!allRows.some(r=>r.status()===4))filter=-1
+  query.value=restore&&prior?prior.term:''
+  const button=(name,n,i)=>`<button data-c="${i}">${escapeHTML(name)}<small>${n}</small></button>`
+  get('chapters').innerHTML=button('全部考点',allRows.length,-1)+button('待订正',allRows.filter(x=>x.status()===4).length,-2)+
+    courseGroups.map((g,i)=>button(g.title,g.items.length,i)).join('')
+  if(!popup.open)popup.showModal()
+  showResults(restore)
+  get('chapters').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
+  query.focus({preventScroll:true})
+}
+get('chapters').onclick=e=>{
+  const b=e.target.closest('[data-c]')
+  if(b)chooseFilter(+b.dataset.c)
+}
+query.oninput=()=>showResults()
+list.onclick=e=>{
+  if(e.target.id==='reset'){chooseFilter(-1);query.focus();return}
+  const b=e.target.closest('[data-open]')
+  if(!b)return
+  const r=rows[+b.closest('.item').dataset.row]
+  prior={c:filter,term:query.value,top:list.scrollTop}
+  popup.close()
+  enter(r,b.dataset.open)
+}
+function enter(r,key){
+  r[key]()
+  window.scrollTo(0,0)
+}
+popup.onkeydown=e=>e.stopPropagation()
+popup.onclick=e=>{
+  if(e.target!==popup)return
+  const b=popup.getBoundingClientRect()
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)popup.close()
+}
+get('close').onclick=()=>popup.close()
+get('toc').onclick=()=>showCatalog(-1,document.body.dataset.review==='study')
+get('due').onclick=()=>showCatalog(-2)
+get('chapterList').onclick=()=>showCatalog(selected)
+get('start').onclick=()=>enter(active,active.status()===4||active.status()===2?'practice':'learn')
+function hideMenu(){
+  menu.hidden=true
+  get('tools').setAttribute('aria-expanded','false')
+}
+get('tools').onclick=()=>{
+  if(!menu.hidden)return hideMenu()
+  const items=adapter.tools()
+  if(!mapped)items.push(['返回总站',()=>location.href='../index.html'])
+  if(document.fullscreenEnabled)items.push([document.fullscreenElement?'退出全屏':'进入全屏',async()=>{
+    try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}
+  }])
+  menu.replaceChildren()
+  for(const [label,fn] of items){
+    const b=document.createElement('button')
+    b.textContent=label
+    b.onclick=()=>{hideMenu();get('tools').focus();fn()}
+    menu.append(b)
+  }
+  menu.hidden=false
+  get('tools').setAttribute('aria-expanded','true')
+}
+document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(menu)&&!e.composedPath().includes(get('tools')))hideMenu()})
+host.addEventListener('focusout',()=>queueMicrotask(()=>{if(!root.activeElement)hideMenu()}))
+root.addEventListener('keydown',e=>{if(!menu.hidden&&e.key==='Escape'){hideMenu();get('tools').focus()}})
+get('back').onclick=e=>{
+  if(mapped)return
+  e.preventDefault()
+  hideMenu()
+  adapter.back()
+}
+function drawCard(){
+  const group=courseGroups[selected]
+  const subset=rows.filter(r=>r.c===selected)
+  const saved=subset.find(r=>r.id===last?.id&&r.status()!==5)
+  active=subset.find(r=>r.status()===4)||saved||subset.find(r=>r.status()===2)||subset.find(r=>r.status()!==5)||subset[0]
+  const status=active.status()
+  get('chapter').textContent=group.title
+  get('chapter').title=group.title
+  get('chapterList').innerHTML=subset.length+' 个考点'+icon('arrow')
+  get('topic').textContent=active.title
+  get('hint').textContent=active.detail
+  const action=status===4?'去订正':active.locked?.()?'继续复测':status===2?'继续练习':status===5?'回看讲解':status||saved?'继续复习':'开始复习'
+  get('start').innerHTML=action+icon('next')
+  const due=allRows.filter(r=>r.status()===4).length
+  get('due').hidden=!due
+  get('due').textContent='待订正 '+due
+  get('total').innerHTML='复测通过 <b>'+allRows.filter(r=>r.status()===5).length+'</b> / '+allRows.length+' 个考点'
+}
+function sync(){
+  const map=el(adapter.map)
+  const point=!map&&adapter.current()
+  const tool=!map&&!point&&adapter.toolTitle?.()
+  const mode=map?'map':point?'study':tool?'tools':''
+  if(!mode){
+    host.hidden=true
+    delete document.body.dataset.review
+    if(popup.open)popup.close()
+    return
+  }
+  host.hidden=false
+  if(document.body.dataset.review!==mode){
+    document.body.dataset.review=mode
+    hideMenu()
+    mapped=!!map
+    if(!point)root.querySelectorAll('.steps li').forEach(li=>li.removeAttribute('aria-current'))
+    get('back').href=mapped?'../index.html':location.pathname
+    get('back').innerHTML=icon('back')+(mapped?'返回总站':'返回地图')
+    get('card').hidden=get('total').hidden=!mapped
+    get('subtitle').hidden=!!point
+    get('due').hidden=true
+    root.querySelector('.bar').classList.toggle('lesson',!!point)
+    root.querySelector('.steps').hidden=!point
+  }
+  if(tool){
+    get('subtitle').textContent=tool
+    return
+  }
+  if(map){
+    get('subtitle').textContent='复习地图'
+    adapter.onMap?.()
+    const pins=[...map.querySelectorAll(adapter.pins)]
+    const n=pins.findIndex(x=>x.getAttribute('aria-pressed')==='true')
+    selected=adapter.pinOrder?.[n]??Math.max(0,n)
+    drawCard()
+    return
+  }
+  const r=rows.find(x=>x.id===point.id&&(point.chapter==null||x.c===point.chapter))
+  if(r){
+    selected=r.c
+    if(last?.id!==r.id||last?.c!==r.c){
+      last={id:r.id,c:r.c}
+      try{sessionStorage.setItem(memoryKey,JSON.stringify(last))}catch{}
+    }
+  }
+  root.querySelectorAll('.steps li').forEach((li,i)=>{
+    if(point.step===i+1)li.setAttribute('aria-current','step')
+    else li.removeAttribute('aria-current')
+  })
+  // Keep the native handlers, including any special handling of partially completed work.
+  const begin=point.step===2&&point.begin&&el(point.begin)
+  if(begin&&/^(直接练习|开始整组练习|开始独立练习|进入练习|进入独立练习)/.test(begin.textContent.trim())){
+    const t=[...begin.childNodes].find(n=>n.nodeType===3&&n.data.trim())
+    if(t)t.data='开始练习'
+  }
+}
+// Chapter links in the teaching views return to the same searchable list.
+if(adapter.directoryLink)document.addEventListener('click',e=>{
+  if(document.body.dataset.review!=='study'||!e.target.closest(adapter.directoryLink))return
+  e.preventDefault()
+  e.stopPropagation()
+  showCatalog(selected)
+},true)
+const observer=new MutationObserver(sync)
+for(const mount of document.querySelectorAll('body>main,body>#app')){
+  observer.observe(mount,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current','hidden']})
+}
+sync()
+if(new URLSearchParams(location.search).get('catalog')==='1'&&mapped){
+  const u=new URL(location.href)
+  u.searchParams.delete('catalog')
+  history.replaceState(history.state,'',u)
+  showCatalog()
+}
+})()
+/* shared-review:end */
 </script><!-- Icons: Lucide
 ISC License
 

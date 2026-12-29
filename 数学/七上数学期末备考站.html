@@ -191,6 +191,103 @@ dialog::backdrop{background:#071f42a3;backdrop-filter:blur(3px)}
 .fraction{display:inline-flex!important;vertical-align:middle;flex-flow:column nowrap;text-align:center;line-height:1.18;font-size:.92em;margin:.13em .2em .24em;white-space:nowrap;min-width:.95em}
 .fraction>span{padding:0 .14em;display:block}
 .fraction>span+span{border-top:1.3px solid currentColor;padding-top:.04em}
+
+.progress>span{margin-left:7px;padding-left:12px;border-left:1px solid #adc9ee}
+.history{flex:0 0 100%;font-size:13px;color:var(--green);padding:0 0 5px}
+.count{padding:6px 10px;font-size:13px}
+.entry>a:first-child{gap:5px}
+.teach{padding-top:10px}
+.title{margin:7px 0 14px}
+.flow{display:flex;align-items:center;gap:12px;margin-bottom:17px;color:#516986;font-size:14px}
+.flow .icon{width:14px;color:#7796b8}
+.flow span{font-weight:600}
+.flow span[aria-current]{border-radius:8px;background:#deecff;color:var(--sea);padding:4px 11px}
+.card{padding:clamp(18px,1.8vw,26px)}
+.forecast{display:flex;gap:12px}
+.forecast button{flex:1;padding:10px}
+.forecast button.hit{background:#e3f9ef;color:var(--green);border-color:#42af96}
+.forecast button.wrong{background:#fff0db;color:var(--orange);border-color:#fdc68b}
+.example{margin-top:24px;border-top:1px dashed #bdcfe6;padding-top:18px}
+.smallrow{margin-top:8px}
+.learn .focus-step{margin-bottom:16px;font-size:15px}
+.twocol.solo{grid-template-columns:minmax(300px,0.85fr) 1.7fr}
+.guide .muted,.confirm{font-size:15px}
+.lanes{margin-top:18px;display:grid;gap:10px}
+.lane{border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+.lane.on{border-color:#6298eb;background:#f5faff}
+.lane-title{width:100%;min-height:39px;justify-content:space-between}
+.lane .tag{font-size:13px}
+.lane small{color:var(--green)}
+.solo .feedback p,.solo .original p{margin-top:7px}
+.solo .feedback p:first-of-type{margin-top:4px}
+.feedback p,.step,.original{overflow-wrap:anywhere}
+#practice>.diagram{max-height:140px}
+#practice .field{margin-bottom:8px}
+#practice .prompt{margin:14px 0}
+#practice .actions{margin:13px 0}
+#practice .choices label>span{padding:10px 14px}
+#practice .choices{gap:9px}
+#practice .tick{font-weight:500}
+@media(max-width:1199px){
+ .bar{gap:10px;padding:0 20px}
+ .progress{font-size:13px;padding-inline:10px}
+ .totals{gap:8px}
+ .grid{gap:13px}
+ .directory{padding-inline:14px}
+ .directory>.line{margin-inline:-14px;padding-inline:14px}
+ .entry>a:first-child{font-size:14px}
+ .entry>a:first-child b{width:18px}
+ .count{padding-inline:7px}
+}
+
+
+.slider .count{min-width:40px;background:white;border:1px solid #cedff7}
+.slider .count[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+#borrow p{margin-top:4px;font-size:15px}
+#borrow p:first-of-type{font-size:20px;font-weight:700}
+#borrow .textbtn{margin-top:7px}
+
+/* shared-review:start */
+/* Only the subject map and the normal point workflow use this shell.
+   Native papers, simulations, print views and dialogs keep their own controls. */
+body[data-review] { --bar:68px; --head:68px; --mast:68px }
+body[data-review]>header,body[data-review]>#app>header.bar,
+body[data-review=map] :is(#note,#launch,#ticket,.dock,#intro,.ocean .ticket,.openIndex,.garden .station,.garden .lookup,.allLink,.hero .all,#homePlan,.art a.pin),
+body[data-review=study] :is(.topicSteps ol,.point-rail,.teach .flow,.teach .crumbs,.course .studySteps,.content>.steps,.sixStrip .trailCount small,.point-page>.line:first-child>a:last-child,.content>.crumb>a:first-child,.content>.crumb>a:first-child+span) {
+  display:none!important
+}
+body[data-review=study] {background:#f3f6f2}
+body[data-review=study] .topicSteps {align-self:start}
+body[data-review=study] #app .topicSteps .pointFlags {margin-top:12px}
+body[data-review=study] :is(.point-rail+.point-heading,.teach .title) {margin-top:0}
+body[data-review=study] .teach .title {margin-bottom:16px}
+body[data-review=study] .sixStrip .trailCount {margin-left:auto}
+body[data-review=study] :is(#forecast .actions a.primary,.directPractice,.lessonPractice .beginPoint,.sixStrip .direct,.point-main [onclick="beginPoint()"],[data-act=ptResume],.startPractice [data-act=start]) {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:42px;padding:9px 18px;border-radius:10px;background:#116450;color:white;
+  border:1px solid #116450;box-shadow:none;font:700 16px/1.4 "PingFang SC","Microsoft YaHei",system-ui,sans-serif
+}
+body[data-review=study] :is(#forecast .actions a.primary,.directPractice,.lessonPractice .beginPoint,.sixStrip .direct,.point-main [onclick="beginPoint()"],[data-act=ptResume],.startPractice [data-act=start]):hover {background:#084838}
+body[data-review=map] .unit-pin {display:flex;gap:9px;align-items:center;border:3px solid white;color:#183951;padding-right:16px}
+body[data-review=map] .unit-pin span {min-width:2.1em;width:auto;padding:0 .5em;border-radius:22px}
+body[data-review=map] .unit-pin[aria-pressed=true] {background:#ae3542;color:white}
+body[data-review=map] .unit-pin[aria-pressed=true] span {background:white;color:#9d3557}
+body[data-review=map] .unit-pin:hover {background:#ffe4a9;color:#523813}
+body[data-review=map] .town {min-height:575px}
+@media print {#review-shell {display:none!important}}
+body[data-review=study] {min-height:100vh}
+body[data-review=study] #study {background:transparent}
+body[data-review=study] :is(.point-submit,.submitChoice,[data-act=ptSubmit],[data-act=submit],[onclick="submitQ()"],#submit) {
+  background:#116450;color:#fff;box-shadow:none;border:1px solid #116450;
+  border-radius:10px;min-height:42px;padding:9px 18px;font:700 16px/1.4 "PingFang SC","Microsoft YaHei",system-ui,sans-serif
+}
+body[data-review=study] :is(.point-submit,.submitChoice,[data-act=ptSubmit],[data-act=submit],[onclick="submitQ()"],#submit):disabled {opacity:1;color:#50665d;background:#e1eae5;border-color:#e1eae5;cursor:not-allowed}
+body[data-review=study] :is(.point-submit,.submitChoice,[data-act=ptSubmit],[data-act=submit],[onclick="submitQ()"],#submit):enabled:hover {background:#084838}
+body[data-review=study] :is(.fixNow,.btn.transfer,.advanceChoice,.correctNow,.primary.launchTrial,[data-act=ptCorrect],[data-act=ptNext],[data-act=correct],[data-act=transfer],[onclick="nextTest()"],[onclick="correctPoint()"],[data-act=again].primary,#practice a.primary[href*="/retest/"]) {
+  background:#116450;color:#fff;box-shadow:none;border:1px solid #116450;
+  border-radius:10px;min-height:42px;padding:9px 18px;font:700 16px/1.4 "PingFang SC","Microsoft YaHei",system-ui,sans-serif
+}
+/* shared-review:end */
 </style></head>
 <body>
 <header id="mast"></header>
@@ -237,7 +334,7 @@ T(0,'绝对值与大小比较','绝对值表示到原点的距离。两个负数
  F('若 |a|＝6，且 a＜0，求 −a。',6,'由 a＝−6 得 −a＝6。'),
  W('已知 |a−4|＋(b＋2)²＝0，求 |b−a|。','绝对值和平方均非负，故 a−4＝0，b＋2＝0。｜解得 a＝4，b＝−2。｜|b−a|＝|−2−4|＝6。'),
  W('数轴上点 P 到表示 −3 的点的距离是 5。写出 P 所有可能的位置，再比较它们的绝对值。','从 −3 分别向左、右走 5 个单位。｜−3−5＝−8，−3＋5＝2。｜|−8|＝8，|2|＝2，故 |−8|＞|2|。'));
-T(0,'有理数的加减','减去一个数，等于加上这个数的相反数。调换顺序时，每个数要带着它前面的符号走。','温差用较高温度减较低温度。位移与路程要区分。','temp',
+T(0,'有理数的加减','减去一个数，等于加上这个数的相反数。调换顺序时，每个数要带着它前面的符号走。','温差用较高温度减较低温度。位移与路程要区分。','change',
  '计算 −18−(−7)＋8−17。',
  '化减为加，得 −18＋7＋8＋(−17)。｜分组凑整，(−18＋8)＋(7−17)。｜原式＝−10＋(−10)＝−20。',
  C('气温从 −6 ℃ 升至 4 ℃，升高了多少摄氏度？','−10｜−2｜2｜10','D','用终温减初温，4−(−6)＝10。'),
@@ -309,7 +406,7 @@ T(2,'方程的解与等式性质','只含一个未知数、未知数的次数为
  F('若 x＝3 是方程 2x＋a＝1 的解，求 a。',-5,'代入得 6＋a＝1。'),
  W('若 x＝−1 是 4x−m＝3 的解，求 m，并检验。','把 x＝−1 代入原方程，−4−m＝3。｜−m＝7，故 m＝−7。｜左边＝−4−(−7)＝3＝右边，符合题意。'),
  W('若 x＝2 是 a(x−1)＋3＝7 的解，求 a，并检验。','代入得 a(2−1)＋3＝7。｜a＋3＝7，a＝4。｜4×(2−1)＋3＝7，左右相等。'));
-T(2,'去括号、移项与检验','先按分配律去括号，再把含未知数的项移到一边、常数项移到另一边。合并后将未知数系数化为 1。','只有从等号一边移到另一边的项才变号。系数是负数时，除法也要带符号。','balance',
+T(2,'去括号、移项与检验','先按分配律去括号，再把含未知数的项移到一边、常数项移到另一边。合并后将未知数系数化为 1。','只有从等号一边移到另一边的项才变号。系数是负数时，除法也要带符号。','transpose',
  '解方程 3(x−2)＝5x＋4。',
  '去括号，3x−6＝5x＋4。｜移项，3x−5x＝4＋6，合并得 −2x＝10。｜两边同除以 −2，得 x＝−5。代回两边都为 −21。',
  C('把 4x−7＝2x＋3 移项，正确的是哪一项？','4x−2x＝3＋7｜4x＋2x＝3＋7｜4x−2x＝3−7｜4x＋2x＝3−7','A','等式两边同减 2x，再同加 7。'),
@@ -345,7 +442,7 @@ T(3,'立体图形、视图与展开图','从上面看数占了哪些位置，从
  F('一个六棱柱有多少条棱？',18,'上、下底各 6 条棱，还有 6 条侧棱。'),
  W('如图，正方体相对两面的数字之和都是 7。已知 A、B、E 分别写 2、6、3，求 C、D、F 上的数字。','折起后 A 对 C，B 对 D，E 对 F。｜C 上写 7−2＝5，D 上写 7−6＝1。｜F 上写 7−3＝4。核对三对和均为 7。','net'),
  W('小正方体堆在两行三列的格子上，前排从左到右高 2、0、1 层，后排高 1、3、1 层。求总块数、俯视图格数和正视图格数。','总块数为 2＋1＋1＋3＋1＝8。｜从上方看，有 5 个位置放了方块，俯视图有 5 格。｜从前看三列最高为 2、3、1 层，正视图有 6 格。','heap'));
-T(3,'点、直线、射线与线段','过两点有且只有一条直线。直线向两端无限延伸，射线只有一个端点，线段有两个端点。两点之间，线段最短。','射线的第一个字母表示端点。直线 AB 和 BA 相同，射线 AB 和 BA 不同。','line',
+T(3,'点、直线、射线与线段','过两点有且只有一条直线。直线向两端无限延伸，射线只有一个端点，线段有两个端点。两点之间，线段最短。','射线的第一个字母表示端点。直线 AB 和 BA 相同，射线 AB 和 BA 不同。','ray',
  'A、B、C 依次在同一直线上，以其中两个点命名，共有几条不同的射线？',
  '以 A 为端点，射线 AB 和 AC 重合，只计一条。｜以 B 为端点有 BA、BC 两条，方向相反。｜以 C 为端点有一条，共 1＋2＋1＝4 条。',
  C('不在同一条直线上的三点，两两相连，能确定几条不同的直线？','1｜2｜3｜6','C','每一对点确定一条直线，三对点对应三条不同的直线。'),
@@ -445,6 +542,11 @@ function rays(l,rays,x=170,y=130,r=100){
  }).join('')+dot(x,y,ink,3)+txt(x,y+19,'O'),157,l);
 }
 function figure(f){
+ if(f?.letters){
+  const [u,v,w,x,y,z]=f.letters;
+  const strip=v+w+x+z;
+  return net([' '.repeat(f.top)+u,strip,' '.repeat(f.bottom)+y],'中间一行 '+[v,w,x,z].join(' ')+'，'+strip[f.top]+' 上方是 '+u+'，'+strip[f.bottom]+' 下方是 '+y);
+ }
  switch(f){
  case 'netChoice':return net(['甲乙',' 丙丁戊','  己'],'中间一行从左到右为丙、丁、戊，乙在丙上方，甲在乙左侧，己在丁下方');
  case 'net':return net([' E','ABCD',' F'],'中间一行 A B C D，B 上方是 E，下方是 F');
@@ -455,34 +557,49 @@ function figure(f){
  }
 }
 const control={
+ change:['终温（℃）',1,8,5],transpose:['移项步骤',0,3,0],ray:['方向',0,1,1],
  axis:['点 B 到原点的距离',1,8,3],temp:['相对 0 ℃ 的变化',-8,8,-3],sign:['负因数的个数',0,4,3],power:['指数 n',1,6,2],
  sci:['小数点向右移几位',1,8,6],cost:['租用小时数',1,9,3],terms:['x 的指数',1,5,2],like:['第二项的系数',-6,6,-2],expand:['括号前的乘数',-4,4,-2],
  balance:['每个 x 的质量',1,7,2],denom:['给等式两边同乘',1,6,3],move:['从甲调往乙的人数',0,24,6],net:['选一个面找它的对面',0,5,0],
- line:['点 C 的位置',1,11,8],clock:['2 点过几分钟',0,59,20],angle:['∠AOC 的度数',10,110,40],supplement:['锐角的度数',1,89,42],
- ratio:['工作人数',2,12,8],match:['正方形个数',1,8,4],motion:['运动时间（秒）',0,6,2],rotate:['OP 转过的度数',0,120,35],rule:['左边的数 a',-5,5,3]
+ line:['点 C 的位置',1,11,8],clock:['2 点过几分钟',0,59,20],angle:['∠AOC 的度数',10,90,40],supplement:['锐角的度数',10,40,28],
+ ratio:['工作人数',2,12,8],match:['正方形个数',1,4,3],motion:['运动时间（秒）',0,6,2],rotate:['OP 转过的度数',0,120,35],rule:['左边的数 a',-5,5,3]
 };
 function axisChart(a,b,pa='A',pb='B'){
  let u=200+20*a,v=200+20*b;
  return graph(line(10,74,390,74)+pathD('M382 69L390 74L382 79')+repeat(19,i=>line(20+i*20,74,20+i*20,i===9?61:68)+txt(20+i*20,96,i-9,ink,12))+
  pathD('M'+u+' 55V44H'+v+'V55',green)+txt((u+v)/2,22,'距离 '+Math.abs(a-b),green)+dot(u,74,orange,7)+dot(v,74,blue,7)+(u===v?txt(u,61,pa+'、'+pb):txt(u,61,pa,orange)+txt(v,61,pb,blue)),109,'数轴两点分别表示 '+a+' 和 '+b);
 }
-function labResult(key,v){
+function labResult(key,v,extra){
  const formula=(a,b='')=>'<div class="formula">'+a+'</div><div class="read">'+b+'</div>';
  const pic=(a,b)=>a+'<div class="read">'+b+'</div>';
  const term=n=>n<0?'('+n+')':n;
  switch(key){
+ case 'change':{
+  const start=extra??-4;
+  return pic(axisChart(start,v,'初','终'),'升高了 '+v+'−'+term(start)+'＝'+(v-start)+' ℃。终温减初温，减去负数要变成加。');
+ }
+ case 'transpose':return formula(['5x＋3＝2x＋12','5x＋3−2x＝2x＋12−2x','3x＋3−3＝12−3','3x＝9，x＝3'][v],
+  ['把含 x 的项留在左边，常数留在右边。','两边同时减去 2x，左边出现 −2x，右边的 2x 消去。','两边再同时减去 3，左侧的常数消去。','两边同除以 3。代回原式，等号两侧都是 18。'][v]);
+ case 'ray':{
+  const index=extra??1,at=100+100*index,end=v?376:24,x=end+(v?-10:10);
+  const point='PQR'[index],label=v?'右':'左';
+  const second='PQR'[index+(v?1:-1)];
+  return pic(graph(line(24,54,376,54,'#bdcfe6')+line(at,54,end,54,blue,4)+pathD('M'+x+' 46L'+end+' 54L'+x+' 62',blue,3)+
+   repeat(3,i=>dot(100+i*100,54,i===index?orange:ink)+txt(100+i*100,35,'PQR'[i])),82),
+   '端点为 '+point+'，向'+label+'延伸。'+(!second?'这一侧没有其他标记点，补一个点才能用两点命名。':index===1?'射线 '+point+second+' 与另一侧的射线端点相同、方向相反。':'射线 '+point+'Q 和 '+point+(v?'R':'P')+' 重合，第二个点只用来指明方向。'));
+ }
  case 'axis':return pic(axisChart(-v,v),'A 表示 −'+v+'，B 表示 '+v+'。AB＝'+v+'−(−'+v+')＝'+(2*v)+'。');
  case 'motion':{let a=-6+2*v,b=6-v;return pic(axisChart(a,b,'P','Q'),'P＝'+a+'，Q＝'+b+'。'+(a<b?'两点正在接近。':a===b?'两点相遇，距离为 0。':'两点已交换顺序，距离重新增大。'));}
  case 'temp':return pic(axisChart(0,v,'O','T'),v===0?'温度是 0 ℃，这是选定的基准。':'温度为 '+v+' ℃，比 0 ℃ '+(v<0?'低':'高')+Math.abs(v)+' ℃。');
  case 'sign':return formula(repeat(4,i=>(i?' × ':'')+(i<v?'(−2)':'2'))+' ＝ '+(v%2?-16:16),'负因数有 '+v+' 个，积为'+(v%2?'负':'正')+'数。');
- case 'power':return formula('(−2)<sup>'+v+'</sup> ＝ '+Math.pow(-2,v)+'　 −2<sup>'+v+'</sup> ＝ '+(-Math.pow(2,v)),v%2?'奇数次幂，两式恰好相等。':'偶数次幂，括号改变了结果的符号。');
+ case 'power':return formula('(−3)<sup>'+v+'</sup> ＝ '+Math.pow(-3,v)+'　 −3<sup>'+v+'</sup> ＝ '+(-Math.pow(3,v)),v%2?'奇数次幂，两式恰好相等。':'偶数次幂，括号改变了结果的符号。');
  case 'sci':return formula('3.2 × 10<sup>'+v+'</sup> ＝ '+(32*10**(v-1)).toLocaleString('en-US'),'移了 '+v+' 位，原数的整数部分有 '+(v+1)+' 位。');
  case 'cost':case 'move':case 'ratio':{
  const [a,b,n1,n2,max,msg]=key==='cost'?[10+3*v,5*v,'甲','乙',45,'甲收 10 元加每小时 3 元，乙每小时 5 元。']:key==='move'?[42-v,18+v,'甲','乙',45,'甲原有 42 人，乙原有 18 人。总人数始终是 60。']:[v,+(48/v).toFixed(2),'人数','天数',24,'固定工作量为 48 人天。天数＝48÷人数，图中最多保留两位小数。'];
  return pic(graph([a,b].map((n,i)=>txt(32,32+i*40,i?n2:n1)+box(64,13+i*40,n/max*276,26,i?'#ffca77':'#8bc1fe',i?orange:blue)+txt(88+n/max*276,32+i*40,n)).join(''),92),msg+(a===b?' 两者相等。':''));}
  case 'terms':return formula('−3x<sup>'+v+'</sup>y²　次数为 '+(v+2),'指数相加是 '+v+'＋2，系数始终为 −3。');
  case 'like':return formula('3x²y '+(v<0?'−':'＋')+' '+Math.abs(v)+'x²y ＝ '+(v+3===0?'0':(v+3)+'x²y'),'把系数相加，字母部分不动。系数和为 0 时整项消去。');
- case 'expand':return formula(v+'(2x − 3) ＝ '+(v===0?'0':2*v+'x '+(v>0?'−':'＋')+' '+Math.abs(3*v)),'第一项乘 2，常数项乘 −3。'+(v<0?'负数乘负数得正数。':''));
+ case 'expand':return formula(v+'(2x − 3) ＝ '+(v===0?'0':2*v+'x '+(v>0?'−':'＋')+' '+Math.abs(3*v)),'把括号前的数分别乘以 2x 和 −3。'+(v<0?'负数乘负数得正数。':''));
  case 'balance':{
  let tilt=(10-2*v-2)*-3, y1=49+tilt,y2=49-tilt;
  return pic(graph(pathD('M165 104 L200 49 L235 104Z',ink,2,'#c5d9f4')+line(69,y1,331,y2,ink,5)+dot(200,49)+line(69,y1,69,y1+32)+line(331,y2,331,y2+32)+line(18,y1+32,120,y1+32,blue,4)+line(280,y2+32,382,y2+32,orange,4)+txt(69,y1-10,'2x＋2＝'+(2*v+2),blue)+txt(331,y2-10,'10',orange),116),v===4?'天平平衡，x＝4 是 2x＋2＝10 的解。':'改变 x，让天平左右相等。');
@@ -497,15 +614,25 @@ function labResult(key,v){
  const hand=(deg,r,c,w)=>line(200,79,200+Math.sin(deg*Math.PI/180)*r,79-Math.cos(deg*Math.PI/180)*r,c,w);
  return pic(graph('<circle cx="200" cy="79" r="73" stroke="#42689d" stroke-width="2" fill="#fff"/>'+repeat(12,n=>txt(200+Math.sin(n*Math.PI/6)*60,84-Math.cos(n*Math.PI/6)*60,n||12,ink,12))+hand(a,34,blue,5)+hand(b,50,orange,3)+dot(200,79,ink,4),158),'时针转到 '+a+'°，分针转到 '+b+'°，较小夹角为 '+Math.min(d,360-d)+'°。');}
  case 'supplement':return pic(rays('一条斜射线与水平、竖直方向的夹角',[[0,'A'],[90,'B'],[180,'C'],[v,'P',orange]],200),'∠AOP＝'+v+'°。余角 ∠BOP＝'+(90-v)+'°，补角 ∠COP＝'+(180-v)+'°。');
- case 'angle':return pic(rays('角的分割',[[0,'A'],[v,'C',blue],[(120+v)/2,'D',orange],[120,'B']]),'∠AOB＝120°，OD 平分 ∠COB。∠COD＝'+(120-v)/2+'°，∠AOD＝'+(120+v)/2+'°。');
+ case 'angle':return pic(rays('角的分割',[[0,'A'],[v,'C',blue],[(100+v)/2,'D',orange],[100,'B']]),'∠AOB＝100°，OD 平分 ∠COB。∠COD＝'+(100-v)/2+'°，∠AOD＝'+(100+v)/2+'°。');
  case 'match':return pic(graph(repeat(v,i=>box(200-20*v+40*i,20,40,40,'#f6faff'))+repeat(v+1,i=>dot(200-20*v+40*i,20,orange,4)+dot(200-20*v+40*i,60,orange,4)),84),'上下各 '+v+' 根，竖着有 '+(v+1)+' 根，共 '+(3*v+1)+' 根。');
  case 'rotate':return pic(rays('旋转角',[[0,'A'],[60,'B',blue],[v,'P',orange]]),'OB 位于 60°，∠BOP＝'+Math.abs(60-v)+'°。'+(v===60?'两条射线重合。':'找一找，在哪两个位置夹角是 20°？'));
  case 'rule':return formula(v+' ◇ 2 ＝ 2 × '+term(v)+' − 2 ＝ '+(2*v-2),'换位置试试，2 ◇ '+term(v)+' ＝ '+(4-v)+'。');
  }
 }
+function labLabel(key,v){
+ return key==='net'?demoFaces[v]:key==='ray'?(v?'向右':'向左'):v;
+}
 function lab(key){
  const [label,min,max,v]=control[key];
- return '<section class="lab"><div class="line"><b>'+ico('hand')+' 动手试一试</b><span class="muted">'+(key==='axis'?'先猜间距，再拖动蓝点':'拖动滑块看变化')+'</span></div><div id="visual">'+labResult(key,v)+'</div><label class="slider"><span>'+label+'</span><input id="range" type="range" data-lab="'+key+'" min="'+min+'" max="'+max+'" value="'+v+'"><output id="value">'+(key==='net'?demoFaces[v]:v)+'</output></label></section>';
+ const extra=key==='change'?'<label class="slider">初温（℃）<input type="range" id="startTemp" min="-5" max="0" value="-4"><output id="tempValue">-4</output></label>':
+ key==='ray'?'<div class="slider">选端点 '+[...'PQR'].map((s,i)=>btn('endpoint:'+i,s,'count','aria-pressed="'+(i===1)+'"')).join('')+'</div>':'';
+ return '<section class="lab"><div class="line"><b>'+ico('hand')+' 动手试一试</b><span class="muted">'+(key==='axis'?'先猜间距，再拖动蓝点':'拖动滑块看变化')+'</span></div><div id="visual">'+labResult(key,v)+'</div>'+extra+'<label class="slider"><span>'+label+'</span><input id="range" type="range" data-lab="'+key+'" min="'+min+'" max="'+max+'" value="'+v+'"><output id="value">'+labLabel(key,v)+'</output></label></section>';
+}
+function borrow(step=0){
+ const text=['53°00′00″','52°60′00″','52°59′60″'][step];
+ const note=['要减去 26°17′38″，秒不够减，分也不够借。','1° 换成 60′，总角度不变。','1′ 换成 60″，分位剩 59′。逐位相减得 26°42′22″。'][step];
+ return '<b>度分秒借位</b><p>'+text+'</p><p>'+note+'</p>'+btn('borrow:'+(step+1)%3,['先借 1°','再借 1′','重新拆分'][step],'textbtn');
 }
 
 // 每行依次为题干、三行学生草稿、第一处错误所在行、改法。
@@ -545,7 +672,7 @@ function diagnose(i,choice=0){
  const h='<p class="prompt">'+question+'</p><p>小航写了三行解答。请点出<b>第一处</b>出错的那一行。</p>'+
  rest.slice(0,3).map((s,j)=>btn('detect:'+(j+1),'<b>'+(j+1)+'</b><span>'+s+'</span>','errorline '+(choice===j+1?(solved?'correct':'incorrect'):''))).join('')+
  (choice?'<div role="status" class="feedback '+(solved?'success':'miss')+'"><b>'+(solved?'找到了，第 '+line+' 行。':choice<line?'这一行成立。往下再看一步。':'在这之前已经出错了。回头检查依据。')+'</b>'+(solved?'<p>'+rest[4]+'</p>':'')+'</div>':'')+
- (solved?btn('close','回到练习 '+ico('arrow'),'primary'):'');
+ (solved?btn('close','回到讲解 '+ico('arrow'),'primary'):'');
  modal('找出第一处错误',h);
  if(solved&&$('#diagnose'))$('#diagnose').innerHTML=ico('check')+' 已找对错行 · 再试一次';
 }
@@ -570,6 +697,214 @@ function typeset(root){
  }
 }
 
+// 顺序与考点目录一致。预测用另一组条件，不展示正式练习。
+const previews=[
+ ['关于原点对称的两点相距 12，左点表示什么数？','−6','−12',0,'原点把线段分成等长两半。先算 12÷2，再由左侧确定负号。'],
+ ['把 −10/5 化简后，它属于哪一类？','负分数','负整数',1,'−10÷5＝−2。分子是分母的整数倍时，分数形式也能表示整数。'],
+ ['|u|＋v²＝0，能不能有一项大于 0？','能','不能',1,'两项都非负。一项为正，另一项再小也不能把和抵消为 0。'],
+ ['先向北走 7 步，再向南走 5 步。离起点多远？','2 步','12 步',0,'方向相反，净变化为 7−5＝2 步。走过的路程才是 12 步。'],
+ ['(2/5−1/3)÷(−1/15)，该给括号乘多少？','−15','15',0,'除数的倒数是 −15。分配给两项时，记得第二项本身带减号。'],
+ ['−3² 和 (−3)² 哪个更大？','一样大','(−3)²',1,'前者先平方再取相反数，得 −9。后者把负号放进底数，得 9。'],
+ ['将 4.951 精确到十分位，写成什么？','5','5.0',1,'百分位的 5 使十分位进一，保留 0 才能说明精确到十分位。'],
+ ['每盒原价 x 元，优惠 2 元后买 4 盒，应付多少？','4(x−2) 元','4x−2 元',0,'每盒都优惠，应先表示一盒的现价，再乘盒数。'],
+ ['−2a³b² 的次数是多少？','5','6',0,'把各字母指数相加，3＋2＝5。数字因数和符号不参与计算。'],
+ ['7pq² 与 −2q²p 能合并吗？','不能','能',1,'将 q²p 写成 pq²，两个字母的指数分别相同，只需合并系数。'],
+ ['把 x−y＋z 写成 x−(　)，括号里是什么？','y＋z','y−z',1,'括号外的负号会改变每一项的符号。展开 x−(y−z) 就能验算。'],
+ ['已知 t＝p＋q，化简 4p＋4q−2 需要先求 p 吗？','不需要','需要',0,'先提取 4，得到 4(p＋q)−2，再用 t 代替整个括号。'],
+ ['等式两边可以同时除以任意字母 m 吗？','可以','要先确认 m≠0',1,'当 m＝0 时除法没有意义。同除非零数才保持等式成立。'],
+ ['把 2x＋5＝x−8 中的＋5 移到右边，右边变成什么？','x−8−5','x−8＋5',0,'两边同时减去 5，左边的＋5 消失，右边也要减去 5。'],
+ ['(x−1)/5＋3＝x/2 两边同乘 10，常数 3 变成多少？','3','30',1,'同乘作用于每一项。原式变成 2(x−1)＋30＝5x。'],
+ ['新来 20 人，分给甲 x 人，乙分到多少？','20−x 人','20＋x 人',0,'新增总数是 20。两组分得的人数之和必须仍等于 20。'],
+ ['甲起价 6 元，每份 2 元，乙每份 3 元。买 6 份时谁更省？','总价一样','乙更省',0,'买 6 份时两家都收 18 元。再多买一份，甲只增加 2 元。'],
+ ['在展开图中不共边的两个面，折起后一定相对吗？','一定','不一定',1,'沿折痕转动后，原来分开的棱可以重合。先固定一个正面，再判断邻面和背面。'],
+ ['射线 PQ 与 PR 端点相同，还须满足什么才重合？','方向相同','PQ＝PR',0,'射线由端点和方向确定，选来命名的第二个点不必与端点等距。'],
+ ['从 A 依次截取 AB＝2、BC＝6，M 是 AC 中点。谁更靠近 A？','M','B',1,'AM＝(2＋6)÷2＝4，大于 AB。点序是 A、B、M、C。'],
+ ['要从 70° 连续借位到秒，怎样改写？','69°59′60″','69°60′60″',0,'先借 1° 得 60′，再从中借走 1′ 得 60″，分位还剩 59′。'],
+ ['一个 90° 角分出 20°，只平分剩余的角，每份几度？','45°','35°',1,'先找到被平分的 70°，再除以 2。整个 90° 并没有被平分。'],
+ ['一个锐角增大 8° 后仍是锐角，它的补角会怎样变？','减小 8°','增大 8°',0,'两角的和固定为 180°。一个角增大多少，另一个角就减小多少。'],
+ ['固定总价，单价变成原来的 3 倍，数量变成多少？','原来的 3 倍','原来的三分之一',1,'单价与数量的乘积不变。一个量乘 3，另一个量就要除以 3。'],
+ ['从第 1 幅图到第 9 幅图，图形增长了几次？','8 次','9 次',0,'第 1 幅是起点，新添的部分从第 2 幅才开始算。'],
+ ['两个点相遇后继续运动，原来的右点还一定在右边吗？','一定','不一定',1,'两点越过彼此后，位置差会变号。距离应取位置差的绝对值。'],
+ ['射线从 0° 转到 85°，与固定在 50° 的射线成 15°，有几个位置？','2 个','1 个',0,'在固定射线两侧分别得到 35° 与 65°，都没有超过停止角。'],
+ ['若 a○b＝a−3b，计算 (4○1)○2 应先算哪一项？','1○2','4○1',1,'先算括号内的运算，再把所得的 1 放到外层左侧，得到 1−3×2＝−5。']
+];
+// 逐一对应选择题 A、B、C、D。正确项留空，最后一项是填空时的检查方法。
+const coaching=[
+ ['−7 是带方向的差，距离不能为负。','跨过原点要合计两侧的长度，不能用 4 减 3。','','4 只量了左点到原点的一段。','先把总距离平分，左端的数要带负号。'],
+ ['别漏掉 0，它也属于非负整数。','','2.5 是正数，但不是整数。','先排除两个负数，再排除正分数。','正记录表示高于基准，实际水位要加上基准量。'],
+ ['','同为负数，2/3 的绝对值比 3/4 小，所以对应的数更大。','负数都排在 0 左侧。','把 −0.7 补写为 −0.70，再与 −0.75 比较。','先利用 a＜0 选定 a 的符号，再求相反数。'],
+ ['这是初温减终温，升温要用终温减初温。','升高量是温度之差，不能把两个温度相加。','从负温到正温，要把零下和零上两段相加。','','减去负数改成加，再把前三个数凑成 0。'],
+ ['2/3 是原数的相反数，求倒数还要交换分子和分母并保留负号。','','分子和分母已交换，原来的负号不能丢。','原数与自身相乘不等于 1。','乘除同级从左算，别把后两项先乘。'],
+ ['负数整体平方是正数，检查括号的范围。','负底数的偶次幂为正，不能得到负值。','','两个负号相消，结果是正数 4。','奇数次幂保留负号，末项的负号在平方外。'],
+ ['数值虽相等，系数 62 不满足小于 10。','','系数 0.62 小于 1，还要把小数点右移一位并调整指数。','系数已规范，但指数少了 1，数值缩小为十分之一。','精确到百分位要看千分位，再决定是否进一。'],
+ ['先减 5 再乘 3，会把 5 也乘 3。','被减数是 x 的 3 倍，减数才是 5。','','“少 5”要用减法。','负数代入要加括号，注意第二项中两个负号相消。'],
+ ['','π 是数字因数，不能算进次数。','系数包括最前面的负号。','a 的指数是 1，也要计入次数。','先对每一项分别求指数和，再取最高次数。'],
+ ['总次数相同，但 x 和 y 的指数位置互换了。','这一项缺少字母 y。','x 的指数是 1，和原项的 2 不同。','','分别比较 x、y 上的指数，再把两个未知指数相加。'],
+ ['括号里的 −c 也要变号。','','括号里的 b 前面是正号，去括号后应变负。','负号要同时作用于 b 和 −c。','只看 y 项，把外面的负系数与括号内 y 的系数相乘。'],
+ ['常数项是加 1，别把它当成减 1。','已知的差为负，提取 3 后仍要带负号。','检查 a−b 的符号以及末尾的＋1。','','先提取 2，找已知的整个式子，最后减 3。'],
+ ['两侧一个加 2、一个减 2，变化不相同。','当 c＝0 时两边都不能除以 c。','','只把右边乘 2，一般会破坏相等关系。','把 x 的值放回等式，再从两边同时减去 2x 的值。'],
+ ['','把右侧的 2x 移到左侧应变为 −2x。','左侧的 −7 移到右侧要变成＋7。','两个移项都漏了变号。','先把常数移到右边，再除以负系数 −2。'],
+ ['整个分子 x−1 都要乘 2，常数项 2 也要乘 6。','左边没有分母的常数 2 漏乘了 6。','右边的分母是 2，同乘 6 后系数为 3。','','同乘 4，保留右侧分子括号，再检验等式。'],
+ ['调出的一方要减少，调入的一方要增加。','','2 倍针对乙调后的整体，x 也要乘 2。','甲应等于乙的 2 倍，乘 2 的对象选反了。','把总数分为 1＋3 份，乙占其中 1 份。'],
+ ['速度按小时给出，分钟要先除以 60。','','20 分钟只占一小时的三分之一，不能用速度除以 5。','路程用速度乘时间，不能除以时间。','售价是标价的八成，反求标价应除以折扣。'],
+ ['丙折到左侧，甲折到背面，这两面相邻。','','戊是右面，与左面的丙相对。','己是底面，与顶面的乙相对。','分别数两底面的棱，再加两底面之间的侧棱。'],
+ ['三点不共线，不能全由一条直线穿过。','别漏掉没有公共起点的第三对点。','','AB 和 BA 是同一条直线，每对点只数一次。','每个左端点只与它右侧的点配对，避免反复计数。'],
+ ['','若 AM 等于整段，M 就在端点 B。','两段长度比为 2 比 1，分点没有平分线段。','MB 为 0 表示 M 与 B 重合。','延长线上的 C 在 B 外，先算 AC 再确认 M 的位置。'],
+ ['18′ 是 18 个六十分之一度，不能直接放在小数点后。','','检查 18 除以 60 的商，1° 包含 60′。','18′ 接近三分之一度，注意小数点的位置。','北偏东从正北量起，与正东的夹角要从 90° 中扣除。'],
+ ['题给的是半角，求整个角应加倍。','这只算了平分后的一份。','','62° 是 28° 的余角，这里没有直角条件。','OC 在内部，两个小角的和才等于大角。'],
+ ['48° 来自 90° 减原角，你求的是余角。','补角之和是 180°，检查是否用了 100°。','132° 与 42° 的和不是平角，先检查被减去的是哪个角。','','相等的两个角合起来是直角，先列 2x＝90°。'],
+ ['周长与直径的比值固定，属于正比例。','','速度固定时路程随时间同比增加。','和固定不保证积固定，可比较 1×11 和 2×10。','先求 y 与 x 的比值，再用新 x 算 y。'],
+ ['相邻两个正方形共用的边重复计数了。','五个正方形只产生四条公共边，检查是否少扣了一条。','','首个正方形有 4 根，别漏掉起始边。','第 1 张已计入，新增次数等于总张数减 1。'],
+ ['','向负方向运动，位置随时间减少。','把起点与移动量的位置颠倒了。','起点是正 3，不要给起点添负号。','相向运动时两点间的距离每秒减少两者速度之和。'],
+ ['检查时间是否用了完整的 15 秒。','角速度是每秒 6°，检查是否按 5° 算了。','','转过的角度为每秒转角乘秒数，代回检查所用时间。','固定射线两侧各找一个候选，再检查终止角。'],
+ ['先乘左数再减右数，不能直接把两数相加或交换位置。','','负的左数乘 2 后再减正数，结果应比原来更小。','先把 −3 加括号代入左边，再减去右边的 4。','未知数在右边，要乘 3。先移去左数，再同除以 3。']
+];
+
+// 每条原题路径有六组独立新条件。n 为 0 至 5，同一组题从不循环计为新题。
+const rounds=6;
+function transfer(i,k,n){
+ // 两道原题若练同一技能，分配不同取值，避免两条路径出现同一复测题。
+ const offset=(k===0&&i===1)||(k===3&&![3,17,18,19,20,21,24,25,28].includes(i+1))?6:0;
+ const a=5+n+offset,b=2+n+offset,c=12+n+offset,d=20+n+offset;
+ const calc=(text,value,why)=>F(text,value,why);
+ switch(i+1){
+ case 1:
+  if(k===0)return calc(`数轴上两点分别表示 −${a} 和 8，求两点的距离。`,a+8,`右边减左边，8−(−${a})＝${a+8}。`);
+  if(k===1)return calc(`两点关于原点对称，相距 ${2*c}，写出左边的点表示的数。`,-c,`每点离原点 ${c}，左点为 −${c}。`);
+  return W(`数轴上 A、B 分别表示 −${c}、${c}。P 在 B 左侧 ${a+2*n} 个单位处，求 P 表示的数和 AP。`,`向左要减，P 表示 ${c}−${a+2*n}＝${7-2*n}。｜点序为 A、P、B。｜AP＝(${7-2*n})−(−${c})＝${7-2*n+c}。`);
+ case 2:
+  if(k===1||k===3)return calc(`把每箱 ${d} kg 记作 0，两箱记录为 −0.4 kg 和＋1.2 kg，两箱共重多少千克？`,2*d+0.8,`标准总量为 ${2*d} kg，净增加 1.2−0.4＝0.8 kg，共 ${2*d+0.8} kg。`);
+  return W(`将 0、−${2*a}/2、${a}.5、−1/3、${c} 分成整数和分数，并写出其中所有非正整数。`,`先化简 −${2*a}/2＝−${a}。｜整数为 0、−${a}、${c}，分数为 ${a}.5、−1/3。｜非正整数为 −${a}、0。`);
+ case 3:
+  if(k===0)return calc(`比较 −${a}/10、−${a+1}/10 和 0，填最小的数。`,-(a+1)/10,`同为负数，绝对值大者小，最小的是 −${a+1}/10。`);
+  if(k===1)return calc(`|p|＝${c} 且 p＞0，求 −p。`,-c,`正数的绝对值是本身，所以 −p＝−${c}。`);
+  if(k===3)return W(`数轴上到 −${a} 的距离为 ${a+3} 的点有哪几个？比较它们的绝对值。`,`两侧都要考虑。｜位置分别为 −${2*a+3} 和 3。｜${2*a+3}＞3，所以左边点的绝对值更大。`);
+  return W(`已知 (p−${a})²＋|q＋${b}|＝0，求 |p−q|。`,`两项非负，和为 0，各项必须为 0。｜p＝${a}，q＝−${b}。｜|p−q|＝|${a}−(−${b})|＝${a+b}。`);
+ case 4:
+  if(k===0)return calc(`凌晨 −${a} ℃，中午 9 ℃，升高多少摄氏度？`,a+9,`9−(−${a})＝${a+9}。`);
+  if(k===1)return calc(`计算 −${a}.5−(−3)＋0.5−2。`,1-a,`减负数变加，两个半单位抵消，−${a}＋3−2＝${1-a}。`);
+  return W(`小船向下游为正，航程依次记录为 ＋${a}、−${d}、＋${4+n} 千米。最后在哪里？路程是多少？`,`位移＝${a}−${d}＋${4+n}＝−${11-n} 千米。｜在出发点上游 ${11-n} 千米。｜路程＝${a}＋${d}＋${4+n}＝${a+d+4+n} 千米。`);
+ case 5:
+  if(k===0)return calc(`写出 −${a}/${a+1} 的倒数。`,-(a+1)/a,`保留负号，交换分子、分母，得 −${a+1}/${a}。`);
+  if(k===1)return calc(`计算 (−${3*a})÷(−3)×(−4)。`,-4*a,`先除得 ${a}，再乘 −4，得 −${4*a}。`);
+  if(k===3)return W(`用简便方法计算 (1/2−1/3＋1/4)÷(−1/${12*a})。`,`除以分数改为乘它的倒数 −${12*a}。｜分配后得 −${6*a}＋${4*a}−${3*a}。｜合计 −${5*a}。`);
+  return W(`用分配律计算 (−${12*a})×(1/3−1/4＋1/6)。`,`把 −${12*a} 乘到三个带符号的项上。｜得 −${4*a}＋${3*a}−${2*a}。｜相加得 −${3*a}。`);
+ case 6:
+  if(k===0)return calc(`计算 −${a}²。`,-a*a,`平方的底数是 ${a}，负号在平方外，结果为 −${a*a}。`);
+  if(k===1)return calc(`计算 (−1)${['¹¹','¹²','¹³','¹⁴','¹⁵','¹⁶'][n]}＋|−${c}|−3²。`,c-9+(n%2?1:-1),`先算幂，得 ${n%2?1:-1}＋${c}−9＝${c-9+(n%2?1:-1)}。`);
+  return W(`计算 −${a}²＋(−2)³×[3−(−6)÷2]。`,`先算乘方，−${a}²＝−${a*a}，(−2)³＝−8。｜中括号内为 3−(−3)＝6。｜原式＝−${a*a}−48＝−${a*a+48}。`);
+ case 7:
+  if(k===0)return W(`把 ${32+n} 500 000 写成规范的科学记数法。`,`系数应在 1 和 10 之间，取 ${(32.5+n)/10}。｜小数点左移 7 位，写成 ${(32.5+n)/10}×10⁷。`);
+  if(k===1)return calc(`把 ${a}.263 精确到百分位。`,a+.26,`千分位的 3 小于 5，得 ${a}.26。`);
+  return W(`某地人口为 ${d} 968 000。先用科学记数法表示，再精确到十万位并用科学记数法写出近似数。`,`原数为 ${((d*1000+968)/10000).toFixed(4)}×10⁷。｜万位是 6，十万位向前进一，得 ${d+1} 000 000。｜写为 ${((d+1)/10).toFixed(2)}×10⁷，末尾的 0 表示精确到十万位，不能省略。`);
+ case 8:
+  if(k===0)return calc(`比 x 的 ${a} 倍少 4 的数，在 x＝3 时是多少？`,3*a-4,`列式为 ${a}x−4，代入得 ${3*a-4}。`);
+  if(k===1)return calc(`当 a＝−${b}，b＝2 时，求 a²−ab。`,b*b+2*b,`(−${b})²−(−${b})×2＝${b*b+2*b}。`);
+  return W(`一本书 x 元，一本练习册比书便宜 ${a} 元。买 2 本书和 3 本练习册，列式并求 x＝18 时的总价。`,`每本练习册 (x−${a}) 元。｜总价为 2x＋3(x−${a})＝5x−${3*a} 元。｜代入 18 得 ${90-3*a} 元。`);
+ case 9:
+  if(k===0)return W(`指出 −${a}πx²y³ 的系数与次数。`,`π 是常数，系数为 −${a}π。｜次数为 2＋3＝5。`);
+  if(k===1)return calc(`多项式 x²y＋${a}xy${['³','⁴','⁵','⁶','⁷','⁸'][n]}−1 的次数是多少？`,n+4,`第二项次数为 1＋${n+3}＝${n+4}，取各项最高次数。`);
+  return W(`写出 −${a}m²p＋mp−2 的各项系数、各项次数和多项式次数，并求 m＝−2，p＝1 时的值。`,`各项系数依次为 −${a}、1、−2。｜各项次数为 3、2、0，最高次数为 3。｜代入得 −${a}×4−2−2＝−${4*a+4}。`);
+ case 10:
+  if(k===0)return W(`在 ${a}b²a、−${b}a²b、3ab 中找出与 −8ab² 同类的项，说明理由。`,`把 ${a}b²a 写成 ${a}ab²。｜a、b 的指数分别为 1、2，只有第一项符合。`);
+  if(k===1)return calc(`若 xᵐy² 和 ${a}x${['²','³','⁴','⁵','⁶','⁷'][n]}yᵖ 同类，求 m＋p。`,b+2,`对应指数相等，m＝${b}，p＝2，和为 ${b+2}。`);
+  return W(`化简 ${a}xy−3x²＋2yx−${a+2}xy＋x²＋${c}。`,`yx＝xy，将同类项归组。｜xy 系数为 ${a}＋2−${a+2}＝0，x² 系数为 −2。｜零系数项消去，结果为 −2x²＋${c}。`);
+ case 11:
+  if(k===0)return W(`去括号并合并 ${a}m−(2m−p)。`,`负号作用于两项，得到 ${a}m−2m＋p。｜合并为 ${a-2}m＋p。`);
+  if(k===1)return calc(`−${a}(4x−3y−1) 展开后，y 的系数是多少？`,3*a,`两个负数相乘，(−${a})×(−3)＝${3*a}。`);
+  return W(`化简 ${c}x−[3x−2(x−${a})]，再把结果写成减去一个括号的形式。`,`中括号内为 3x−2x＋${2*a}＝x＋${2*a}。｜去括号合并得 ${c-1}x−${2*a}。｜例如可写为 ${c}x−(x＋${2*a})，展开验算一致即可。`);
+ case 12:
+  if(k===0)return calc(`若 u−v＝−${a}，求 4u−4v＋3。`,3-4*a,`4(u−v)＋3＝−${4*a}＋3＝${3-4*a}。`);
+  if(k===1)return calc(`若 y²−3y＝${a}，求 3y²−9y−2。`,3*a-2,`3(y²−3y)−2＝${3*a-2}。`);
+  if(k===3)return W(`若 m−2n＝−${b}，求 3(m＋n)−(m＋7n−${a}) 的值。`,`展开为 3m＋3n−m−7n＋${a}。｜合并并提取整体，得 2(m−2n)＋${a}。｜代入得 2×(−${b})＋${a}＝${a-2*b}。`);
+  return W(`已知 A＝2x²＋${a}y，B＝x²−2y＋3，化简 A−2B，再求 y＝−2 时的值。`,`代入得 2x²＋${a}y−2(x²−2y＋3)。｜合并为 ${a+4}y−6。｜代入 y＝−2，得 −${2*(a+4)+6}。`);
+ case 13:
+  if(k===0)return W(`若 mu＝mv，能否直接判定 ${a}u＝${a}v？说明条件并举反例。`,`m≠0 时可同除以 m，再同乘 ${a}。｜m＝0 时不能保证。例如 u＝1、v＝2，原式成立但 ${a}≠${2*a}。`);
+  if(k===1)return calc(`x＝−${a} 是 3x＋p＝4 的解，求 p。`,4+3*a,`−${3*a}＋p＝4，故 p＝${4+3*a}。`);
+  return W(`已知 x＝−2 是 3x−m＝${a} 的解，求 m 并检验。`,`代入得 −6−m＝${a}。｜−m＝${6+a}，故 m＝−${6+a}。｜检验 −6−(−${6+a})＝${a}。`);
+ case 14:
+  if(k===0)return W(`将 ${a}x−4＝2x＋${b} 的未知数项移至左边、常数项移至右边，并合并。`,`移项得 ${a}x−2x＝${b}＋4。｜合并得 ${a-2}x＝${b+4}。`);
+  if(k===1)return calc(`解方程 7−3x＝${7+3*a}。`,-a,`−3x＝${3*a}，除以 −3 得 x＝−${a}。`);
+  return W(`解方程 2(x＋${a})＝3(x−1)＋4，并检验。`,`2x＋${2*a}＝3x＋1。｜移项合并得 −x＝1−${2*a}，x＝${2*a-1}。｜代回原方程，两边都等于 ${6*a-2}。`);
+ case 15:
+  if(k===0)return W(`方程 (x−${a})/4＋3＝x/6，两边同乘 12 后得到什么？`,`左侧两项都要乘 12，得到 3(x−${a})＋36。｜右侧为 2x，故 3(x−${a})＋36＝2x。`);
+  if(k===1)return calc(`求 (x＋${a})/6＝(x−1)/3 的解。`,a+2,`同乘 6 得 x＋${a}＝2(x−1)，解得 x＝${a+2}。`);
+  return W(`解方程 2−(x−${a})/4＝(x＋1)/6。`,`同乘 12 得 24−3(x−${a})＝2(x＋1)。｜去括号得 24−3x＋${3*a}＝2x＋2。｜5x＝${22+3*a}，x＝${22+3*a}/5。`);
+ case 16:
+  if(k===0)return W(`甲有 ${7*c} 本书，乙有 ${c} 本。甲给乙 x 本后甲是乙的 3 倍，列方程。`,`调后甲剩 ${7*c}−x 本，乙有 ${c}＋x 本。｜方程为 ${7*c}−x＝3(${c}＋x)。`);
+  if(k===1)return calc(`分配后两箱共 ${5*c} 个球，甲箱是乙箱的 4 倍。乙箱有几个球？`,c,`共 5 份，每份 ${5*c}÷5＝${c} 个。`);
+  if(k===3)return W(`甲架有 ${5*a} 本书，乙架有 ${a} 本。从甲移几本到乙后，甲是乙的 2 倍？`,`设移 x 本。甲剩 ${5*a}−x 本，乙有 ${a}＋x 本。｜${5*a}−x＝2(${a}＋x)。｜3x＝${3*a}，x＝${a}。｜移后甲 ${4*a} 本，乙 ${2*a} 本，符合。`);
+  return W(`甲、乙现有 20 人和 10 人，新增 ${3*b} 人。要使甲最终为乙的 2 倍，分别应给两组分多少人？`,`设甲分 x 人，乙分 ${3*b}−x 人。｜20＋x＝2(10＋${3*b}−x)。｜3x＝${6*b}，甲分 ${2*b} 人，乙分 ${b} 人。｜核对 ${20+2*b}＝2×${10+b}。`);
+ case 17:
+  if(k===0)return calc(`以每小时 ${3*c} 千米的速度骑行 20 分钟，行程为几千米？`,c,`20 分钟＝1/3 小时，路程为 ${3*c}÷3＝${c} 千米。`);
+  if(k===1)return calc(`某书打七折后卖 ${7*a} 元，原价多少元？`,10*a,`0.7x＝${7*a}，所以 x＝${10*a}。`);
+  if(k===3)return calc(`小甲每小时走 3 千米，先走 ${2*a} 分钟。小乙从同地同向以每小时 9 千米追赶，几分钟后追上？`,a,`速度差是甲速的 2 倍，追赶时间为领先时间的一半，即 ${a} 分钟。`);
+  return W(`甲店定制徽章收设计费 ${2*c} 元，另收每枚 3 元。乙店每枚 5 元。订多少枚两家同价？分别订 ${c-3} 枚、${c+4} 枚时，选哪家各省多少元？`,`设订 x 枚，甲收 ${2*c}＋3x 元，乙收 5x 元。｜同价时 ${2*c}＋3x＝5x，x＝${c}。｜订 ${c-3} 枚，甲 ${5*c-9} 元、乙 ${5*c-15} 元，乙省 6 元。｜订 ${c+4} 枚，甲 ${5*c+12} 元、乙 ${5*c+20} 元，甲省 8 元。`);
+ case 18:{
+  if(k===1)return calc(`一个 ${n+7} 棱柱共有多少条棱？`,3*(n+7),`两底共有 ${2*(n+7)} 条棱，再加 ${n+7} 条侧棱。`);
+  if(k===3)return W(`两排小方块，后排高度为 ${a}、2、0，前排为 1、0、3。求总块数、俯视图和正视图格数。`,`共有 ${a}＋2＋1＋3＝${a+6} 块。｜四个位置非空，俯视图有 4 格。｜三列最高为 ${a}、2、3，正视图有 ${a+5} 格。`);
+  const letters=k===0?['ABCXZY','甲乙丁丙戊己','KVLHGF','WQPRST','BQRKLF','丁甲戊己丙乙'][n]:['JKLMNP','VWXZHY','丙辛庚丁甲乙','FGHKLM','甲丙戊乙丁己','RSTUVZ'][n];
+  const [u,v,w,x,y,z]=letters,fig={letters,top:[0,1,2,3,1,0][n],bottom:[2,3,1,0,2,3][n]};
+  if(k===0)return W(`把图折成正方体，哪一面与 ${u} 面相对？说说折叠顺序。`,`以 ${w} 为正面，${v}、${x} 分别折成左面和右面。｜横排围成四个侧面。上方的 ${u}、下方的 ${y} 折成顶、底两面。答案为 ${y} 面。`,fig);
+  return W(`如图，折成正方体后每对相对面上的数之和均为 ${c}。${v}、${w}、${u} 面分别写 4、1、3，求 ${x}、${z}、${y} 面上的数。`,`以 ${w} 面为正面，${v} 与 ${x} 相对，${w} 与 ${z} 相对，${u} 与 ${y} 相对。｜${x} 面写 ${c}−4＝${c-4}，${z} 面写 ${c}−1＝${c-1}。｜${y} 面写 ${c}−3＝${c-3}，三对和都为 ${c}。`,fig);
+ }
+ case 19:
+  if(k===0||k===1){
+   const count=a+(k?2:0);
+   return calc(`${count} 个不同的点${k?'都在同一直线上':'中任意三点不共线'}，两两确定多少条不同的${k?'线段':'直线'}？`,count*(count-1)/2,`每个点与其余 ${count-1} 个点配对，每一对重复计算两次，共 ${count}×${count-1}÷2＝${count*(count-1)/2} 条。`);
+  }
+  if(k===3)return calc(`有 ${a} 个不同的点在同一条直线上，以其中两点命名的不同射线共几条？`,2*a-2,`两端各 1 条，中间各 2 条，共 2＋2×${a-2}＝${2*a-2} 条。`);
+  {const [p,r,s,t]=['PQRS','KLMN','EFGH','UVWX','MNPQ','WXYZ'][n];
+  if(n%2)return W(`画不共线的 ${p}、${r}、${s}，作直线 ${p}${s}、线段 ${r}${s}、射线 ${r}${p}。在 ${r}、${p} 之间取 ${t}，可补点。写出与射线 ${r}${p} 重合及反向的射线。`,`分清直线双向延伸、线段两端有界、射线从 ${r} 出发。｜点序为 ${r}、${t}、${p}。｜射线 ${r}${t} 与 ${r}${p} 重合。在 ${r} 的另一侧补点 H，射线 ${r}H 与 ${r}${p} 反向。`);
+  return W(`画不共线的 ${p}、${r}、${s}，作直线 ${p}${s}、线段 ${r}${s}、射线 ${r}${p}。在射线 ${r}${p} 上取点 ${t}，使 ${p} 位于 ${r}、${t} 之间。比较射线 ${r}${t}、${r}${p}、${p}${t}，哪两条重合？`,`直线双向延伸，线段保留端点，射线从 ${r} 出发。｜点序为 ${r}、${p}、${t}。｜${r}${t} 与 ${r}${p} 同端点同方向，二者重合。${p}${t} 起点不同。`);}
+ case 20:
+  if(k===0)return calc(`M 在线段 AB 上，AB＝${2*c} cm。要使 M 成为中点，AM 应为多少厘米？`,c,`AM＝MB＝AB÷2＝${c} cm。`);
+  if(k===1)return calc(`AB＝${2*c}，将 AB 延长至 C，BC＝4。M 是 AC 的中点，求 BM。`,c-2,`点序 A、M、B、C，BM＝${2*c}−${c+2}＝${c-2}。`);
+  if(k===3)return W(`给定 a＝3 cm、b＝${c} cm，用尺规作 AB＝b−a，再让 C 在 AB 延长线上，BC＝2AB，求 AC。`,`先截取 AD＝b，在 AD 上从 D 往回截取 DB＝a。｜从 B 沿原方向再截两个 AB，保留弧线。｜AC＝3(b−a)＝${3*(c-3)} cm。`);
+  return W(`给定线段 a＝${a} cm、b＝${a+6+2*n} cm。用尺规在射线上依次截取 AB＝a、BC＝b，保留痕迹。M 为 AC 中点，求 AM、BM。`,`以 A 为圆心截出 AB，再以 B 为圆心向前截出 BC，保留弧线。｜AC＝${2*a+6+2*n} cm，AM＝${a+3+n} cm。｜点序 A、B、M、C，BM＝${a+3+n}−${a}＝${3+n} cm。`);
+ case 21:
+  if(k===0)return calc(`将 ${d}°${6*b}′ 换成度。`,d+b/10,`${6*b}′＝${6*b}÷60°＝0.${b}°，合计 ${d}.${b}°。`);
+  if(k===1)return calc(`从 O 看，P 在北偏东 ${d}°，Q 在正东方，∠POQ 是多少度？`,90-d,`从正北到正东有 90°，相减得 ${90-d}°。`);
+  if(k===3)return W(`画出北偏西 ${d}° 和北偏东 32° 的方向，求夹角和第一条射线与正西的夹角。`,`从正北分别向两侧量角。｜夹角为 ${d}°＋32°＝${d+32}°。｜与正西相差 90°−${d}°＝${90-d}°。`);
+  return W(`计算 ${60+n*5}°−${19+n}°${8+n}′${45-n}″，写出两次借位的过程。`,`借 1°，把被减数写成 ${59+n*5}°60′。｜再借 1′，写成 ${59+n*5}°59′60″。｜逐位相减，得 ${40+4*n}°${51-n}′${15+n}″。`);
+ case 22:
+  if(k===0)return calc(`OM 平分 ∠AOB，∠BOM＝${c}°。∠AOB 是多少度？`,2*c,`大角由两个相等的小角组成，得 ${2*c}°。`);
+  if(k===1)return calc(`OC 在 ∠AOB 内，∠AOB＝96°，∠AOC＝${d}°。∠COB 是多少度？`,96-d,`相邻角没有重叠，96−${d}＝${96-d}。`);
+  return W(`OC 在 ${130+2*n}° 的 ∠AOB 内，∠AOC＝${2*d}°。OM、ON 分别平分 ∠AOC、∠COB，求 ∠CON、∠MON。`,`∠COB＝${130+2*n}°−${2*d}°＝${130+2*n-2*d}°。｜∠CON＝${65+n-d}°，∠MOC＝${d}°。｜∠MON＝${d}°＋${65+n-d}°＝${65+n}°。`);
+ case 23:
+  if(k===0)return calc(`求 ${60+b}° 的补角，填度数。`,120-b,`180°−${60+b}°＝${120-b}°。`);
+  if(k===1)return calc(`一个锐角比它的余角大 ${2*b}°，求这个角的度数。`,45+b,`两个角的和为 90°，较大角为 (90＋${2*b})÷2＝${45+b} 度。`);
+  if(k===3){
+   const factor=[3,6,7,10,11,16][n],complement=90/(factor-1);
+   return W(`一个锐角的补角是它的余角的 ${factor} 倍。求这个锐角，并检验倍数关系。`,`设余角为 x°，则补角是 (x＋90)°。｜x＋90＝${factor}x，解得 x＝${complement}。｜原角为 ${90-complement}°。补角 ${90+complement}° 除以余角 ${complement}°，商为 ${factor}。`);
+  }
+  return W(`某锐角的补角比它的 3 倍大 ${4*b}°。求锐角、余角，并检验。`,`设锐角为 x°，180−x＝3x＋${4*b}。｜4x＝${180-4*b}，x＝${45-b}。｜余角为 ${45+b}°。补角 ${135+b}°＝3×${45-b}°＋${4*b}°。`);
+ case 24:
+  if(k===0)return W(`有两组正变量分别满足 xy＝${c}、x＋y＝${c}。哪组是反比例？说明依据。`,`反比例要看乘积是否固定。｜第一组满足。第二组取 x＝1、2 时积分别为 ${c-1} 和 ${2*(c-2)}，并不相等。`);
+  if(k===1)return calc(`x 和 y 成正比例，x＝2 时 y＝${2*a}。当 x＝5 时 y 是多少？`,5*a,`比值为 ${a}，故 y＝5×${a}＝${5*a}。`);
+  if(k===3)return W(`账户原有 ${a} 元，每周存 4 元。余额和周数成正比例吗？用两组数据说明。`,`余额为 ${a}＋4t 元。｜第 1、2 周的余额分别为 ${a+4} 元和 ${a+8} 元。｜比值不同，不成正比例。`);
+  return W(`${a} 台同样的机器 6 小时完成一批订单。效率不变，若用 3 小时完成要几台？说明台数和时间的关系。`,`总工作量为 ${6*a} 台时。｜3x＝${6*a}，x＝${2*a} 台。｜总量不变，台数和时间的积固定，成反比例。`);
+ case 25:
+  if(k===0)return calc(`横排拼 ${c} 个正方形，相邻两格共用一边，需几根小棒？`,3*c+1,`第一个用 4 根，此后增加 ${c-1} 次，每次 3 根，合计 ${3*c+1} 根。`);
+  if(k===1)return calc(`第一排 8 个座位，往后每排多 3 个，第 ${c} 排有几个？`,8+3*(c-1),`共增加 ${c-1} 次，8＋3×${c-1}＝${8+3*(c-1)}。`);
+  if(k===3)return W(`边长 n 格的正方形纸片（n≥2），外圈格数能为 ${4*c+2*(n%2)} 吗？列式验证。`,`上下两行共 2n，两侧各 n−2。｜4n−4＝${4*c+2*(n%2)}，n＝${c+1+(n%2)/2}。｜边长格数必须是整数，${n%2?'因此不能':'符合条件，可以'}。`);
+  return W(`用小棒拼一排五边形，首个用 5 根，之后每个只与前一个共用一边。写出 n 个的用量，判断 ${4*c+1+n%2} 根能否恰好用完。`,`增加 n−1 次，每次 4 根。｜用量为 5＋4(n−1)＝4n＋1。｜令它等于 ${4*c+1+n%2}，得 n＝${c+(n%2)/4}，${n%2?'不是整数，不能恰好用完':'为正整数，能恰好用完'}。`);
+ case 26:
+  if(k===0)return W(`P 从 −${a} 沿正方向每秒走 3 个单位。写出 t 秒后的位置并算出 4 秒时的位置。`,`向右速度取正，位置为 −${a}＋3t。｜4 秒后为 ${12-a}。`);
+  if(k===1)return calc(`两点相距 ${5*a}，以每秒 1 和 4 个单位相向运动，几秒后相遇？`,a,`距离每秒缩短 5，${5*a}÷5＝${a} 秒。`);
+  return W(`P、Q 分别从 0、${3*a} 同时向右出发，速度分别为每秒 5、2 个单位，${a+1+2*(n%2)} 秒后停止。何时 PQ＝6？`,`位置为 5t 和 ${3*a}＋2t。｜追上前 ${3*a}−3t＝6，得 t＝${a-2}。｜追上后 3t−${3*a}＝6，得 t＝${a+2}。｜${n%2?'两个时刻均未超时，两个答案都保留':'后一时刻超时，只取 '+(a-2)+' 秒'}。`);
+ case 27:
+  if(k===0)return calc(`射线每秒旋转 ${b}°，18 秒转过多少度？`,18*b,`转角等于角速度乘时间，得 ${18*b}°。`);
+  if(k===1)return calc(`射线从 0° 转到 ${90+n*6}°，与固定在 75° 的射线夹角为 30° 的位置有几个？`,n<3?1:2,`候选为 45° 和 105°，最多转到 ${90+n*6}°，故有 ${n<3?1:2} 个。`);
+  return W(`OB 在 OA 逆时针 ${4*c}° 处。OP 从 OA 逆时针每秒转 4°，${c+3+4*(n%2)} 秒停止，何时 ∠BOP＝20°？`,`转角为 4t°，0≤t≤${c+3+4*(n%2)}。｜未到 OB 时 4t＝${4*c}−20，t＝${c-5}。｜越过 OB 后 4t＝${4*c}＋20，t＝${c+5}。｜${n%2?'两个时刻均在范围内，两个答案都保留':'后一时刻已超时，仅取 '+(c-5)+' 秒'}。`);
+ case 28:
+  if(k===0)return calc(`定义 a☆b＝3a−b，求 (−${a})☆2。`,-3*a-2,`3×(−${a})−2＝−${3*a+2}，不能调换位置。`);
+  if(k===1)return calc(`定义 a☆b＝a＋2b，若 4☆x＝−${2*a}，求 x。`,-a-2,`4＋2x＝−${2*a}，所以 x＝−${a+2}。`);
+  if(k===3)return W(`规定 a☆b＝|a−2b|。若 6☆x＝${2*a}，求所有 x 并检验。`,`|6−2x|＝${2*a}。｜6−2x＝±${2*a}，解得 ${3-a} 或 ${3+a}。｜代入后绝对值内分别为 ${2*a} 和 −${2*a}，都符合。`);
+  return W(`定义 p◇q＝2p−3q。先比较 3◇1 与 1◇3，再解 (x◇1)◇2＝${4*a-12} 并检验。`,`3◇1＝3，1◇3＝−7，前者大。｜x◇1＝2x−3。｜2(2x−3)−6＝${4*a-12}，得 x＝${a}。｜代回 2×${2*a-3}−6＝${4*a-12}，符合。`);
+ }
+}
+
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -591,64 +926,97 @@ function ico(name){return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 
 const btn=(a,label,cls='',attr='')=>'<button type="button" data-act="'+a+'" class="'+cls+'" '+attr+'>'+label+'</button>';
 const tag=(s,c='')=>'<span class="tag '+c+'">'+s+'</span>';
 const uid='islands:grade7:math:map';
-const db={records:{},drafts:{},checking:{},g:0,last:null,lastTab:0,detected:{}};
-let saved=true;
+// 老题的键保持不变。复测题使用独立的题号和提交记录。
+const names=['选择题','填空题','解答题','拓展题'];
+const original=q=>topics[q.i].qs[q.k];
+const trials=new Map();
+function trial(q,n){
+ const key=q.i+'-'+q.k+'-r'+n;
+ if(!trials.has(key))trials.set(key,{...transfer(q.i,q.k,n-1),key,i:q.i,k:q.k,round:n});
+ return trials.get(key);
+}
+function byKey(key){
+ if(Object.hasOwn(questions,key))return questions[key];
+ const m=/^(\d+-[0-3])-r([1-6])$/.exec(key);
+ return m&&questions[m[1]]?trial(questions[m[1]],+m[2]):null;
+}
+const db={version:2,records:{},drafts:{},checking:{},g:0,last:null,lastTab:2,lastKey:'',detected:{},seen:{},assisted:{}};
+let saved=true,canWrite=true;
 try{
- // 从旧站只读取地图中的进度与练习，不改写旧记录。
  const prev=JSON.parse(localStorage.getItem(uid)??localStorage.getItem('islands:grade7:math:v1')??'{}');
- if(islands[prev.g])db.g=prev.g;
- if(topics[prev.last])db.last=prev.last;
- if(Number.isInteger(prev.lastTab))db.lastTab=prev.lastTab;
- for(const {key,kind,steps} of Object.values(questions)){
+ if(islands[prev.g])db.g=+prev.g;
+ if(topics[prev.last])db.last=+prev.last;
+ if([0,1,2,3].includes(prev.lastTab))db.lastTab=prev.lastTab;
+ if(db.last!==null)db.lastKey=prev.version===2&&byKey(prev.lastKey)?prev.lastKey:db.last+'-'+db.lastTab;
+ const keys=new Set(['records','drafts','checking','assisted'].flatMap(k=>Object.keys(prev[k]||{})));
+ for(const key of keys){
+  const q=byKey(key);
+  if(!q||(q.round&&prev.version!==2))continue;
   const result=prev.records?.[key];
-  if(result){
-   const {ok,answer,miss,check}=result;
-   // 旧版只留最后一次结果。保留这份原稿，不推测更早的作答。
-   const last={ok,answer:answer??'',miss:miss||'',check:Array.isArray(check)?check:[]};
-   if(kind===2&&ok===false&&!last.miss&&Array.isArray(check)){
-    const j=steps.findIndex((_,index)=>!check.includes(index));
-    if(j>=0)last.miss='第 '+(j+1)+' 步 · '+steps[j];
+  if(result&&typeof result.ok==='boolean'){
+   const {ok,answer,check}=result;
+   const last={ok,answer:String(answer??''),miss:String(result.miss||''),check:Array.isArray(check)?check:[]};
+   if(q.kind===2&&!ok&&!last.miss&&Array.isArray(check)){
+    const j=q.steps.findIndex((_,index)=>!check.includes(index));
+    if(j>=0)last.miss='第 '+(j+1)+' 步 · '+q.steps[j];
    }
    db.records[key]={...last,first:result.first||{...last,legacy:true},attempts:result.attempts||1,
-    firstMiss:result.firstMiss||(kind===2&&!ok?last.miss:'')};
+    firstMiss:result.firstMiss||(q.kind===2&&!ok?last.miss:''),corrected:result.corrected===true,
+    verified:!!q.round&&ok&&result.verified===true&&result.attempts===1};
   }
-  if(prev.drafts?.[key]!=null)db.drafts[key]=prev.drafts[key];
-  if(kind===2&&Array.isArray(prev.checking?.[key]))db.checking[key]=prev.checking[key];
+  if(prev.drafts?.[key]!=null)db.drafts[key]=String(prev.drafts[key]);
+  if(q.kind===2&&Array.isArray(prev.checking?.[key]))db.checking[key]=prev.checking[key];
+  if(q.round&&typeof prev.assisted?.[key]==='boolean')db.assisted[key]=prev.assisted[key];
  }
- for(const t of topics)if(prev.detected?.[t.i])db.detected[t.i]=true;
-}catch{saved=false}
+ for(const t of topics){
+  if(prev.detected?.[t.i])db.detected[t.i]=true;
+  if(prev.seen?.[t.i])db.seen[t.i]=true;
+ }
+}catch{saved=false;canWrite=false}
 function save(){
+ if(!canWrite)return;
  try{localStorage.setItem(uid,JSON.stringify(db))}
  catch{if(saved)toast('浏览器存储不可用，进度仅在本次打开期间有效。');saved=false}
 }
 let notice;
 function toast(s){clearTimeout(notice);$('#toast').textContent=s;$('#toast').hidden=false;notice=setTimeout(()=>$('#toast').hidden=true,2800)}
 function modal(title,html){
- const d=$('#popup');d.innerHTML='<div class="line pophead"><h2 id="dialogtitle">'+title+'</h2>'+btn('close',ico('close'),'iconbtn','aria-label="关闭"')+'</div><div class="popbody">'+html+'</div>';if(!d.open)d.showModal();d.scrollTop=0;typeset(d);
+ const d=$('#popup');d.innerHTML='<div class="line pophead"><h2 id="dialogtitle">'+title+'</h2>'+btn('close',ico('close'),'iconbtn','aria-label="关闭"')+'</div><div class="popbody">'+html+'</div>';
+ if(!d.open)d.showModal();d.scrollTop=0;typeset(d);
 }
-const names=['选择题','填空题','解答题','换题重做'], record=q=>db.records[q.key],pass=q=>record(q)?.ok;
-const done=t=>t.qs.slice(2).some(pass),completed=()=>topics.filter(done).length;
-const pending=q=>record(q)?.ok===false;
-const practicePath=q=>'topic/'+q.i+'/'+q.k+'/practice';
-// 先处理解答题和变式，每个题号最多计一次。
-const priority=t=>[t.qs[2],t.qs[3],t.qs[0],t.qs[1]];
+const record=q=>db.records[q.key],pass=q=>!!record(q)?.ok,pending=q=>record(q)?.ok===false;
+const started=q=>!!(db.checking[q.key]||db.drafts[q.key]);
+const done=t=>pass(t.qs[2]),completed=()=>topics.filter(done).length;
+const group=g=>topics.filter(t=>t.g===g),groupTitle=g=>islands[g][0];
+const stat=g=>group(g).filter(done).length+' / '+group(g).length;
+const priority=t=>[t.qs[2],t.qs[0],t.qs[1],t.qs[3]];
+const historyOf=t=>Object.keys(db.records).filter(k=>k.startsWith(t.i+'-')).map(k=>db.records[k]);
+const verifiedCount=()=>Object.values(db.records).filter(r=>r.verified).length;
+const href=(r,label,cls='')=>'<a class="'+cls+'" href="#'+r+'">'+label+'</a>';
+const practicePath=q=>'topic/'+q.i+'/'+q.k+(q.round?'/retest/'+q.round:'/practice');
+const studyPath=q=>'topic/'+q.i+'/'+q.k+'/learn'+(q.round?'/'+q.round:'');
+const questionName=q=>names[q.k]+(q.round?'复测 '+q.round:'');
+function nextTrial(q){
+ for(let n=1;n<=rounds;n++){
+  const r=trial(q,n);
+  if(!pass(r))return r;
+ }
+ return null;
+}
 function corrections(list=topics){
- return list.flatMap(priority).filter(pending).sort((a,b)=>(b.kind===2)-(a.kind===2));
+ const ids=new Set(list.map(t=>t.i));
+ return Object.keys(db.records).map(byKey).filter(q=>q&&ids.has(q.i)&&pending(q))
+  .sort((a,b)=>(b.kind===2)-(a.kind===2)||a.i-b.i||a.k-b.k);
 }
 function missedStep(q){
- if(q.kind!==2||!pending(q))return '';
- const step=record(q).miss.match(/^第\s*(\d+)\s*步/)?.[1];
+ const step=q.kind===2&&pending(q)&&record(q).miss.match(/^第\s*(\d+)\s*步/)?.[1];
  return step?'第 '+step+' 步':'';
 }
 function correctionTitle(q){
  const step=missedStep(q);
- return names[q.k]+(step?' · 漏'+step:'');
+ return questionName(q)+(step?' · 漏'+step:'');
 }
-const group=g=>topics.filter(t=>t.g===g);
-const groupTitle=g=>islands[g][0];
-const stat=g=>group(g).filter(done).length+' / '+group(g).length;
-const href=(r,label,cls='')=>'<a class="'+cls+'" href="#'+r+'">'+label+'</a>';
-let route='',parts=[],current=null,tab=0,showReview=false,openStep=1,dragging=false;
+let route='',current=null,tab=2,showReview=false,openStep=0,dragging=false,studying=false,prediction=null;
 function mast(){
  const onMap=route==='home';
  const hub=onMap?'<a class="hub-back" href="../index.html">'+ico('back')+'返回总站</a>':'';
@@ -656,24 +1024,41 @@ function mast(){
  const todo=corrections(),first=todo[0];
  const fix=first?'<a class="fix-total" href="#'+practicePath(first)+'" title="先订正 '+pad(first.i+1)+' '+topics[first.i].title+' · '+correctionTitle(first)+'">'+ico('retry')+'待订正 '+todo.length+' 题'+ico('next')+'</a>':'';
  $('#mast').innerHTML='<div class="bar">'+hub+href('home',brand+'<span class="subject" aria-hidden="true">七上数学 · 期末备考</span>',onMap?'brand':'brand return-map')+
- '<div class="line totals">'+fix+'<span class="progress">'+ico('flag')+'已复习 '+completed()+' / '+topics.length+'<span> 个考点</span></span></div></div>';
+ '<div class="line totals">'+fix+'<span class="progress">'+ico('flag')+'解答通过 '+completed()+' / '+topics.length+'<span>复测通过 '+verifiedCount()+' 题</span></span></div></div>';
 }
 function render(){
+ $('#toast').hidden=true;
  if($('#popup').open)$('#popup').close();
  $('#popup').replaceChildren();
- const previous=route==='topic'?current?.i:null,oldValue=$('#range')?.value;
- current=null;showReview=false;
- parts=location.hash.slice(1).split('/');route=parts[0]||'home';
- if(!['home','catalog','topic'].includes(route)||(route==='topic'&&!topics[+parts[1]])){
-  history.replaceState(null,'','#home');
-  route='home';parts=['home'];
+ current=null;showReview=false;openStep=0;prediction=null;studying=false;dragging=false;
+ const parts=location.hash.slice(1).split('/');
+ route=parts[0]||'home';
+ if(!['home','catalog','topic'].includes(route)||(route==='topic'&&(!parts[1]||!topics[+parts[1]]))){
+  history.replaceState(null,'','#home');route='home';
  }
- const sameTopic=route==='topic'&&previous===+parts[1];
- if(!sameTopic)openStep=1;
- mast();
- const h=route==='topic'?lesson(+parts[1],+parts[2]||0):route==='catalog'?catalogPage():home();
- $('#main').innerHTML=h;typeset($('#main'));
- if(sameTopic&&oldValue!=null&&$('#range')){$('#range').value=oldValue;moveLab($('#range'))}
+ let h;
+ if(route==='topic'){
+  const t=topics[+parts[1]],base=t.qs[+parts[2]]||t.qs[2],n=+parts[4];
+  studying=parts[2]===undefined||parts[3]==='learn';
+  current=base;tab=base.k;
+  if(['learn','retest'].includes(parts[3])&&Number.isInteger(n)&&n>=1&&n<=rounds){
+   const r=trial(base,n);
+   if(record(r)||started(r)||(pass(base)&&nextTrial(base)?.key===r.key))current=r;
+   else {studying=true;history.replaceState(null,'','#'+studyPath(base))}
+  }
+  // 同一点的讲解也可从目录重进。对已打开、尚未交卷的复测统一记录提示。
+  if(current.round&&!record(current))db.assisted[current.key]??=false;
+  if(studying){
+   db.seen[t.i]=true;
+   for(const key of Object.keys(db.assisted)){
+    if(key.startsWith(t.i+'-')&&!db.records[key]&&!db.checking[key])db.assisted[key]=true;
+   }
+  }else if(db.checking[current.key])showReview='checking';
+  else if(current.round&&pass(current))showReview=true;
+  db.g=t.g;db.last=t.i;db.lastTab=tab;db.lastKey=current.key;save();
+  h=lesson(t);
+ }else h=route==='catalog'?catalogPage():home();
+ mast();$('#main').innerHTML=h;typeset($('#main'));
  if(!saved)$('#main').insertAdjacentHTML('afterbegin','<div class="warning">浏览器存储不可用，进度仅在本次打开期间有效。</div>');
  window.scrollTo(0,0);
 }
@@ -685,84 +1070,109 @@ function home(){
 }
 function catalogPage(){
  return '<section id="catalog" class="wrap"><h1>全部考点</h1>'+
- '<div class="line filter"><p>解答题占 64 分。独立完成一道解答题或变式，分步自评全对后，该考点记为已复习。</p><label class="search">'+ico('search')+'<input type="search" id="search" placeholder="搜索考点或题目" aria-label="搜索考点或题目"></label></div><div class="grid" id="grid">'+catalog('')+'</div><footer><span>北京西城 · 七年级上册　仅供个人复习</span></footer></section>';
+ '<div class="line filter"><p>点考点名先看讲解，点「直接练习」选题。解答题占 64 分，建议先动笔写过程。</p><label class="search">'+ico('search')+'<input type="search" id="search" placeholder="搜索考点或题目" aria-label="搜索考点或题目"></label></div><div class="grid" id="grid">'+catalog('')+'</div><footer>北京西城 · 七年级上册　仅供个人复习</footer></section>';
 }
 function launch(){
  const g=db.g,a=islands[g],list=group(g),last=topics[db.last],resume=last?.g===g;
- const recent=resume&&last.qs[db.lastTab];
- const draft=recent&&(db.checking[recent.key]||db.drafts[recent.key])?recent:null;
+ const recent=resume&&byKey(db.lastKey),draft=recent&&started(recent)?recent:null;
  const target=corrections(list)[0];
- const variant=resume&&pass(last.qs[2])&&!record(last.qs[3])?last.qs[3]:null;
+ const candidate=recent&&pass(recent)&&!record(recent).verified&&nextTrial(recent);
  const next=resume&&!done(last)?last:list.find(t=>!done(t))||list[0];
- const q=draft||target||variant||next.qs[2];
- let title=resume?next.title:a[1],tip=resume?'已复习 '+stat(g)+' 个考点，接着上次的进度练。':a[2];
- let info='解答题占 64 分，先写过程',action=resume?'继续集中冲刺':'开始集中冲刺';
+ let path='topic/'+next.i,title=next.title,tip=resume?'本章解答题已通过 '+stat(g)+'，继续下一个考点。':a[2];
+ let info='先看互动讲解，再独立练习',action=resume?'继续学习':'开始集中冲刺';
  if(draft){
-  title=last.title;tip=db.checking[q.key]?'已交卷，接着核对写下的每一步。':'已保存上次的草稿，接着往下写。';
-  info=(pending(q)?'待订正 · ':'')+correctionTitle(q);action=db.checking[q.key]?'继续分步自评':'继续作答';
+  title=last.title;tip=db.checking[draft.key]?'已交卷，接着核对写下的每一步。':'已保存上次的草稿，接着往下写。';
+  info=correctionTitle(draft);action=db.checking[draft.key]?'继续分步自评':'继续作答';path=practicePath(draft);
  }else if(target){
-  title=topics[q.i].title;tip='独立重做，提交后再对照原稿。';
-  info='待订正 · '+correctionTitle(q);action='去订正';
- }else if(variant){
-  title=last.title;tip='已通过解答题，换一道题试试。';
-  info='独立完成，再分步自评';action='换题重做';
+  title=topics[target.i].title;tip='独立重做，提交后再对照原稿。';
+  info='待订正 · '+correctionTitle(target);action='去订正';path=practicePath(target);
+ }else if(candidate){
+  title=last.title;tip='换一组条件，检验能否独立解题。';
+  info=names[candidate.k]+' · 新题首答通过才计入';action='换题复测';path=practicePath(candidate);
  }
- return '<div class="line">'+tag(ico(a[5])+a[0])+btn('directory:'+g,'本章 '+list.length+' 个考点 '+ico('next'),'textbtn')+'</div><h2>'+title+'</h2><p>'+tip+'</p><div class="launchinfo">'+ico('pen')+' '+info+'</div>'+href(practicePath(q),action+' '+ico('arrow'),'primary wide');
+ return '<div class="line">'+tag(ico(a[5])+a[0])+btn('directory:'+g,'本章 '+list.length+' 个考点 '+ico('next'),'textbtn')+'</div><h2>'+title+'</h2><p>'+tip+'</p><div class="launchinfo">'+ico('pen')+' '+info+'</div>'+href(path,action+' '+ico('arrow'),'primary wide');
 }
-function entry(t,inChapter=false){
- const todo=priority(t).filter(pending);
+function entry(t){
+ const todo=corrections([t]),rs=historyOf(t),won=rs.filter(r=>r.verified).length;
  const fixes=todo.length?'<div class="fixes"><span>待订正</span>'+todo.map(q=>href(practicePath(q),correctionTitle(q),'fix-link')).join('')+'</div>':'';
- const label=done(t)?ico('check')+'<span class="sr-only">已复习</span>':pad(t.i+1);
- return '<div class="entry">'+href('topic/'+t.i,'<b class="'+(done(t)?'ok':'')+'">'+label+'</b>'+t.title)+btn('set:'+t.i,inChapter?'选练习 '+ico('next'):'4 题',inChapter?'textbtn':'count')+fixes+'</div>';
+ const flags=[db.seen[t.i]?'看过':'',rs.length?'已练':'',rs.some(r=>r.corrected)?'已订正':'',done(t)?'解答通过':'',pass(t.qs[3])?'拓展通过':'',won?'复测通过 '+won+' 题':''].filter(Boolean);
+ return '<div class="entry">'+href('topic/'+t.i,'<b>'+pad(t.i+1)+'</b>'+t.title)+btn('set:'+t.i,'直接练习','count')+
+ (flags.length?'<div class="history">'+flags.join(' · ')+'</div>':'')+fixes+'</div>';
 }
 function catalog(query){
  const q=query.trim().toLowerCase();
  return islands.map(([n,,,x,y,icon],g)=>{
  const rows=group(g).filter(t=>[n,aliases[t.i],t.title,t.rule,t.trap,t.example,...t.work,...t.qs.map(q=>q.text)].join(' ').toLowerCase().includes(q));
- return rows.length?'<article class="directory"><div class="line">'+btn('directory:'+g,ico(icon)+n,'chapter')+'<small>'+stat(g)+'</small></div>'+rows.map(t=>entry(t)).join('')+'</article>':'';
+ return rows.length?'<article class="directory"><div class="line">'+btn('directory:'+g,ico(icon)+n,'chapter')+'<small>解答 '+stat(g)+'</small></div>'+rows.map(entry).join('')+'</article>':'';
  }).join('')||'<p>没有匹配的题目。试试“方程”“中点”或“动点”。</p>';
 }
 function directory(g){
- modal(ico(islands[g][5])+groupTitle(g),' <p>本章已复习 '+stat(g)+' 个考点</p>'+group(g).map(t=>entry(t,true)).join(''));
+ modal(ico(islands[g][5])+groupTitle(g),'<p>本章解答题已通过 '+stat(g)+'</p>'+group(g).map(entry).join(''));
 }
 function choose(i){
- const t=topics[i];modal(t.title,priority(t).map(q=>href(practicePath(q),'<div class="line"><b>'+correctionTitle(q)+'</b>'+status(q)+'</div><p>'+esc(q.text)+'</p>','paperlink')).join(''));
+ const t=topics[i];modal(t.title,priority(t).map(q=>href(practicePath(q),'<div class="line"><b>'+names[q.k]+'</b>'+status(q)+'</div><p>'+esc(q.text)+'</p>','paperlink')).join(''));
 }
 function status(q){
- if(db.checking[q.key])return tag(pending(q)?'待订正 · 自评中':'待自评',pending(q)?'bad':'');
+ if(db.checking[q.key])return tag('待自评');
  if(pending(q))return tag('待订正','bad');
  if(db.drafts[q.key])return tag('已暂存');
- return pass(q)?tag(q.kind===2?'自评通过':'已通过','good'):tag('未练');
+ const r=record(q);
+ if(!r)return tag('未练');
+ return tag(r.verified?'复测通过':r.corrected?'已订正':q.round?'已练':q.kind===2?'自评通过':'原题通过','good');
 }
-function lesson(i,k){
- const t=topics[i];tab=Number.isInteger(k)&&k>=0&&k<4?k:0;current=t.qs[tab];db.g=t.g;db.last=i;db.lastTab=tab;save();
- showReview=db.checking[current.key]?'checking':false;
- return '<div class="wrap teach"><div class="line crumbs"><div>'+btn('directory:'+t.g,ico(islands[t.g][5])+groupTitle(t.g)+' '+ico('down'))+'</div>'+href('catalog',ico('list')+' 全部考点','textbtn')+'</div><div class="line title"><h1><b>'+pad(i+1)+'</b>'+t.title+'</h1><div class="pager">'+(i?href('topic/'+(i-1),ico('back')+' 上一个'):'')+(i<topics.length-1?href('topic/'+(i+1),'下一个 '+ico('arrow')):'')+'</div></div>'+
- '<div class="twocol"><article class="card learn">'+teaching(t)+'</article>'+
- '<article id="practice" class="card">'+practice()+'</article></div></div>';
-}
-function independent(){return !showReview&&(!!record(current)||tab===3)}
-function teaching(t){
- if(independent()){
-  const step=missedStep(current);
-  return '<div class="solo"><h2>'+ico('pen')+(tab===3?' 独立做变式':' 独立重做')+'</h2>'+
-   (step?'<p class="focus-step">上次漏了'+step+'，这次写清这一步的依据。</p>':'')+
-   '<p>'+(current.kind===2?'先在纸上写完整过程，或直接在右侧作答。交卷后按步骤自评，只勾选自己独立写对的部分。':'重新读题，在纸上算一遍，再提交右侧的答案。')+'</p>'+
-   '<p class="muted">'+(record(current)?'提交后可对照首答。':'试着把刚才的方法用在新题里。')+'作答时已收起例题和解析。</p></div>';
- }
- return '<h2>'+ico('book')+' 方法与例题</h2><p>'+t.rule+'</p>'+lab(t.lab)+'<div class="example"><h3>例题</h3><p>'+t.example+'</p><div id="worked">'+worked(t)+'</div></div><div class="trap"><b>易错点</b> '+t.trap+'</div>'+btn('diagnose',ico(db.detected?.[t.i]?'check':'search')+(db.detected?.[t.i]?' 已找对错行 · 再试一次':' 找出第一处错误'),'plain wide','id="diagnose"');
+
+function lesson(t){
+ const q=current;
+ const nav='<div class="line crumbs"><div>'+btn('directory:'+t.g,ico(islands[t.g][5])+groupTitle(t.g)+' '+ico('down'))+'</div>'+href('catalog',ico('list')+' 全部考点','textbtn')+'</div>';
+ const pager='<div class="pager">'+(t.i?href('topic/'+(t.i-1),ico('back')+' 上一个'):'')+(t.i<topics.length-1?href('topic/'+(t.i+1),'下一个 '+ico('next')):'')+'</div>';
+ const title='<div class="line title"><h1><b>'+pad(t.i+1)+'</b>'+t.title+'</h1>'+pager+'</div>';
+ const stage=studying?0:showReview==='checking'?2:pending(q)?3:q.round?4:showReview?(record(q).corrected?3:2):1;
+ const steps=['互动讲解','独立尝试','提交核对','错因订正','换题复测'].map((s,i)=>'<span '+(i===stage?'aria-current="step"':'')+'>'+s+'</span>').join(ico('next'));
+ return '<div class="wrap teach">'+nav+title+'<div class="flow">'+steps+'</div><div class="twocol '+(studying?'':'solo')+'">'+
+ (studying?teaching(t):'<aside class="card guide">'+guide(t)+'</aside><section id="practice" class="card">'+practice(q)+'</section>')+'</div></div>';
 }
 function worked(t){
  return t.work.map((s,i)=>i<openStep?'<div class="step"><b>'+ (i+1)+'</b><span>'+s+'</span></div>':'').join('')+
  '<div class="line smallrow">'+(openStep<t.work.length?btn('step','展开下一步 '+ico('down'),'textbtn')+btn('allsteps','查看全部','light'):btn('fold','收起步骤 '+ico('up'),'textbtn'))+'</div>';
 }
-function practice(){
- const q=current,t=topics[q.i];
- return '<div class="line"><h2>'+ico('pen')+' 独立练习</h2>'+status(q)+'</div>'+
- '<div class="tabs">'+t.qs.map((s,j)=>href(practicePath(s),names[j]+(pending(s)?' !':pass(s)?' ✓':'') ,(tab===j?'active':'')+(pending(s)?' needs-fix':''))).join('')+'</div>'+
- '<div class="prompt">'+esc(q.text)+'</div>'+figure(q.fig)+
- (showReview?review(q):answerBox(q,db.drafts[q.key])+'<div class="actions">'+btn('submit',(q.kind===2?'已写完，提交并分步自评':'提交答案')+' '+ico('arrow'),'primary')+
- '</div><p class="muted hint">'+(q.kind===2?'解答题占 64 分。写清过程，分步自评全对才记为已复习。':'选择和填空用于查漏。解答题或变式分步自评全对才记为已复习。')+'</p>');
+function forecast(t){
+ const [prompt,a,b,right,why]=previews[t.i],made=prediction!==null;
+ return '<h2>'+ico('star')+' 先试一步</h2><p class="prompt">'+prompt+'</p><div class="forecast">'+[a,b].map((s,j)=>btn('predict:'+j,s,'plain '+(made&&j===right?'hit':prediction===j?'wrong':''),'aria-pressed="'+(prediction===j)+'"')).join('')+'</div>'+
+ (made?'<div role="status" class="feedback '+(prediction===right?'success':'miss')+'"><b>'+(prediction===right?'判断正确':'再想一步')+'</b><p>'+why+'</p></div>':'<p class="hint muted">选一个答案看解释。这里的预测不计入练习。</p>')+
+ '<div class="actions">'+href(practicePath(current),(pending(current)?'去订正':current.round?'继续复测':made?'开始独立练习':'直接练习')+ico('arrow'),'primary')+btn('set:'+t.i,'选择题型','textbtn')+'</div>';
+}
+function teaching(t){
+ const q=current,help=pending(q)?'<div class="focus-step"><b>'+questionName(q)+' · 回看错因</b><p>'+esc(reason(q,record(q)))+'</p></div>':'';
+ return '<section class="card learn"><h2>'+ico('book')+' 互动讲解</h2><p>'+t.rule+'</p>'+lab(t.lab)+
+ '<div class="trap"><b>易错点</b> '+t.trap+'</div>'+btn('diagnose',ico(db.detected[t.i]?'check':'search')+(db.detected[t.i]?' 已找对错行 · 再试一次':' 找出第一处错误'),'plain wide','id="diagnose"')+'</section>'+
+ '<section class="card learn">'+help+'<div id="forecast">'+forecast(t)+'</div>'+(t.lab==='clock'?'<div class="lab" id="borrow" aria-live="polite">'+borrow()+'</div>':'')+'<div class="example"><h3>分步例题</h3><p>'+t.example+'</p><div id="worked">'+worked(t)+'</div></div></section>';
+}
+function guide(t){
+ const q=current,r=record(q),step=missedStep(q);
+ const subtitle=showReview==='checking'?'只勾选原稿中写对的步骤，漏写或写错的步骤请留空。':showReview&&r.ok?
+ (r.verified?'这道新题已独立通过。可以继续下一考点，或再测一道。':nextTrial(q)?'对照原稿检查方法，再用新题独立验证。':'本题型的新题已用完，可以切换题型或考点。'):pending(q)?
+ (step?'先看'+step+'需要什么依据，再独立写一遍。':'先分析自己错在哪里，再独立算一遍。'):
+ q.round?'新题首次独立答对才计入复测。提交前回看讲解，这题就作为练习。':'解答题占 64 分，建议先练解答题。分步自评全对才计入解答通过。';
+ const lanes=priority(t).map(s=>{
+  const next=pass(s)&&nextTrial(s),tests=historyOfLane(s);
+  const label=tests?'复测通过 '+tests+' 题':'';
+  const link=next&&!(tab===s.k&&(showReview||q.round))?href(practicePath(next),pending(next)?'订正复测':started(next)?'继续复测':'换题复测','textbtn'):'';
+  return '<div class="lane '+(tab===s.k?'on':'')+'">'+href(practicePath(s),names[s.k]+status(s),'lane-title')+
+   (label||link?'<div class="line"><small>'+label+'</small>'+link+'</div>':'')+'</div>';
+ }).join('');
+ return '<div class="line"><h2>'+ico('list')+' 本点练习</h2>'+href(studyPath(q),'回看讲解','textbtn')+'</div><p class="muted">'+subtitle+'</p><div class="lanes">'+lanes+'</div>'+
+ (q.round&&!r&&db.assisted[q.key]?'<p class="focus-step">已看过提示。这题答对后请换一道新题独立复测。</p>':'');
+}
+function historyOfLane(q){
+ return Object.keys(db.records).filter(key=>key.startsWith(q.key+'-r')&&db.records[key].verified).length;
+}
+function practice(q){
+ const label=questionName(q)+(q.round?(q.kind===1?' · 填数':' · 分步作答'):'');
+ const note=q.kind===0?'提交前可改选，提交后再看错因。':q.kind===2?'核对时会保留你提交的文字，纸笔作答请保留原稿。':'请填数值，不带单位。分数用斜线输入。';
+ return '<div class="line"><h2>'+ico('pen')+' '+label+'</h2>'+status(q)+'</div><div class="prompt">'+esc(q.text)+'</div>'+figure(q.fig)+
+ (showReview?review(q):answerBox(q,db.drafts[q.key])+
+ (q.kind===2?'<label class="tick confirm"><input type="checkbox" id="written"><span>我已在纸上或上框独立写完，准备对照原稿自评</span></label>':'')+
+ '<div class="actions">'+btn('submit','提交答案 '+ico('arrow'),'primary')+(pending(q)?tag('正在订正'+(missedStep(q)?' · '+missedStep(q):''),'bad'):'')+'</div><p class="muted hint">'+note+'</p>');
 }
 function answerBox(q,value){
  const v=esc(value);
@@ -770,21 +1180,33 @@ function answerBox(q,value){
  const l='ABCD'[i];return '<label><input type="radio" name="answer" value="'+l+'" '+(v===l?'checked':'')+'><span><b>'+l+'</b>'+esc(s)+'</span></label>';
  }).join('')+'</div>';
  if(q.kind===1)return '<label class="field">填写数值<input name="answer" placeholder="可输入负数、小数或分数" autocomplete="off" value="'+v+'"></label>';
- return '<label class="field">解题过程<textarea rows="5" name="answer" placeholder="可在纸上完成，或分行写下思路、算式和结论。">'+v+'</textarea></label>';
+ return '<label class="field">解题过程<textarea rows="4" name="answer" placeholder="可在纸上完成，或分行写下思路、算式和结论。">'+v+'</textarea></label>';
+}
+function numberValue(s){
+ const a=String(s??'').trim().normalize('NFKC').replace(/[−–—]/g,'-').replace(/。$/,'');
+ if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\/[+-]?\d+)?$/.test(a))return NaN;
+ const [x,y=1]=a.split('/').map(Number);
+ return y&&Number.isFinite(y)?x/y:NaN;
 }
 function equal(q,s){
  if(q.kind===0)return s===q.answer;
- const a=String(s??'').trim().normalize('NFKC').replace(/[−–—]/g,'-').replace(/。$/,'');
- if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\/[+-]?\d+)?$/.test(a))return false;
- const [x,y=1]=a.split('/').map(Number);
- return y!==0&&Math.abs(x/y-Number(q.answer))<1e-9;
+ return Math.abs(numberValue(s)-Number(q.answer))<1e-9;
 }
 function saveResult(q,ok,answer,miss='',check=[]){
  const prev=record(q),last={ok,answer:answer??'',miss,check};
  db.records[q.key]={...last,first:prev?.first||last,attempts:(prev?.attempts||0)+1,
-  firstMiss:prev?.firstMiss||(q.kind===2?miss:'')};
+  firstMiss:prev?.firstMiss||(q.kind===2?miss:''),corrected:!!(prev?.corrected||(ok&&prev?.ok===false)),
+  verified:!!(q.round&&ok&&!prev&&!db.assisted[q.key])};
+ delete db.assisted[q.key];
  delete db.drafts[q.key];delete db.checking[q.key];save();
 }
+function reason(q,r){
+ if(q.kind===2)return r.miss||'请按原稿逐行检查，找出第一个错步。';
+ if(q.round)return q.why;
+ const j=q.kind===0?'ABCD'.indexOf(r.answer):4;
+ return coaching[q.i][j]||topics[q.i].trap;
+}
+
 function checkSteps(q){
  const checked=db.checking[q.key];
  return '<p class="muted">对照交卷前的原稿，只勾选独立写对的步骤。解法不同可按相应要点自评。</p>'+q.steps.map((s,j)=>'<label class="tick stepcheck"><input type="checkbox" name="stepcheck" value="'+j+'" '+(checked.includes(j)?'checked':'')+'><span><b>'+(j+1)+'.</b> '+s+'</span></label>').join('');
@@ -799,54 +1221,49 @@ function comparison(q,r){
  const title=r.first.legacy?'最早留存的作答':'首答对照';
  return '<div class="comparison">'+answerText(q,r.first,title)+(r.firstMiss?'<p><b>'+(r.first.legacy&&r.first.miss?'最早留存的漏步':'首次漏步')+'　</b>'+esc(r.firstMiss)+'</p>':'')+'</div>';
 }
+
 function review(q){
- const rec=record(q);
+ const r=record(q);
  if(showReview==='checking')return answerText(q,{answer:db.drafts[q.key]})+checkSteps(q)+btn('mark','保存分步自评','primary wide')+'<p class="hint muted">漏步会记为待订正。保存前退出，下次可继续自评。</p>';
- const label=rec.ok?(q.kind===2?'分步自评通过':'回答正确'):(q.kind===2?'分步自评 · 还有步骤需要补全':'再试一次');
- const solution=q.kind<2?'<p><b>参考答案　'+q.answer+(q.options?' · '+q.options['ABCD'.indexOf(q.answer)]:'')+'</b></p><p>'+q.why+'</p>':q.steps.map((s,j)=>'<div class="step '+(rec.check.includes(j)?'':'gap')+'"><b>'+(j+1)+'</b>'+s+'</div>').join('');
- const advice=rec.ok?'':'<p><b>'+(q.kind===2?'先订正　':'自查　')+'</b>'+esc(q.kind===2?rec.miss:topics[q.i].trap)+'</p>';
- const h='<div class="feedback '+(rec.ok?'success':'miss')+'"><b>'+label+'</b>'+answerText(q,rec)+comparison(q,rec)+solution+advice+'</div>';
- const retry=btn('again',ico('retry')+' 重做这题',rec.ok?'plain':'primary');
- const other=corrections().find(s=>s.key!==q.key);
- let path,text;
- if(q.k===2){
-  path=practicePath(topics[q.i].qs[3]);text='换题重做 · 独立检验';
- }else if(rec.ok&&other){
-  path=practicePath(other);text='订正下一题';
- }else if(q.kind!==2&&!pass(topics[q.i].qs[2])){
-  path=practicePath(topics[q.i].qs[2]);text='练解答题';
- }else if(q.k===0&&!pass(topics[q.i].qs[1])){
-  path=practicePath(topics[q.i].qs[1]);text='练填空题';
- }else{
-  path=q.i+1<topics.length?'topic/'+(q.i+1):'home';
-  text=path==='home'?'结束本次练习':'下一个考点';
- }
- const next=href(path,text+' '+ico('arrow'),rec.ok?'primary':'plain');
- return h+'<div class="actions">'+(rec.ok?next+retry:retry+next)+'</div>';
+ const label=r.ok?(r.verified?'复测通过':r.corrected?'已订正':q.round?'练习通过':q.kind===2?'分步自评通过':'回答正确'):(q.kind===2?'先订正第一个错步':q.kind===0?'你选了 '+esc(r.answer)+'，检查这一步':'检查计算');
+ const advice=r.ok?(q.round&&!r.verified?'<p>这题已有提示或订正记录，请换新题独立作答。</p>':''):'<p>'+esc(reason(q,r))+'</p>';
+ const solution=q.kind<2?'<p><b>参考答案　'+q.answer+(q.options?' · '+q.options['ABCD'.indexOf(q.answer)]:'')+'</b></p>'+(!q.round||r.ok?'<p>'+q.why+'</p>':''):q.steps.map((s,j)=>'<div class="step '+(r.check.includes(j)?'':'gap')+'"><b>'+(j+1)+'</b>'+s+'</div>').join('');
+ const h='<div class="feedback '+(r.ok?'success':'miss')+'"><b>'+label+'</b>'+advice+answerText(q,r)+comparison(q,r)+solution+'</div>';
+ const retry=btn('again',ico('retry')+(r.ok?' 重练原题':' 订正'),r.ok?'plain':'primary');
+ const next=nextTrial(q);
+ const retest=next?href(practicePath(next),(pending(next)?'订正复测':r.verified?'再测一题':'换题复测')+ico('arrow'),'primary'):'<span class="muted">本题型的 6 道复测题已用完。</span>';
+ const help=href(studyPath(q),'回看讲解','plain');
+ const actions=r.ok?retest+(q.round?href(practicePath(original(q)),'回到原题','plain'):retry):retry+help;
+ return '<div class="actions">'+actions+'</div>'+h;
 }
 function refreshPractice(){
- if(independent()!==!!$('.learn .solo')){
-  $('.learn').innerHTML=teaching(topics[current.i]);typeset($('.learn'));
- }
- $('#practice').innerHTML=practice();typeset($('#practice'));mast();
+ $('#toast').hidden=true;
+ mast();$('#main').innerHTML=lesson(topics[current.i]);typeset($('#main'));window.scrollTo(0,0);
 }
 function submit(){
+ if(studying||showReview)return;
  const q=current,v=db.drafts[q.key]||'';
  if(q.kind===2){
+  if(!$('#written').checked){toast('请先独立写完，并勾选确认。');$('#written').focus();return}
   db.checking[q.key]=[];save();showReview='checking';
  }else if(!v.trim()){toast(q.kind?'请先填写数值':'请先选一项');return}
+ else if(q.kind===1&&!Number.isFinite(numberValue(v))){toast('请填有效数值，分母不能为 0。');return}
  else{const ok=equal(q,v);saveResult(q,ok,v,ok?'':q.why);showReview=true}
  refreshPractice();
 }
 const checkedSteps=()=>$$('input[name=stepcheck]:checked').map(el=>+el.value);
 function markPractice(){
+ if(showReview!=='checking')return;
  const q=current,checks=checkedSteps();
  const j=q.steps.findIndex((s,i)=>!checks.includes(i));
  saveResult(q,j<0,db.drafts[q.key],j<0?'':'第 '+(j+1)+' 步 · '+q.steps[j],checks);showReview=true;refreshPractice();
 }
+
 function action(a){
  const [key,x]=a.split(':'),n=+x;
  switch(key){
+ case 'endpoint':$$('[data-act^="endpoint:"]').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));moveLab($('#range'));break;
+ case 'borrow':$('#borrow').innerHTML=borrow(n);break;
  case 'diagnose':diagnose(current.i);break;
  case 'detect':diagnose(current.i,n);break;
  case 'pick':db.g=n;save();$$('.pin').forEach((el,i)=>{el.classList.toggle('chosen',i===n);el.setAttribute('aria-pressed',i===n)});$('#launch').innerHTML=launch();break;
@@ -857,11 +1274,14 @@ function action(a){
  let t=topics[current.i];openStep=key==='fold'?0:key==='step'?openStep+1:t.work.length;$('#worked').innerHTML=worked(t);typeset($('#worked'));break}
  case 'submit':submit();break;
  case 'mark':markPractice();break;
- case 'again':showReview=false;openStep=1;refreshPractice();window.scrollTo(0,0);break;
+ case 'again':showReview=false;refreshPractice();break;
+ case 'predict':prediction=n;$('#forecast').innerHTML=forecast(topics[current.i]);typeset($('#forecast'));break;
  }
 }
 function moveLab(el){
- const k=el.dataset.lab,v=+el.value;$('#visual').innerHTML=labResult(k,v);typeset($('#visual'));$('#value').textContent=k==='net'?demoFaces[v]:v;
+ const k=el.dataset.lab,v=+el.value;
+ const extra=k==='change'?+$('#startTemp').value:k==='ray'?+$('[data-act^="endpoint:"][aria-pressed="true"]').dataset.act.split(':')[1]:undefined;
+ $('#visual').innerHTML=labResult(k,v,extra);typeset($('#visual'));$('#value').textContent=labLabel(k,v);
 }
 function pointerAxis(e){
  const svg=$('#visual svg'),slider=$('#range');if(!svg||slider?.dataset.lab!=='axis')return;
@@ -878,6 +1298,7 @@ function init(){
  document.addEventListener('input',({target:el})=>{
  if(el.id==='search'){$('#grid').innerHTML=catalog(el.value);return}
  if(el.id==='range'){moveLab(el);return}
+ if(el.id==='startTemp'){$('#tempValue').textContent=el.value;moveLab($('#range'));return}
  if(el.name==='answer'){db.drafts[current.key]=el.value;save()}
  if(el.name==='stepcheck'){db.checking[current.key]=checkedSteps();save()}
  });
@@ -889,7 +1310,405 @@ function init(){
  render();
 }
 
+
 init();
+/* shared-review:start */
+;(()=>{
+'use strict'
+const subject={"name": "数学", "color": "#1e55a4", "icon": "<path d=\"M3 20V4a1 1 0 0 1 1.7-.7l16 16a1 1 0 0 1-.7 1.7H4a1 1 0 0 1-1-1ZM3 11h2m-2 5h2m4 5v-2m5 2v-2\"/>"}
+const el=selector=>document.querySelector(selector)
+const escapeHTML=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const labels=['未开始','已看讲解','练习中','已练习','待订正','复测通过','待补强']
+const level=(due,verified,attempt,seen,draft)=>due?4:verified?5:draft?2:attempt?3:seen?1:0
+function stepOf(parent,selector='*'){
+  const rail=el(parent)
+  return rail?[...rail.children].filter(x=>x.matches(selector)).findIndex(x=>x.hasAttribute('aria-current'))+1:0
+}
+function navigate(path,after){
+  if(location.hash==='#'+path){after();return}
+  window.addEventListener('hashchange',()=>{if(location.hash==='#'+path)after()},{once:true})
+  location.hash=path
+}
+const adapter=(()=>{
+const groups=islands.map(([title],g)=>({
+  title,items:group(g).map(t=>{
+    function pick(){
+      const last=byKey(db.lastKey||'')
+      return corrections([t])[0]||(last?.i===t.i&&started(last)?last:null)||priority(t).find(started)||priority(t).find(q=>!pass(q))||t.qs[2]
+    }
+    return {
+      id:t.i,title:t.title,detail:'选择 · 填空 · 解答 · 拓展',keywords:[aliases[t.i],t.rule,t.trap,t.example,...t.qs.map(q=>q.text)].join(' '),
+      status:()=>{const h=historyOf(t);return level(h.some(r=>r.ok===false),h.some(r=>r.verified),h.length,db.seen[t.i],started(pick()))},
+      learn:()=>location.hash='topic/'+t.i,practice:()=>location.hash=practicePath(pick())
+    }
+  })
+}))
+return {
+  groups,map:'.hero',pins:'.isles .pin',back:()=>location.hash='home',
+  toolTitle:()=>route==='catalog'?'按题型选题':'',
+  current:()=>route==='topic'?{id:current.i,step:stepOf('.teach .flow','span')+1,begin:'#forecast .actions a.primary'}:null,
+  tools:()=>[['按题型选题',()=>location.hash='catalog'],['本章目录',()=>directory(chapterIndex())],...(corrections().length?[['订正第一道错题',()=>location.hash=practicePath(corrections()[0])]]:[])]
+}
+
+})()
+const courseGroups=adapter.groups
+const rows=courseGroups.flatMap((g,c)=>g.items.map((item,i)=>({...item,c,i})))
+function unique(items){
+  const first=new Map()
+  for(const row of items)if(!first.has(row.id))first.set(row.id,row)
+  return [...first.values()]
+}
+const allRows=unique(rows)
+const host=document.createElement('div')
+host.id='review-shell'
+const root=host.attachShadow({mode:'open'})
+const get=id=>root.getElementById(id)
+const artwork={
+  back:'<path d="M20 12H4m7-7-7 7 7 7"/>',
+  next:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/>',
+  arrow:'<path d="m9 5 7 7-7 7"/>',down:'<path d="m6 9 6 6 6-6"/>',
+  close:'<path d="m6 6 12 12M6 18 18 6"/>',
+  search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+  subject:subject.icon
+}
+const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${artwork[k]}</svg>`
+const badge=`<span class="badge">${icon('subject')}</span>`
+const steps=['选择考点','互动讲解','独立尝试','提交核对','错因订正','换题复测']
+root.innerHTML=`<style>:host([hidden]) {display:none!important}
+:host {display:block; color:#193c36; font:16px/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; font-variant-numeric:tabular-nums; --green:#116450; --muted:#596e66; --line:#dce5de; --pad:clamp(24px,3vw,60px); letter-spacing:0}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+button,a,input {color:inherit; font:inherit}
+button,a {display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;border:0;text-decoration:none;cursor:pointer;padding:0;border-radius:9px;white-space:nowrap;font-weight:620}
+button:focus-visible,a:focus-visible,input:focus-visible {outline:3px solid #176bb7;outline-offset:2px}
+button:hover,a:hover {background:#eaf2ec;color:#0c5341}
+button:active {background:#d7ebdf}
+svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;flex:none}
+h2,h3,p,ol {margin:0;padding:0}
+.bar,.row,.brand,.actions,.steps,.steps li,.icons {display:flex;align-items:center}
+.bar {position:relative;z-index:30;height:68px;justify-content:space-between;padding:0 var(--pad);gap:16px;background:#fffdf6;box-shadow:0 1px 0 #2133281c,0 3px 10px #2133280a}
+.brand {gap:14px;white-space:nowrap}
+.brand>b {font-size:23px;font-weight:800;letter-spacing:.035em;display:flex;align-items:center;gap:10px}
+.badge {display:grid;place-items:center;background:var(--accent);color:white;width:37px;height:37px;border-radius:50%}
+.badge svg {width:22px;height:22px}
+#back {min-height:38px;padding:0 7px;margin-left:-7px}
+.brand::before {content:none}
+.separator {height:24px;width:1px;background:#cbd7cd}
+.sub {color:#536c62;font-size:15px;font-weight:580}
+.actions {gap:12px}
+.actions>button {min-height:40px;padding:0 13px;border-radius:22px}
+.actions #toc {background:#def0e6;color:#105e4e;padding:0 17px}
+.actions #toc:hover {background:#c9e9d9}
+#tools svg {width:16px}
+#more {position:absolute;top:58px;right:var(--pad);background:#fff;padding:7px;border-radius:14px;min-width:200px;box-shadow:0 12px 36px #12241d33;border:1px solid var(--line)}
+#more>* {display:flex;justify-content:flex-start;width:100%;padding:9px 13px;font-size:15px}
+#due {color:#9a361a;background:#fff0e2}
+#total {font-size:15px;color:#385b51;margin-right:10px}
+#total b {color:var(--green);font-size:17px}
+.steps {justify-content:center;flex:1;gap:clamp(3px,.54vw,14px);list-style:none;font-weight:570;color:#576c63;font-size:clamp(13px,1.05vw,17px)}
+.steps li {gap:.4em;white-space:nowrap;padding:7px clamp(3px,.52vw,11px);border-radius:9px}
+.steps i,.num {font:650 .94em/1 system-ui;display:grid;place-items:center;min-width:1.57em;height:1.57em;border-radius:50%;background:#edf1eb;color:#54695e}
+.steps [aria-current] {color:white;background:var(--green);font-weight:730}
+.steps [aria-current] i {background:white;color:var(--green)}
+#card {position:absolute;z-index:6;left:var(--pad);bottom:max(24px,4.2vh);width:clamp(270px,25vw,395px);background:#fffef8fa;border:2px solid white;box-shadow:0 6px 30px #00180d38,0 1px 4px #0002;border-radius:21px;padding:clamp(16px,1.55vw,24px);text-align:left}
+.row {justify-content:space-between;gap:14px}
+#card .row {gap:7px;font-size:14px}
+#chapter {text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:var(--accent);font-weight:750}
+#chapterList {gap:3px;font-size:14px;min-height:27px;padding:0 2px}
+#chapterList svg {width:15px}
+#card h2 {font-size:clamp(20px,1.58vw,26px);line-height:1.42;color:#183b35;letter-spacing:.02em;margin:14px 0 5px}
+#card p {font-size:14px;color:var(--muted);line-height:1.65}
+.main {background:var(--green);color:#fff;border-radius:10px;min-height:40px;padding:0 16px}
+.main:hover {background:#084838;color:white}
+#start {width:100%;margin:19px 0 1px;min-height:47px;font-size:17px;gap:10px}
+dialog {width:min(1120px,91vw);height:min(800px,88vh);padding:0;border:1px solid #fff9;border-radius:20px;color:#193c36;background:white;box-shadow:0 32px 80px #06271f40;overflow:hidden}
+dialog[open] {display:flex;flex-direction:column}
+dialog::backdrop {background:#09282178;backdrop-filter:blur(5px)}
+.heading {padding:20px 24px;background:#fffef8;border-bottom:1px solid var(--line)}
+.heading h2 {font-size:23px;display:flex;gap:11px;align-items:center}
+.heading strong {font-size:14px;font-weight:550;color:var(--muted)}
+.heading label {position:relative;margin-left:auto}
+.heading label svg {position:absolute;top:11px;left:13px;color:var(--muted)}
+input {border:1px solid #bacbc1;height:42px;width:clamp(280px,25vw,370px);border-radius:12px;padding:0 12px 0 41px;background:#fff}
+input::placeholder {color:#607268}
+#close {width:38px;height:38px}
+#close svg {width:22px;height:22px}
+.layout {flex:1;min-height:0;display:grid;grid-template-columns:24% 1fr}
+#chapters,.results {overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#chapters {background:#f4f7f3;padding:15px 12px}
+#chapters button {justify-content:space-between;gap:6px;white-space:normal;text-align:left;width:100%;padding:11px 12px;font-size:15px;margin-bottom:3px}
+#chapters small {font-size:14px;color:var(--muted);font-weight:550}
+#chapters button[aria-pressed=true] {background:#1b6553;color:white}
+#chapters button[aria-pressed=true] small {color:white}
+#chapters button:nth-child(2) {margin-bottom:14px}
+#chapters button:nth-child(2):not([aria-pressed=true]) {color:#9b4529}
+.results {padding:0 24px 18px}
+.results h3 {background:#fff;padding:19px 0 11px;font-size:17px;color:var(--green);border-bottom:2px solid #deebe3;z-index:1}
+.item {display:grid;grid-template-columns:minmax(0,1fr) 83px 92px 92px;gap:12px;align-items:center;min-height:78px;padding:8px 0;border-bottom:1px solid #e5ebe6}
+.item .name {white-space:normal;justify-content:flex-start;gap:12px;text-align:left;min-width:0;padding:5px 4px}
+.item .name small {display:block;color:var(--muted);font-weight:500;margin-top:2px;font-size:13px}
+.item .name b {overflow-wrap:anywhere;font-weight:680;line-height:1.43}
+.num {font-size:13px;min-width:27px;height:27px}
+.item button:not(.name) {font-size:15px;height:37px;min-height:0;padding:0 8px}
+.item .practice {border:1px solid #c2d7c9;color:var(--green)}
+.status {color:var(--muted);font-size:14px;text-align:center}
+.status[data-level="4"] {color:#a03c18}
+.status[data-level="5"] {color:#0b7353;font-weight:700}
+.empty {padding:45px 0;text-align:center}
+.empty button {margin-left:10px;padding:8px 12px;color:var(--green);background:#e4f4ea}
+.foot {font-size:14px;padding:12px 24px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:1240px){
+ #card {width:25vw;left:2.4vw}
+ .bar {gap:6px;padding:0 20px}
+ .bar.lesson .badge {display:none}
+ .bar.lesson .brand {gap:10px}
+ .bar.lesson .brand>b {font-size:18px}
+ .bar.lesson .actions {gap:2px}
+ .bar.lesson .actions>button,.bar.lesson .actions #toc {padding:0 9px;font-size:14px}
+ .steps {gap:1px;font-size:13px}
+ .steps li {padding:7px 4px}
+ .item {grid-template-columns:minmax(0,1fr) 68px 84px 84px;gap:8px}
+ .results {padding:0 16px 12px}
+ .heading {padding:16px 20px}
+}
+@media(prefers-reduced-motion:no-preference){dialog[open] {animation:appear .16s ease-out} @keyframes appear {from{opacity:.5;translate:0 6px}}}
+</style>
+<div class="bar" role="navigation" aria-label="学科导航">
+ <div class="brand"><a id="back"></a><i class="separator"></i><b>${badge}${subject.name}</b><span id="subtitle" class="sub">复习地图</span></div>
+ <ol class="steps" aria-label="复习步骤">${steps.map((s,i)=>`<li><i>${i+1}</i>${s}</li>`).join('')}</ol>
+ <div class="actions">
+  <span id="total"></span><button id="due"></button>
+  <button id="toc" aria-haspopup="dialog">${icon('list')}考点目录</button>
+  <button id="tools" aria-expanded="false" aria-controls="more">学科工具${icon('down')}</button>
+ </div>
+ <div id="more" hidden></div>
+</div>
+<section id="card" aria-live="polite" aria-label="本章复习">
+ <div class="row"><span id="chapter"></span><button id="chapterList" aria-haspopup="dialog"></button></div>
+ <h2 id="topic"></h2><p id="hint"></p>
+ <button id="start" class="main"></button>
+</section>
+<dialog id="catalog" aria-labelledby="caption">
+ <div class="row heading">
+  <h2 id="caption">${badge}${subject.name} · 考点目录</h2>
+  <label>${icon('search')}<input id="query" type="search" autofocus placeholder="搜索章节、考点或关键词" aria-label="搜索章节、考点或关键词"></label>
+  <button id="close" aria-label="关闭目录">${icon('close')}</button>
+ </div>
+ <div class="layout">
+  <div id="chapters" role="group" aria-label="按章节筛选"></div>
+  <div class="results" id="results"></div>
+ </div>
+ <div class="foot row"><span id="count" role="status"></span><span>${adapter.note||'复测通过按考点统计，待订正优先显示。'}</span></div>
+</dialog>`
+host.style.setProperty('--accent',subject.color)
+host.hidden=true
+document.body.prepend(host)
+const popup=get('catalog'),query=get('query'),list=get('results'),menu=get('more')
+let filter=-1,active,selected=0,last=null,prior=null,mapped=false
+const memoryKey='review:point:'+subject.name
+try{last=JSON.parse(sessionStorage.getItem(memoryKey))}catch{}
+const chapterIndex=()=>selected
+const normalizeKey=v=>String(v).normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+function showResults(restore=false){
+  const term=normalizeKey(query.value)
+  const options=rows.filter(r=>{
+    if(filter===-2&&r.status()!==4||filter>=0&&filter!==r.c)return false
+    return !term||normalizeKey([courseGroups[r.c].title,r.title,r.detail,r.keywords].join(' ')).includes(term)
+  })
+  const matches=unique(options)
+  get('count').textContent='共 '+matches.length+' 个考点'
+  const html=[]
+  let section
+  for(const r of matches){
+    if(section!==r.c){
+      section=r.c
+      html.push(`<h3>${escapeHTML(courseGroups[r.c].title)}</h3>`)
+    }
+    const status=r.status(),locked=r.locked?.(),name=escapeHTML(r.title),n=rows.indexOf(r)
+    html.push(`<div class="item" data-row="${n}">
+      <button class="name" data-open="learn"><span class="num">${String(r.i+1).padStart(2,'0')}</span><b>${name}<small>${escapeHTML(r.detail)}</small></b></button>
+      <span class="status" data-level="${status}">${labels[status]}</span>
+      <button class="main" data-open="learn" aria-label="${name}，${locked?'继续复测':'互动讲解'}">${locked?'继续复测':'互动讲解'}</button>
+      <button class="practice" data-open="practice" ${locked?'hidden':''}>${status===4?'去订正':status===2?'继续练习':status===6?'查看反馈':'直接练习'}</button>
+    </div>`)
+  }
+  list.innerHTML=html.join('')||'<p class="empty">没有匹配的考点。<button id="reset">查看全部</button></p>'
+  list.scrollTop=restore?prior?.top||0:0
+  get('chapters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.c===filter)))
+}
+function chooseFilter(c){
+  filter=c
+  query.value=''
+  showResults()
+}
+function showCatalog(c=-1,restore=false){
+  hideMenu()
+  filter=restore&&prior?prior.c:c
+  if(filter===-2&&!allRows.some(r=>r.status()===4))filter=-1
+  query.value=restore&&prior?prior.term:''
+  const button=(name,n,i)=>`<button data-c="${i}">${escapeHTML(name)}<small>${n}</small></button>`
+  get('chapters').innerHTML=button('全部考点',allRows.length,-1)+button('待订正',allRows.filter(x=>x.status()===4).length,-2)+
+    courseGroups.map((g,i)=>button(g.title,g.items.length,i)).join('')
+  if(!popup.open)popup.showModal()
+  showResults(restore)
+  get('chapters').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
+  query.focus({preventScroll:true})
+}
+get('chapters').onclick=e=>{
+  const b=e.target.closest('[data-c]')
+  if(b)chooseFilter(+b.dataset.c)
+}
+query.oninput=()=>showResults()
+list.onclick=e=>{
+  if(e.target.id==='reset'){chooseFilter(-1);query.focus();return}
+  const b=e.target.closest('[data-open]')
+  if(!b)return
+  const r=rows[+b.closest('.item').dataset.row]
+  prior={c:filter,term:query.value,top:list.scrollTop}
+  popup.close()
+  enter(r,b.dataset.open)
+}
+function enter(r,key){
+  r[key]()
+  window.scrollTo(0,0)
+}
+popup.onkeydown=e=>e.stopPropagation()
+popup.onclick=e=>{
+  if(e.target!==popup)return
+  const b=popup.getBoundingClientRect()
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)popup.close()
+}
+get('close').onclick=()=>popup.close()
+get('toc').onclick=()=>showCatalog(-1,document.body.dataset.review==='study')
+get('due').onclick=()=>showCatalog(-2)
+get('chapterList').onclick=()=>showCatalog(selected)
+get('start').onclick=()=>enter(active,active.status()===4||active.status()===2?'practice':'learn')
+function hideMenu(){
+  menu.hidden=true
+  get('tools').setAttribute('aria-expanded','false')
+}
+get('tools').onclick=()=>{
+  if(!menu.hidden)return hideMenu()
+  const items=adapter.tools()
+  if(!mapped)items.push(['返回总站',()=>location.href='../index.html'])
+  if(document.fullscreenEnabled)items.push([document.fullscreenElement?'退出全屏':'进入全屏',async()=>{
+    try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}
+  }])
+  menu.replaceChildren()
+  for(const [label,fn] of items){
+    const b=document.createElement('button')
+    b.textContent=label
+    b.onclick=()=>{hideMenu();get('tools').focus();fn()}
+    menu.append(b)
+  }
+  menu.hidden=false
+  get('tools').setAttribute('aria-expanded','true')
+}
+document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(menu)&&!e.composedPath().includes(get('tools')))hideMenu()})
+host.addEventListener('focusout',()=>queueMicrotask(()=>{if(!root.activeElement)hideMenu()}))
+root.addEventListener('keydown',e=>{if(!menu.hidden&&e.key==='Escape'){hideMenu();get('tools').focus()}})
+get('back').onclick=e=>{
+  if(mapped)return
+  e.preventDefault()
+  hideMenu()
+  adapter.back()
+}
+function drawCard(){
+  const group=courseGroups[selected]
+  const subset=rows.filter(r=>r.c===selected)
+  const saved=subset.find(r=>r.id===last?.id&&r.status()!==5)
+  active=subset.find(r=>r.status()===4)||saved||subset.find(r=>r.status()===2)||subset.find(r=>r.status()!==5)||subset[0]
+  const status=active.status()
+  get('chapter').textContent=group.title
+  get('chapter').title=group.title
+  get('chapterList').innerHTML=subset.length+' 个考点'+icon('arrow')
+  get('topic').textContent=active.title
+  get('hint').textContent=active.detail
+  const action=status===4?'去订正':active.locked?.()?'继续复测':status===2?'继续练习':status===5?'回看讲解':status||saved?'继续复习':'开始复习'
+  get('start').innerHTML=action+icon('next')
+  const due=allRows.filter(r=>r.status()===4).length
+  get('due').hidden=!due
+  get('due').textContent='待订正 '+due
+  get('total').innerHTML='复测通过 <b>'+allRows.filter(r=>r.status()===5).length+'</b> / '+allRows.length+' 个考点'
+}
+function sync(){
+  const map=el(adapter.map)
+  const point=!map&&adapter.current()
+  const tool=!map&&!point&&adapter.toolTitle?.()
+  const mode=map?'map':point?'study':tool?'tools':''
+  if(!mode){
+    host.hidden=true
+    delete document.body.dataset.review
+    if(popup.open)popup.close()
+    return
+  }
+  host.hidden=false
+  if(document.body.dataset.review!==mode){
+    document.body.dataset.review=mode
+    hideMenu()
+    mapped=!!map
+    if(!point)root.querySelectorAll('.steps li').forEach(li=>li.removeAttribute('aria-current'))
+    get('back').href=mapped?'../index.html':location.pathname
+    get('back').innerHTML=icon('back')+(mapped?'返回总站':'返回地图')
+    get('card').hidden=get('total').hidden=!mapped
+    get('subtitle').hidden=!!point
+    get('due').hidden=true
+    root.querySelector('.bar').classList.toggle('lesson',!!point)
+    root.querySelector('.steps').hidden=!point
+  }
+  if(tool){
+    get('subtitle').textContent=tool
+    return
+  }
+  if(map){
+    get('subtitle').textContent='复习地图'
+    adapter.onMap?.()
+    const pins=[...map.querySelectorAll(adapter.pins)]
+    const n=pins.findIndex(x=>x.getAttribute('aria-pressed')==='true')
+    selected=adapter.pinOrder?.[n]??Math.max(0,n)
+    drawCard()
+    return
+  }
+  const r=rows.find(x=>x.id===point.id&&(point.chapter==null||x.c===point.chapter))
+  if(r){
+    selected=r.c
+    if(last?.id!==r.id||last?.c!==r.c){
+      last={id:r.id,c:r.c}
+      try{sessionStorage.setItem(memoryKey,JSON.stringify(last))}catch{}
+    }
+  }
+  root.querySelectorAll('.steps li').forEach((li,i)=>{
+    if(point.step===i+1)li.setAttribute('aria-current','step')
+    else li.removeAttribute('aria-current')
+  })
+  // Keep the native handlers, including any special handling of partially completed work.
+  const begin=point.step===2&&point.begin&&el(point.begin)
+  if(begin&&/^(直接练习|开始整组练习|开始独立练习|进入练习|进入独立练习)/.test(begin.textContent.trim())){
+    const t=[...begin.childNodes].find(n=>n.nodeType===3&&n.data.trim())
+    if(t)t.data='开始练习'
+  }
+}
+// Chapter links in the teaching views return to the same searchable list.
+if(adapter.directoryLink)document.addEventListener('click',e=>{
+  if(document.body.dataset.review!=='study'||!e.target.closest(adapter.directoryLink))return
+  e.preventDefault()
+  e.stopPropagation()
+  showCatalog(selected)
+},true)
+const observer=new MutationObserver(sync)
+for(const mount of document.querySelectorAll('body>main,body>#app')){
+  observer.observe(mount,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-current','hidden']})
+}
+sync()
+if(new URLSearchParams(location.search).get('catalog')==='1'&&mapped){
+  const u=new URL(location.href)
+  u.searchParams.delete('catalog')
+  history.replaceState(history.state,'',u)
+  showCatalog()
+}
+})()
+/* shared-review:end */
 </script>
 </body>
 </html>
